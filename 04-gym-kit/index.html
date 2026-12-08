@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Package It with a Gym Kit | RL Gyms</title>
-<meta name="description" content="certgym, a small public kit that turns certification data and a rubric into an MCP gym, then packages it as Harbor tasks in two shapes.">
-<meta property="og:title" content="Package It with a Gym Kit">
-<meta property="og:description" content="Gym authors write data and a rubric. The kit supplies the server, state, audit trail, validation and Harbor packaging.">
+<title>A Kit for Building Gyms | RL Gyms</title>
+<meta name="description" content="certgym, a small kit that does the repetitive work of building a gym, so each new gym is just its material, its answer key and its instructions.">
+<meta property="og:title" content="A Kit for Building Gyms">
+<meta property="og:description" content="Every gym needs the same plumbing. The kit writes it once.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F5F7F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,34 +20,34 @@
 
   <header class="wrap brief-hero">
     <p class="kicker">Part 4 of 5</p>
-    <h1>Package It with a Gym Kit</h1>
+    <h1>A Kit for Building Gyms</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
-    <p class="lede">Every gym needs the same plumbing. A kit writes it once, so each new gym is just data, a rubric and instructions.</p>
-    <ul class="parts-bar"><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><span aria-current="page">4. The gym kit</span></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <p class="lede">Every gym needs the same plumbing. Write it once, and each new gym is just its own material and answer key.</p>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><span aria-current="page">4. The gym kit</span></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--orange"><span class="note-title">The big idea</span><p>Parts 1 and 3 started with a hand-written MCP server for every gym. That doesn't scale. Every gym needs to load data, keep state, log tool calls, check submissions, score them and package itself for Harbor. The kit, called certgym, does all of that. The gym author supplies only what is special about their job.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--orange"><span class="note-title">The big idea</span><p>In Part 1, I wrote the gym's code by hand. That's fine once. But if a team wants fifty gyms, one per course, they'd be copying the same code fifty times. So I built a small kit, called <strong>certgym</strong>. It handles everything every gym needs. A person building a new gym only supplies what's special about their job.</p></div></section>
 
   <section class="wrap chapter" aria-labelledby="split">
-    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="split">What the kit does, and what you write</h2></div>
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="split">Who does what</h2></div>
     <ul class="owners">
-      <li><div class="note note--green" style="--r:-1deg"><span class="note-title">The kit supplies</span><dl>
-        <dt>Runtime</dt><dd>Loads the data, checks it against schemas, keeps submissions and an audit trail, and serves one standard set of MCP tools.</dd>
-        <dt>Rubric</dt><dd>Weighted categories and hard gates, written out as the numeric reward file Harbor reads, plus a readable report.</dd>
-        <dt>Judge</dt><dd>A plain-language reviewer that scores teaching text the same way every time.</dd>
-        <dt>Commands</dt><dd><code>validate</code>, <code>build</code>, <code>check</code> and <code>new</code>.</dd></dl></div></li>
-      <li><div class="note note--yellow" style="--r:.8deg"><span class="note-title">The gym author writes</span><dl>
-        <dt>Data</dt><dd>The blueprint, approved sources, the change request and the synthetic catalog, each with a schema.</dd>
-        <dt>Answer key and checks</dt><dd>What the right answer is, and how each rubric criterion is measured. Both stay hidden from the agent.</dd>
-        <dt>Instructions</dt><dd>One per milestone, plus one for a single-session run.</dd>
-        <dt>Policies</dt><dd>A reference solution, plus any scripted reviewers used to test the grader.</dd></dl></div></li>
+      <li><div class="note note--green" style="--r:-1deg"><span class="note-title">The kit handles</span><dl>
+        <dt>Running the gym</dt><dd>Loads the course material, checks it isn't broken, remembers what the agent hands in, and logs every action. It also gives the agent the same set of tools in every gym.</dd>
+        <dt>Scoring</dt><dd>A way to write a points checklist with must-pass checks, and to turn it into the score file Harbor expects.</dd>
+        <dt>A plain-language reviewer</dt><dd>A simple checker that marks writing down when sentences run long or terms aren't explained.</dd>
+        <dt>Four commands</dt><dd>Check a gym, build it, test it, and start a new one.</dd></dl></div></li>
+      <li><div class="note note--yellow" style="--r:.8deg"><span class="note-title">The gym builder writes</span><dl>
+        <dt>The material</dt><dd>The exam topics, the AWS pages to trust, the request, and the course items.</dd>
+        <dt>The answer key and checks</dt><dd>What the right answer is, and how each point is earned. The agent never gets to see these.</dd>
+        <dt>Instructions</dt><dd>What to tell the agent at each step.</dd>
+        <dt>Test scripts</dt><dd>One that knows the right answers, plus a couple of weaker ones, on purpose to test the scoring.</dd></dl></div></li>
     </ul>
   </section>
 
   <section class="wrap chapter" aria-labelledby="tools">
-    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="tools">One standard set of tools</h2></div>
+    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="tools">The same tools in every gym</h2></div>
     <figure class="fig"><div class="card diagram">
-      <div class="snippet"><span class="snippet-label">The kit registers the same tools for every gym</span><pre class="code"><code>@mcp.tool()
+      <div class="snippet"><span class="snippet-label">Two of the tools the kit gives every gym</span><pre class="code"><code>@mcp.tool()
 def get_asset(asset_id: str) -&gt; dict:
     asset = gym.asset(asset_id)
 <span class="code-focus">    gym.record("get_asset", {"asset_id": asset_id}, asset is not None)</span>
@@ -60,43 +60,43 @@ def submit(milestone: str, payload: dict) -&gt; dict:
         return {"accepted": False, "errors": errors}
     gym.save_submission(milestone, payload)
     return {"accepted": True}</code></pre></div>
-      <div class="code-explain">Every read is written to the audit trail before it returns. That is how the impact-map grader knows whether the agent opened all 12 assets or just guessed.</div>
+      <div class="code-explain">Every time the agent opens a course item, the gym writes that down first. That's how the Part 3 scoring knows whether the agent opened all 12 items or just guessed.</div>
     </div><figcaption>
-      <p>A new gym gets these tools by adding data, not code.</p>
-      <p>The tools are the same in every gym: an overview, the change request, the blueprint, sources, assets, submit, read back a submission, and the state hash. <code>submit</code> checks each payload against that milestone's schema. A revised asset must also keep the shape of the type it replaces, so a lesson stays a lesson and a question keeps four options.</p>
+      <p>A new gym gets these tools for free. Nobody writes them again.</p>
+      <p>The kit gives every gym the same short menu: read an overview, the request, the exam topics, the AWS pages and the course items; hand in a step; read back an earlier step; check what's been handed in. When the agent hands something in, the kit checks its shape first. If it rewrote a quiz question, it still has to be a quiz question with four answers. If something's off, it gets the problems back instead of a save.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="build">
-    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="build">Validate, then build</h2></div>
+    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="build">Check it, then build it</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-validate-build.png" alt="Real terminal screenshot: certgym validate reports the SAA-C03 gym valid with 12 assets and 6 sources, then certgym build writes two Harbor task packages" width="2984" height="551" loading="lazy"></div><figcaption>
-      <p>One command checks the gym, and another writes two runnable Harbor tasks.</p>
-      <p><code>validate</code> checks every data file against its schema. It also checks that every asset is marked synthetic, every source and task statement it cites exists, every question's answer is one of its options, and every milestone has a schema and an instruction.</p>
-      <p><code>build</code> then writes a 75-file milestone task and a 61-file single-session task from the same source. You never edit the generated tasks by hand.</p>
+      <p>One command checks the gym. A second turns it into something Harbor can run.</p>
+      <p>The check catches the boring mistakes before they waste anyone's time. Is every course item marked as our own practice material? Does every AWS page it points to actually exist in the list? Is every quiz question's answer one of its options? Does every step have instructions?</p>
+      <p>Then the build command writes two ready-to-run Harbor tasks from the same source: one with 75 files, one with 61. Nobody edits those by hand. You change the source and build again.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" id="profiles" aria-labelledby="shapes">
-    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="shapes">Two shapes for the same gym</h2></div>
+    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="shapes">Why the kit builds two versions</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Milestones · sidecar</b>Four Harbor steps with reward gates. The MCP gym runs in its own container over HTTP. The agent's container can only read the state.</div>
+      <div class="flow-box"><b>Step-by-step version</b>Four separate steps, scored one at a time. The gym lives in its own sealed container, and the agent can look but not touch.</div>
       <div class="flow-arrow">vs.</div>
-      <div class="flow-box"><b>Episode · one container</b>One Harbor step. The agent starts the MCP gym itself over stdio, inside its own container. All four milestones happen in one session.</div>
+      <div class="flow-box"><b>All-in-one version</b>All four steps in one go, in one container. The agent starts the gym itself, right next to where it works.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>Same data, same rubric</b>Both shapes run the same tools and the same 100-point grader. Only the packaging differs.</div>
+      <div class="flow-box"><b>Same job, same scoring</b>Both use the same material, the same tools and the same 100-point checklist.</div>
     </div></div><figcaption>
-      <p>Each shape gives up something.</p>
-      <p>The sidecar shape is the safer one to grade. The agent can't edit the saved submissions or the audit trail, and Harbor can stop the run between milestones. Use it to evaluate.</p>
-      <p>The one-container shape exists because HarborRL needs it. At the revision used here, HarborRL's task check accepts only single-step tasks without Docker Compose. I read that check in HarborRL's source and then ran it. It accepted the episode task (status <code>NEEDS_PROBE</code>) and rejected the milestone task. The cost: the state lives in the agent's own container, so a determined agent could edit it directly. Don't treat that shape as tamper-proof.</p>
+      <p>Each version gives up something. Here's the trade.</p>
+      <p>The <strong>step-by-step version</strong> is the safer one for testing an agent. The agent can't change its saved work or the log, and Harbor can stop the job between steps. Use this one when you want a score you can trust.</p>
+      <p>The <strong>all-in-one version</strong> exists because HarborRL needs it. I read HarborRL's code, then ran its own check on both versions. At the version used here, it only accepts single-step jobs that run in one container. It accepted the all-in-one version and turned down the step-by-step one. The catch: in the all-in-one version, the saved work sits in the same container as the agent. A determined agent could edit it directly. So don't treat its scores as tamper-proof.</p>
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we proved</span><p>One gym source now produces both a gated evaluation task and a task HarborRL can collect. The plumbing lives in the kit. The gym itself is data, an answer key, checks and instructions. Part 5 looks inside the rubric, proves each gate fires, and passes real Harbor trials to HarborRL.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>One gym now produces two runnable jobs: a strict, step-by-step one for testing, and an all-in-one one HarborRL can use for training. The repetitive work lives in the kit. Next, in Part 5, we look inside the scoring, prove it catches the mistakes it should, and hand real results to HarborRL.</p></div></section>
 
-  <aside class="source-note"><strong>Sources:</strong> <a href="https://docs.harborframework.com/tasks/environment">Harbor environments and MCP servers</a>, <a href="https://docs.harborframework.com/tasks/multi-container">Harbor multi-container tasks</a>, and <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at revision 419aea8. The kit is MIT licensed in this repository.</aside>
+  <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://docs.harborframework.com/tasks/environment">Harbor's docs on environments and MCP servers</a>, <a href="https://docs.harborframework.com/tasks/multi-container">Harbor's docs on multi-container jobs</a>, and <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at version 419aea8. The kit is free to use, under the MIT licence, in this repository.</aside>
 
-  <nav class="wrap pager"><a class="note note--green" href="../03-long-horizon-refresh/"><span class="note-num">&larr; Part 3</span><span class="note-title">Build a long-horizon gym</span></a><a class="note note--pink" href="../05-score-and-train/"><span class="note-num">Part 5 &rarr;</span><span class="note-title">Score it, then hand it to HarborRL</span></a></nav>
-  <p class="wrap fine">Morteza Kiadi, 2026. All course content in this lab is synthetic.</p>
+  <nav class="wrap pager"><a class="note note--green" href="../03-long-horizon-refresh/"><span class="note-num">&larr; Part 3</span><span class="note-title">A longer job</span></a><a class="note note--pink" href="../05-score-and-train/"><span class="note-num">Part 5 &rarr;</span><span class="note-title">Scoring, then training</span></a></nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. Every course item here is one we wrote ourselves.</p>
 </main>
 <div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>
 <script>(function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');function close(){z.classList.remove('open');z.hidden=true}document.querySelectorAll('.fig img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;zi.alt=i.alt;z.hidden=false;z.classList.add('open')})});z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>

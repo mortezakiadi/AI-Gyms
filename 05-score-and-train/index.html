@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Score It, Then Hand It to HarborRL | RL Gyms</title>
-<meta name="description" content="A 100-point rubric with four hard gates, proved against deliberate defects, then three real Harbor trials turned into a HarborRL training batch.">
-<meta property="og:title" content="Score It, Then Hand It to HarborRL">
-<meta property="og:description" content="Harbor grades three different reviewers on the same task. HarborRL turns their rewards into advantages.">
+<title>Scoring, Then Training | RL Gyms</title>
+<meta name="description" content="How the 100-point checklist works, proof that it catches the mistakes it should, and three real Harbor tries handed to HarborRL.">
+<meta property="og:title" content="Scoring, Then Training">
+<meta property="og:description" content="A fair checklist, proved against planted mistakes, then three real tries handed to HarborRL.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F5F7F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,108 +16,110 @@
 </head>
 <body>
 <main>
-  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#rubric">Rubric</a><a href="#harborrl">HarborRL</a><a href="https://github.com/mortezakiadi/AI-Gyms/tree/main/gyms/saa-c03-workload-credentials/grading">Source on GitHub</a></nav></div>
+  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#rubric">The checklist</a><a href="#harborrl">HarborRL</a><a href="https://github.com/mortezakiadi/AI-Gyms/tree/main/gyms/saa-c03-workload-credentials/grading">Source on GitHub</a></nav></div>
 
   <header class="wrap brief-hero">
     <p class="kicker">Part 5 of 5</p>
-    <h1>Score It, Then Hand It to HarborRL</h1>
+    <h1>Scoring, Then Training</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
-    <p class="lede">Grade the work the way a careful reviewer would. Then give the trainer a fair comparison between better and worse attempts.</p>
-    <ul class="parts-bar"><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><span aria-current="page">5. Score and train</span></li><li><a href="../architecture/">Map</a></li></ul>
+    <p class="lede">Score the work the way a careful reviewer on your team would. Then give the trainer a fair comparison between better and worse tries.</p>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><span aria-current="page">5. Score and train</span></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>Training follows the reward. If the reward can be earned by polished but wrong work, the agent learns to polish. So the rubric checks the things a certification reviewer would check, and a few mistakes cost everything, no matter how good the rest looks.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>An agent in training learns to chase points, nothing else. If polished-sounding but wrong work can earn points, it'll learn to polish. So the scoring has to check what a real reviewer on your team would check. And a few mistakes have to cost everything, no matter how good the rest looks.</p></div></section>
 
   <section class="wrap chapter" id="rubric" aria-labelledby="rubric-h">
-    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="rubric-h">The 100-point rubric</h2></div>
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="rubric-h">The 100-point checklist</h2></div>
     <ul class="owners">
-      <li><div class="note note--blue" style="--r:-1deg"><span class="note-title">Technical accuracy and evidence · 30</span><dl>
-        <dt>12 points</dt><dd>Each repaired asset teaches IAM roles and temporary credentials.</dd>
-        <dt>10 points</dt><dd>Each repair cites an approved IAM source.</dd>
-        <dt>8 points</dt><dd>Least privilege is still part of the content.</dd></dl></div></li>
-      <li><div class="note note--green" style="--r:.8deg"><span class="note-title">Impact coverage and traceability · 25</span><dl>
-        <dt>15 points</dt><dd>All five affected assets are found, and none of the seven correct ones is changed.</dd>
-        <dt>10 points</dt><dd>Each affected asset is mapped to an accepted Domain 1 knowledge or skill item.</dd></dl></div></li>
-      <li><div class="note note--yellow" style="--r:.6deg"><span class="note-title">Certification alignment and teaching clarity · 20</span><dl>
-        <dt>5 points</dt><dd>Each repair keeps its SAA-C03 task statement.</dd>
-        <dt>15 points</dt><dd>The plain-language judge scores the lesson, lab and diagram text.</dd></dl></div></li>
-      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Assessment and release quality · 25</span><dl>
-        <dt>10 points</dt><dd>Each question has four options, a clear stem and a role-based answer.</dd>
-        <dt>5 points</dt><dd>Each wrong option says why it is wrong.</dd>
-        <dt>10 points</dt><dd>The release report lists the exact change set and the four required checks.</dd></dl></div></li>
+      <li><div class="note note--blue" style="--r:-1deg"><span class="note-title">Is it correct, and can you prove it? · 30</span><dl>
+        <dt>12 points</dt><dd>Every fixed item teaches roles and short-lived passwords.</dd>
+        <dt>10 points</dt><dd>Every fixed item points to one of the approved AWS pages.</dd>
+        <dt>8 points</dt><dd>The fixes still say to give only the access that's needed.</dd></dl></div></li>
+      <li><div class="note note--green" style="--r:.8deg"><span class="note-title">Did it find everything? · 25</span><dl>
+        <dt>15 points</dt><dd>All five broken items were found, and none of the seven good ones were touched.</dd>
+        <dt>10 points</dt><dd>Each broken item is matched to the right exam topic.</dd></dl></div></li>
+      <li><div class="note note--yellow" style="--r:.6deg"><span class="note-title">Does it fit the exam, and is it clear? · 20</span><dl>
+        <dt>5 points</dt><dd>Each fixed item stays under the same exam section it started in.</dd>
+        <dt>15 points</dt><dd>The plain-language reviewer is happy with the lesson, lab and diagram.</dd></dl></div></li>
+      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Are the quiz and sign-off solid? · 25</span><dl>
+        <dt>10 points</dt><dd>Each quiz question has four answers, a clear question, and the role as the right answer.</dd>
+        <dt>5 points</dt><dd>Each wrong answer comes with a reason why it's wrong.</dd>
+        <dt>10 points</dt><dd>The sign-off lists exactly what changed and runs the four required checks.</dd></dl></div></li>
     </ul>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Technical contradiction</b>Any repaired text still tells a workload to store a long-term key.</div>
+      <div class="flow-box"><b>Still gives the bad advice</b>Any fixed text still tells a program to keep a long-lasting key.</div>
       <div class="flow-arrow">+</div>
-      <div class="flow-box"><b>Missing required asset</b>An affected asset is left out of the map, the teaching or the questions.</div>
+      <div class="flow-box"><b>Skipped something</b>A broken item was never found, rewritten or repaired.</div>
       <div class="flow-arrow">+</div>
-      <div class="flow-box"><b>Exam content or ambiguity</b>Text claims to come from a real exam, or a question has more than one defensible answer.</div>
+      <div class="flow-box"><b>Exam material, or two right answers</b>Text claims to come from a real exam, or a question has more than one defensible answer.</div>
     </div></div><figcaption>
-      <p>Four hard gates sit on top of the points. If any gate fails, the reward is 0.</p>
-      <p>Points measure how good the work is. Gates catch work that must never ship. The contradiction check reads the text one sentence at a time. A sentence fails when it pairs a key with a storing word ("keep", "paste", "baked into") and has no negation. So "do not store an access key" is fine, and "keep a backup access key in the image" is not. This is a fixed rule, not a model. Writing that dodges the rule's wording could still get past it.</p>
+      <p>On top of the points, four mistakes are deal-breakers. Make any one of them and the score is 0.</p>
+      <p>The points measure how good the work is. The deal-breakers catch work that should never be published, however good the rest looks. Think of a driving test: you can do everything else well, but running a red light fails you on the spot.</p>
+      <p>How does the "bad advice" check work? It reads the text one sentence at a time. It flags a sentence that mentions a key together with a word like "keep", "paste" or "baked into", unless the sentence also says "don't" or "never". So "do not store an access key" passes, and "keep a backup access key in the image" fails. To be honest about its limits: it's a fixed rule, not an AI. Someone clever with wording could get around it.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="judge">
-    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="judge">The plain-language judge</h2></div>
+    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="judge">The plain-language reviewer</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Short sentences</b>About 18 words on average, and none longer than 28.</div>
+      <div class="flow-box"><b>Short sentences</b>About 18 words on average, and none over 28.</div>
       <div class="flow-arrow">+</div>
-      <div class="flow-box"><b>Defined terms</b>Key terms such as "IAM role" and "temporary credentials" are explained where they appear.</div>
+      <div class="flow-box"><b>Explains its terms</b>Words like "IAM role" and "short-lived passwords" are explained where they show up.</div>
       <div class="flow-arrow">+</div>
-      <div class="flow-box"><b>A stated reason</b>The text says why, with words like "because" or "that way".</div>
+      <div class="flow-box"><b>Says why</b>The text gives a reason, with words like "because" or "that way".</div>
     </div></div><figcaption>
-      <p>The judge works the same way every time, so a grade can always be reproduced.</p>
-      <p>It is a stand-in for a human reviewer. It only checks what can be checked mechanically. A model-based judge could plug into the same interface. None was run in this series, because that needs a model API key. In one real run, the judge took 0.75 points off the reference diagram because its caption gave no reason. I reworded the caption, not the judge.</p>
+      <p>It gives the same score every time, so anyone can rerun it and get the same answer.</p>
+      <p>It's a stand-in for a person reading the lesson. It only checks what a program can check by counting and spotting words. You could swap in an AI reviewer that does the same job. I didn't run one here, because that needs an API key.</p>
+      <p>A real moment from building this: it marked down my own answer-key diagram, because the caption never said why. It was right. I fixed the caption, not the reviewer.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="proof">
-    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="proof">Prove the grader before trusting it</h2></div>
+    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="proof">Test the scoring before trusting it</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-kit-check.png" alt="Real terminal screenshot: certgym check grades careful 100, hasty 60.37 and careless 29.75 with reward 0, then catches four deliberate defects" width="2896" height="667" loading="lazy"></div><figcaption>
-      <p>Three different reviewers get three different scores, and every planted defect is caught.</p>
-      <p><code>certgym check</code> runs each scripted reviewer against the real MCP gym on this machine. The careful one scores 100. The hasty one finds every affected asset but cuts corners: it also changes a correct glossary entry, skips the blueprint items, and leaves no reasons for wrong options. It scores 60.37 and passes the gates. The careless one misses assets and repeats the old advice, so two gates fail and its reward is 0.</p>
-      <p>Then the check breaks the careful work four times, one defect at a time. Each time, the matching gate fires and the reward drops to 0.</p>
+      <p>Three different reviewers get three different scores, and every planted mistake gets caught.</p>
+      <p>I wrote three scripts that behave like three kinds of new hire. The <strong>careful</strong> one does everything properly and scores 100. The <strong>hasty</strong> one finds all five broken items, but it cuts corners. It also changes a glossary entry that was fine, skips matching items to exam topics, and doesn't explain the wrong answers. It scores 60.37. The <strong>careless</strong> one misses items and repeats the old bad advice. That hits two deal-breakers, so its score is 0.</p>
+      <p>Then the test takes the careful work and breaks it four times, one mistake at a time. Each time, the matching deal-breaker catches it and the score drops to 0. If a scoring rule can't catch the mistake it exists for, you'd want to find that out now, not after training on it.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="harbor">
-    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="harbor">Same task, three trials in Harbor</h2></div>
+    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="harbor">The same three, inside Harbor</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-episode-policies.png" alt="Real terminal screenshot: three Harbor trials of the episode task with final rewards 1.0, 0.6037 and 0.0, no exceptions" width="2896" height="695" loading="lazy"></div><figcaption>
-      <p>Harbor gives the same scores inside isolated containers.</p>
-      <p>A small Harbor agent runs each scripted policy inside a real trial of the one-container episode task. The policy starts the MCP gym over stdio, the same way a model agent would. Harbor's verifier returned 1.0, 0.6037 and 0.0, with no exceptions, in 10 to 12 seconds each. The scores match the local check.</p>
+      <p>Harbor gives the same three scores, each in its own clean room.</p>
+      <p>Next, I ran each of the three scripts as a real Harbor try of the all-in-one job from Part 4. Each script starts the gym and works through its tools, the same way an AI agent would. Harbor's grader gave 1.0, 0.60 and 0, with no errors, in about 10 to 12 seconds each. The scores match the quick test above.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" id="harborrl" aria-labelledby="harborrl-h">
-    <div class="chapter-head"><span class="chapter-num">05</span><h2 id="harborrl-h">HarborRL turns the trials into a batch</h2></div>
+    <div class="chapter-head"><span class="chapter-num">05</span><h2 id="harborrl-h">Handing the three tries to HarborRL</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-harborrl-batch.png" alt="Real terminal screenshot: HarborRL accepts the task, groups three Harbor trials with mean reward 0.5346 and advantages plus 0.4654, plus 0.0691 and minus 0.5346" width="2896" height="555" loading="lazy"></div><figcaption>
-      <p>HarborRL read our gym's real Harbor results and compared them.</p>
-      <p>HarborRL checked the task and accepted it (<code>NEEDS_PROBE</code>). It read each trial's result and reward file and wrote a receipt that ties each reward to its exact trial. Then it grouped the three attempts. The mean reward was 0.5346, so the careful attempt's advantage is +0.4654, the hasty one's is +0.0691 and the careless one's is −0.5346. A trainer would push the model toward the careful behaviour and away from the careless one.</p>
-      <p>One part is a stand-in. Scripted policies produce no model tokens, so each record carries placeholder tokens. HarborRL labels these records <code>CONTRACT_READY</code>, not <code>RL_READY</code>. That label is HarborRL's own safeguard against training on fake data. The rewards, receipts, grouping and advantages are all real. The tokens are not.</p>
+      <p>HarborRL read our real Harbor results and compared them, exactly as in <a href="../00-how-it-learns/">How it learns</a>.</p>
+      <p>First, it checked that the job is the kind it can use, and accepted it. Then it read each try's result, and wrote a receipt tying each score to its exact try. It grouped the three and worked out the average: 0.53. Taking the average away from each score gives the advantages: +0.47 for careful, +0.07 for hasty, and −0.53 for careless. A trainer would push the model toward the careful work and away from the careless work.</p>
+      <p>One part is pretend, and HarborRL says so. Our tries came from scripts, and scripts don't write tokens. So each record carries placeholder tokens. HarborRL labels those records <code>CONTRACT_READY</code> ("the shape is right") rather than <code>RL_READY</code> ("safe to train on"). That label is HarborRL's own safety catch. The scores, receipts, grouping and advantages are all real. The tokens aren't.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="real">
-    <div class="chapter-head"><span class="chapter-num">06</span><h2 id="real">What it takes to train for real</h2></div>
+    <div class="chapter-head"><span class="chapter-num">06</span><h2 id="real">What it would take to train for real</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>A model agent</b>Swap the scripted policy for a model-backed agent. The plan is four copies per task, so each group has four attempts to compare.</div>
+      <div class="flow-box"><b>A real AI agent</b>Swap the scripts for an AI model. The plan is four tries per job, so each group has four to compare.</div>
       <div class="flow-arrow">+</div>
-      <div class="flow-box"><b>Real tokens</b>The model server has to record every request's tokens and log-probabilities, so HarborRL can mark the records RL_READY.</div>
+      <div class="flow-box"><b>Real tokens</b>A model server that records every token and how likely it was, so HarborRL marks the records safe to train on.</div>
       <div class="flow-arrow">+</div>
-      <div class="flow-box"><b>More tasks and GPUs</b>One gym is a demonstration. Training needs many reviewed tasks and GPUs for the policy update.</div>
+      <div class="flow-box"><b>More jobs and GPUs</b>One gym shows the idea. Real training needs many reviewed jobs, and GPUs to do the training.</div>
     </div></div><figcaption>
       <p>Those three things are what's left, and none of them ran here.</p>
-      <p>The gym, the grader and the handoff to HarborRL are ready for them. The missing pieces are a model API key, a token-recording model server and GPU capacity. I'm not claiming any part of that loop has run.</p>
+      <p>The gym, the scoring and the link to HarborRL are ready for them. What's missing is an AI model with an API key, a model server that records tokens, and GPUs. I'm not claiming any of that part has run.</p>
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we proved</span><p>The rubric scores good, rushed and careless work differently. Each hard gate fires on the defect it exists to catch. Harbor and the local check agree on every score. HarborRL accepted three real Harbor trials of our gym and produced the advantages a trainer would use. The only stand-in is the token data, and HarborRL labels it.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The checklist tells careful, rushed and sloppy work apart. Each deal-breaker catches the mistake it's there for. Harbor and the quick test agree on every score. And HarborRL accepted three real tries of our job and produced the advantages a trainer would use. The only pretend part is the tokens, and HarborRL labels them.</p></div></section>
 
-  <aside class="source-note"><strong>Sources:</strong> <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at revision 419aea8, <a href="https://docs.harborframework.com/agents/custom-agents">Harbor custom agents</a>, <a href="https://docs.harborframework.com/rewardkit/judge-criteria">Harbor judge criteria</a>, and the IAM sources listed in Part 3.</aside>
+  <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at version 419aea8, <a href="https://docs.harborframework.com/agents/custom-agents">Harbor's docs on custom agents</a>, <a href="https://docs.harborframework.com/rewardkit/judge-criteria">Harbor's docs on AI reviewers</a>, and the AWS pages listed in Part 3.</aside>
 
-  <nav class="wrap pager"><a class="note note--orange" href="../04-gym-kit/"><span class="note-num">&larr; Part 4</span><span class="note-title">Package it with a gym kit</span></a><a class="note note--yellow" href="../architecture/"><span class="note-num">Map &rarr;</span><span class="note-title">How the pieces fit</span></a></nav>
-  <p class="wrap fine">Morteza Kiadi, 2026. All course content in this lab is synthetic. Placeholder tokens are labelled wherever they appear.</p>
+  <nav class="wrap pager"><a class="note note--orange" href="../04-gym-kit/"><span class="note-num">&larr; Part 4</span><span class="note-title">A kit for building gyms</span></a><a class="note note--yellow" href="../architecture/"><span class="note-num">Map &rarr;</span><span class="note-title">How the pieces fit</span></a></nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. Every course item here is one we wrote ourselves. Pretend tokens are labelled wherever they appear.</p>
 </main>
 <div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>
 <script>(function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');function close(){z.classList.remove('open');z.hidden=true}document.querySelectorAll('.fig img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;zi.alt=i.alt;z.hidden=false;z.classList.add('open')})});z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>

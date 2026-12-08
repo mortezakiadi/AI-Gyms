@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From Reward to Training Data | RL Gyms</title>
-<meta name="description" content="Run HarborRL's CPU walkthrough and see how real verifier rewards become a comparison group, while keeping fixture tokens separate from real model training.">
-<meta property="og:title" content="From Reward to Training Data">
-<meta property="og:description" content="Harbor grades attempts. HarborRL turns scored trajectories into training data.">
+<title>From a Score to Training | RL Gyms</title>
+<meta name="description" content="A score alone can't teach a model. Here's how HarborRL turns a group of scored tries into the comparison a trainer needs, shown with HarborRL's own small demo.">
+<meta property="og:title" content="From a Score to Training">
+<meta property="og:description" content="How HarborRL turns a group of scored tries into the comparison a trainer needs.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F5F7F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,88 +16,95 @@
 </head>
 <body>
 <main>
-  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#real-output">Real output</a><a href="https://github.com/mortezakiadi/AI-Gyms">Source on GitHub</a></nav></div>
+  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#real-output">The real run</a><a href="https://github.com/mortezakiadi/AI-Gyms">Source on GitHub</a></nav></div>
 
   <header class="wrap brief-hero">
     <p class="kicker">Part 2 of 5</p>
-    <h1>From Reward to Training Data</h1>
+    <h1>From a Score to Training</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
-    <p class="lede">Harbor tells us what happened. HarborRL arranges many scored attempts so a trainer can prefer the better behaviour.</p>
-    <ul class="parts-bar"><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><span aria-current="page">2. Reward to training</span></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <p class="lede">Harbor tells us how one try went. HarborRL lines up several tries side by side so the trainer can see which ones were better.</p>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><span aria-current="page">2. Reward to training</span></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--blue"><span class="note-title">The big idea</span><p>One score cannot teach a model much. Training becomes possible when the model tries the same kind of task several times, the grader scores each attempt, and the trainer can compare what went better and what went worse.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--blue"><span class="note-title">The big idea</span><p>A single score doesn't tell a model much. "You got 0.6" doesn't say what to change. But "this try beat your other tries, and that one didn't" does. So the model has to try the same job a few times, and something has to put those tries side by side. In our setup, that something is HarborRL.</p></div></section>
 
   <section class="wrap chapter" aria-labelledby="handoff">
-    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="handoff">The handoff between Harbor and HarborRL</h2></div>
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="handoff">What gets passed along after a try</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Harbor trial</b>Instruction<br>Tool calls<br>Agent messages<br>Verifier reward</div>
+      <div class="flow-box"><b>From Harbor</b>What the job was<br>What the agent did<br>The score it got</div>
+      <div class="flow-arrow">+</div>
+      <div class="flow-box"><b>From the model server</b>Every token the model wrote, and how likely each one was when it picked it</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>Training record</b>Tokens<br>Old probabilities<br>Reward<br>Identity and evidence</div>
-      <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>HarborRL batch</b>Several attempts grouped together, with a relative advantage for each.</div>
-    </div></div><figcaption><p>The reward is only one piece of the training record.</p><p>A trainer also needs the exact model output and the probabilities that produced it. Harbor gives the task result and evidence. The model-serving layer supplies token-level data. HarborRL checks the identities, joins the evidence, and prepares a batch.</p></figcaption></figure>
+      <div class="flow-box"><b>HarborRL joins them</b>It puts each score next to the exact words that earned it, then groups tries at the same job.</div>
+    </div></div><figcaption>
+      <p>The score is only half of what a trainer needs.</p>
+      <p>Remember from <a href="../00-how-it-learns/">How it learns</a>: training works by making good tries' tokens a little more likely. To do that, the trainer needs to know exactly which tokens the model wrote, and how likely each one was at the time. Harbor doesn't have that. The <strong>model server</strong>, the program actually running the model, does.</p>
+      <p>HarborRL's job is to match the two up carefully. If a score got attached to the wrong try, the trainer would reward the wrong behaviour. So HarborRL checks that every score belongs to the right try and the right version of the task before using it.</p>
+    </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="comparison">
-    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="comparison">Why compare attempts?</h2></div>
+    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="comparison">The simplest possible group</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Attempt A</b>Writes “try again”<br>Reward: 0<br>Advantage: −0.5</div>
+      <div class="flow-box"><b>Try 1</b>Writes "try again"<br>Score: 0<br>Advantage: −0.5</div>
       <div class="flow-arrow">vs.</div>
-      <div class="flow-box"><b>Group mean</b>Average reward: 0.5<br>The midpoint for this pair.</div>
+      <div class="flow-box"><b>The average</b>(0 + 1) ÷ 2 = 0.5</div>
       <div class="flow-arrow">vs.</div>
-      <div class="flow-box"><b>Attempt B</b>Writes “ok”<br>Reward: 1<br>Advantage: +0.5</div>
-    </div></div><figcaption><p>The advantage says how an attempt performed relative to its group.</p><p>The CPU walkthrough uses the simplest possible pair. The failed attempt sits below the average, and the successful attempt sits above it. A policy update can then reduce the likelihood of the weaker response and increase the likelihood of the stronger one.</p></figcaption></figure>
+      <div class="flow-box"><b>Try 2</b>Writes "ok"<br>Score: 1<br>Advantage: +0.5</div>
+    </div></div><figcaption>
+      <p>HarborRL comes with a tiny practice job to show the idea.</p>
+      <p>The job is: "create a file that says <em>ok</em>". One try writes "try again" and fails. The other writes "ok" and passes. The average of the two scores is 0.5. Take the average away from each score, and you get the <strong>advantage</strong>: −0.5 for the failure and +0.5 for the success. A trainer would push the model toward the second try and away from the first.</p>
+    </figcaption></figure>
   </section>
 
   <section class="wrap chapter" id="real-output" aria-labelledby="run">
-    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="run">Run the HarborRL walkthrough</h2></div>
+    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="run">Running HarborRL's demo</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-harborrl-run.png" alt="Real terminal screenshot of the HarborRL CPU walkthrough producing rewards zero and one and exporting a training batch" width="2896" height="553" loading="lazy"></div><figcaption>
-      <p>This is the real output from HarborRL's CPU walkthrough.</p>
-      <p>The program creates a Harbor-format task, runs its real verifier against one incorrect and one correct scripted attempt, collects reward receipts, and exports a grouped training batch. The output explicitly says that it performs no model inference, sandbox allocation or GPU weight update.</p>
-      <p>That limitation matters. The run proves the data contract from reward to batch; it does not prove that a language model improved.</p>
+      <p>This is what it printed when I ran it on my laptop.</p>
+      <p>It set up the tiny job, ran its real grader on the two tries, got scores of 0 and 1, and wrote out a <strong>training batch</strong>. A training batch is the file a trainer reads: the tries, their scores, and their advantages, all in one place.</p>
+      <p>Read the third line of the output. It says no model was run, no sandbox was used, and no training happened. The two tries were scripted, and the "tokens" are made-up placeholders. So this demo shows how the data is shaped and checked. It doesn't show a model getting better, and I'm not claiming it does.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="inside">
-    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="inside">What goes into the batch?</h2></div>
+    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="inside">What's inside one record</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Evidence</b>Task identity<br>Trial identity<br>Verifier receipt<br>Reward</div>
+      <div class="flow-box"><b>Proof of the score</b>Which job<br>Which try<br>The grader's receipt<br>The score</div>
       <div class="flow-arrow">+</div>
-      <div class="flow-box"><b>Model trace</b>Input tokens<br>Output tokens<br>Old log probabilities<br>Loss mask</div>
+      <div class="flow-box"><b>What the model wrote</b>The prompt it saw<br>The tokens it wrote<br>How likely each token was</div>
       <div class="flow-arrow">=</div>
-      <div class="flow-box"><b>Training unit</b>Reward<br>Relative advantage<br>Policy version<br>Validated provenance</div>
+      <div class="flow-box"><b>One training record</b>The score<br>The advantage<br>Which model version made it</div>
     </div></div><figcaption>
-      <p>HarborRL keeps the score attached to the attempt that earned it.</p>
-      <p>This prevents a reward from being accidentally paired with another model response. In the walkthrough, the token values are fixtures. In a training run, they must come from the actual model rollout.</p>
-      <div class="snippet"><span class="snippet-label">The walkthrough's final contract check</span><pre class="code"><code>rewards = [0.0, 1.0]
+      <p>Each try becomes one record, and the score stays tied to it.</p>
+      <p>One detail matters for training. Only the tokens the model <em>wrote</em> get nudged. The prompt it was given doesn't, because the model didn't choose those words.</p>
+      <div class="snippet"><span class="snippet-label">The last check before the demo writes its file</span><pre class="code"><code>rewards = [0.0, 1.0]
 advantages = [-0.5, 0.5]
 <span class="code-focus">assert weaker_attempt &lt; group_average &lt; stronger_attempt</span>
 export_the_grouped_training_batch()</code></pre></div>
-      <div class="code-explain">The walkthrough stops if the reward order or group-normalized advantages are wrong. A green message means this contract passed.</div>
+      <div class="code-explain">The demo refuses to write the file unless the failing try sits below the average and the passing try sits above it. If you see "PASS", that check held.</div>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="our-gym">
-    <div class="chapter-head"><span class="chapter-num">05</span><h2 id="our-gym">Connect this to the certification gym</h2></div>
+    <div class="chapter-head"><span class="chapter-num">05</span><h2 id="our-gym">How this applies to our certification job</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Four agent copies</b>Each reviews the same kind of synthetic content with its own isolated MCP gym.</div>
+      <div class="flow-box"><b>Four tries</b>The same model refreshes the same practice content four times, each in its own clean room.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>Harbor rewards</b>Technical accuracy, source use, impact coverage and teaching clarity become scores.</div>
+      <div class="flow-box"><b>Four scores</b>Harbor's grader checks each one: is it correct, did it cite AWS, did it miss anything, is it clear?</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>HarborRL group</b>The trainer compares all four trajectories and prepares one policy-update batch.</div>
+      <div class="flow-box"><b>One group</b>HarborRL lines up the four and works out which beat the average.</div>
     </div></div><figcaption>
-      <p>The public certification gym is ready for evaluation, but not yet for a real policy update.</p>
-      <p>Part 1 used the Oracle solution to prove the environment. Real training requires model-backed trials that retain token IDs and log probabilities, a larger human-reviewed task collection, and suitable GPU infrastructure. Those are requirements, not details to hide behind a screenshot. Part 5 takes the next step: HarborRL reads real Harbor trials of our own certification gym.</p>
+      <p>That's the plan for the real thing. This demo is the small version of it.</p>
+      <p>To train for real, we'd need three more things: an actual AI model making the tries, a model server that records its tokens, and GPUs for the training. In Part 5, we get one step closer. HarborRL reads real Harbor results from our own certification gym, not from its built-in demo.</p>
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we proved</span><p>Harbor and HarborRL meet at a clean boundary. Harbor runs and grades an attempt. HarborRL validates the scored trajectory, compares it with related attempts, and prepares the trainer's input. The CPU walkthrough proves that handoff while clearly labeling the parts it simulates.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>Harbor and HarborRL hand off cleanly. Harbor runs a try and scores it. HarborRL checks the score, lines it up with other tries at the same job, and works out the advantages a trainer needs. The demo is honest about which parts are pretend.</p></div></section>
 
-  <aside class="source-note"><strong>Sources:</strong> <a href="https://github.com/datamllab/HarborRL">HarborRL</a>, <a href="https://github.com/harbor-framework/harbor">Harbor</a>, and the <a href="https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/harbor_rl">Harbor RL cookbook recipe</a>. The screenshot was captured from HarborRL revision 419aea89011c0c2275a8ab0fc91004fd86efa3bd.</aside>
+  <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://github.com/datamllab/HarborRL">HarborRL</a> (the screenshot is from version 419aea8), <a href="https://github.com/harbor-framework/harbor">Harbor</a>, and <a href="https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/harbor_rl">Harbor's example of using its tasks for training</a>.</aside>
 
-  <nav class="wrap pager"><a class="note note--yellow" href="../01-meet-the-gym/"><span class="note-num">&larr; Part 1</span><span class="note-title">Meet the agent gym</span></a><a class="note note--green" href="../03-long-horizon-refresh/"><span class="note-num">Part 3 &rarr;</span><span class="note-title">Build a long-horizon gym</span></a></nav>
-  <p class="wrap fine">Morteza Kiadi, 2026. The walkthrough uses fixture tokens and does not claim a GPU policy update.</p>
+  <nav class="wrap pager"><a class="note note--yellow" href="../01-meet-the-gym/"><span class="note-num">&larr; Part 1</span><span class="note-title">Meet the agent gym</span></a><a class="note note--green" href="../03-long-horizon-refresh/"><span class="note-num">Part 3 &rarr;</span><span class="note-title">A longer job</span></a></nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. The demo uses placeholder tokens and trains nothing.</p>
 </main>
 <div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>
 <script>(function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');function close(){z.classList.remove('open');z.hidden=true}document.querySelectorAll('.fig img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;zi.alt=i.alt;z.hidden=false;z.classList.add('open')})});z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>

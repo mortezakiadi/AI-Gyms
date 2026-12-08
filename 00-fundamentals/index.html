@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentals: What an RL Gym Is | RL Gyms</title>
+<meta name="description" content="The basics every later part builds on: reinforcement learning, the agent and environment loop, a classic gym, how an agent gym differs, and the purpose and architecture of each component.">
+<meta property="og:title" content="Fundamentals: What an RL Gym Is">
+<meta property="og:description" content="Agent, environment, observation, action, reward, episode, policy. Then the same ideas for AI agents, and the job of each component.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<svg class="arch-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C42E2E"/></marker>
+    <marker id="tip-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F2A4D"/></marker>
+  </defs>
+</svg>
+<main>
+  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#loop">The loop</a><a href="#agent-gym">Agent gyms</a><a href="#components">Components</a><a href="#scenarios">The scenarios</a><a href="#words">Words</a></nav></div>
+
+  <header class="wrap brief-hero">
+    <p class="kicker">Start here · 1 of 2</p>
+    <h1>Fundamentals: What an RL Gym Is</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
+    <p class="lede">The ideas every later part builds on, one at a time, with no prior knowledge needed.</p>
+    <ul class="parts-bar"><li><span aria-current="page">Basics</span></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
+  </header>
+
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>Reinforcement learning is learning by trying. Nobody shows the learner the right answer. It tries something, gets a score, and slowly does more of what scored well. A gym is the safe place where that trying happens, and where every attempt can be scored the same way.</p></div></section>
+
+  <section class="wrap chapter" id="loop" aria-labelledby="loop-h">
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="loop-h">The loop at the heart of it</h2></div>
+    <figure class="fig">
+      <div class="card">
+        <svg class="arch" viewBox="0 0 1200 400" role="img" aria-labelledby="f1-title f1-desc">
+          <title id="f1-title">The agent and environment loop</title>
+          <desc id="f1-desc">The agent sends an action to the environment. The environment sends back an observation and a reward. The loop repeats until the episode ends.</desc>
+          <rect class="box f-yellow" x="70" y="110" width="330" height="180"/>
+          <text class="t" x="95" y="150">Agent</text>
+          <text class="s" x="95" y="182">the learner</text>
+          <text class="s" x="95" y="207">its policy decides</text>
+          <text class="s" x="95" y="232">what to do next</text>
+          <rect class="box f-green" x="800" y="110" width="330" height="180"/>
+          <text class="t" x="825" y="150">Environment</text>
+          <text class="s" x="825" y="182">the world it acts in</text>
+          <text class="s" x="825" y="207">changes when it acts</text>
+          <text class="s" x="825" y="232">and keeps the score</text>
+          <path class="wire" d="M402 150 C 540 70, 660 70, 797 150"/>
+          <text class="lbl" x="600" y="70" text-anchor="middle">1. action</text>
+          <path class="wire ink" d="M797 250 C 660 330, 540 330, 403 250"/>
+          <text class="lbl" x="600" y="345" text-anchor="middle">2. observation + reward</text>
+          <text class="gt" x="600" y="205" text-anchor="middle">repeat until</text>
+          <text class="gt" x="600" y="235" text-anchor="middle">the episode ends</text>
+        </svg>
+      </div>
+      <figcaption>
+        <p>Every gym, simple or complex, runs this loop.</p>
+        <ul>
+          <li>The <strong>agent</strong> is the learner. Its <strong>policy</strong> is its way of deciding: given what it sees, what does it do?</li>
+          <li>The <strong>environment</strong> is the world the agent acts in.</li>
+          <li>An <strong>observation</strong> is what the agent can see right now.</li>
+          <li>An <strong>action</strong> is one thing the agent chooses to do.</li>
+          <li>A <strong>reward</strong> is a number that says how good the result was.</li>
+          <li>One trip around the loop is a <strong>timestep</strong>. All the timesteps from start to finish make an <strong>episode</strong>.</li>
+        </ul>
+        <p>An episode can end in two ways. It is <strong>terminated</strong> when the task is done or clearly failed. It is <strong>truncated</strong> when time runs out first. Learning means adjusting the policy so that, over many episodes, the total reward goes up.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="classic-h">
+    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="classic-h">A classic gym you can run</h2></div>
+    <figure class="fig">
+      <div class="card" style="max-width:36rem;margin-inline:auto"><img src="images/real-mountain-car-start.png" alt="The Mountain Car environment: a small car at the bottom of a valley, with a flag on top of the right hill" width="600" height="400" loading="lazy"></div>
+      <figcaption>
+        <p>Mountain Car is a standard practice world from Gymnasium, the common toolkit for RL environments.</p>
+        <p>A small car sits in a valley. Its engine is too weak to drive straight up the right hill to the flag. It has to rock back and forth to build up speed. That makes it a good first puzzle: the right move now (backing up the left slope) only pays off later.</p>
+      </figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="card"><img src="images/real-classic-gym.png" alt="Real terminal screenshot: Mountain Car's observation and action spaces, the first three steps each with reward minus one, and an episode truncated after 200 steps with total reward minus 200" width="1330" height="527" loading="lazy"></div>
+      <figcaption>
+        <p>Here is the loop run for real, with an agent that picks actions at random.</p>
+        <ul>
+          <li>The <strong>observation</strong> is two numbers: the car's position and its speed. The <strong>observation space</strong> gives their limits.</li>
+          <li>The <strong>action space</strong> is three choices: push left, do nothing, or push right.</li>
+          <li>The <strong>reward</strong> is −1 for every step, so finishing sooner scores better.</li>
+          <li>The random agent never reached the flag. After 200 steps, the episode was <strong>truncated</strong>, for a total reward of −200.</li>
+        </ul>
+        <div class="snippet"><span class="snippet-label">The whole loop in Gymnasium</span><pre class="code"><code>observation, info = env.reset()
+while not (terminated or truncated):
+    action = env.action_space.sample()      # the policy: random for now
+<span class="code-focus">    observation, reward, terminated, truncated, info = env.step(action)</span>
+    total += reward</code></pre></div>
+        <div class="code-explain">One call to step is one timestep. It takes an action and returns the next observation, the reward, and whether the episode is over. A real agent would replace the random choice with a policy that learns.</div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap chapter" id="agent-gym" aria-labelledby="agent-h">
+    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="agent-h">From a classic gym to an agent gym</h2></div>
+    <figure class="fig"><div class="card diagram">
+      <div class="flow-row">
+        <div class="flow-box"><b>Same idea</b>Classic gym<br>(Mountain Car)</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Agent gym</b>Our certification gym<br>(an MCP server)</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-box"><b>Why it changes</b>The agent is a language model doing office work</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box"><b>Observation</b>Position and speed</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Observation</b>The text a tool returns: a lesson, a question, a source</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-box">A model reads words, not sensor numbers.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box"><b>Action</b>Push left, do nothing, push right</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Action</b>A tool call, such as <code>get_asset("lab-cred-02")</code> or <code>submit(...)</code></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-box">The tools and their inputs are the action space.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box"><b>Reward</b>−1 on every step</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Reward</b>One score at the end, from a grader that checks the work</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-box">You can only judge a review once it is finished.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box"><b>Episode</b>Up to 200 steps</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Episode</b>One attempt at the job, called a trial</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-box">Many trials run side by side, each in its own sandbox.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box"><b>Policy</b>A small table or network</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Policy</b>The model's weights</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-box">Training changes the weights, not the gym.</div>
+      </div>
+    </div><figcaption>
+      <p>The loop stays the same. What fills each slot changes.</p>
+      <p>Two changes matter most. First, the reward usually arrives only at the end, so the agent must do a long chain of steps before it learns how it did. Second, the score comes from a <strong>grader</strong>, also called a verifier. A grader is a program that checks finished work. It has to be fair and hard to fool, because the agent will learn whatever the grader rewards.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" id="components" aria-labelledby="comp-h">
+    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="comp-h">The components and what each one is for</h2></div>
+    <figure class="fig">
+      <div class="card">
+        <svg class="arch" viewBox="0 0 1200 700" role="img" aria-labelledby="f2-title f2-desc">
+          <title id="f2-title">The components of an RL gym for agents</title>
+          <desc id="f2-desc">A task definition feeds a sandbox. Inside the sandbox, the agent and the environment run the loop, and a grader scores the result afterwards. The runner records the trial. The training bridge groups trials, and the trainer updates the policy, which goes back to the agent.</desc>
+          <rect class="box f-white" x="40" y="30" width="320" height="140"/>
+          <text class="t" x="60" y="65">1. Task definition</text>
+          <text class="s" x="60" y="95">what the job is: instruction,</text>
+          <text class="s" x="60" y="118">environment, grader rules,</text>
+          <text class="s" x="60" y="141">a known-good solution</text>
+          <rect class="group dashed" x="420" y="30" width="740" height="420"/>
+          <text class="gt" x="440" y="65">One trial = one episode, in its own sandbox</text>
+          <rect class="box f-yellow" x="450" y="95" width="290" height="150"/>
+          <text class="t" x="470" y="130">2. Agent</text>
+          <text class="s" x="470" y="160">a model plus the program</text>
+          <text class="s" x="470" y="183">that runs it. Its policy</text>
+          <text class="s" x="470" y="206">chooses each action.</text>
+          <rect class="box f-green" x="840" y="95" width="290" height="150"/>
+          <text class="t" x="860" y="130">3. Environment</text>
+          <text class="s" x="860" y="160">the MCP gym: data, tools,</text>
+          <text class="s" x="860" y="183">saved state, a log of</text>
+          <text class="s" x="860" y="206">every action, a clean reset</text>
+          <path class="wire" d="M742 140 H837"/>
+          <text class="lbl" x="790" y="128" text-anchor="middle">action</text>
+          <path class="wire ink" d="M838 200 H743"/>
+          <text class="lbl" x="790" y="228" text-anchor="middle">observation</text>
+          <rect class="box f-orange" x="640" y="300" width="300" height="125"/>
+          <text class="t" x="660" y="335">4. Grader</text>
+          <text class="s" x="660" y="363">runs after the agent stops,</text>
+          <text class="s" x="660" y="386">reads the saved work, turns</text>
+          <text class="s" x="660" y="409">it into a reward</text>
+          <path class="wire" d="M985 247 L 905 297"/>
+          <text class="lbl" x="985" y="285">evidence</text>
+          <path class="wire" d="M362 100 H447"/>
+          <rect class="box f-blue" x="40" y="250" width="320" height="175"/>
+          <text class="t" x="60" y="285">5. Runner</text>
+          <text class="s" x="60" y="315">builds the sandbox, runs the</text>
+          <text class="s" x="60" y="338">agent, then the grader;</text>
+          <text class="s" x="60" y="361">records the trajectory and</text>
+          <text class="s" x="60" y="384">reward; runs many in parallel</text>
+          <path class="wire ink" d="M638 362 H363"/>
+          <text class="lbl" x="500" y="350" text-anchor="middle">reward</text>
+          <rect class="box f-pink" x="40" y="520" width="520" height="160"/>
+          <text class="t" x="60" y="555">6. Training bridge</text>
+          <text class="s" x="60" y="585">checks each reward belongs to its trial,</text>
+          <text class="s" x="60" y="608">groups attempts at the same task,</text>
+          <text class="s" x="60" y="631">and says which did better than the rest</text>
+          <rect class="box dashed" x="640" y="520" width="520" height="160"/>
+          <text class="t" x="660" y="555">7. Trainer</text>
+          <text class="s" x="660" y="585">nudges the policy toward the better</text>
+          <text class="s" x="660" y="608">attempts and away from the worse ones,</text>
+          <text class="s" x="660" y="631">then hands the new policy to the agent</text>
+          <path class="wire" d="M200 427 V517"/>
+          <text class="lbl" x="215" y="480">many trials</text>
+          <path class="wire dashed" d="M562 600 H637"/>
+          <path class="wire dashed" d="M700 518 V 480 H 595 V 249"/>
+          <text class="lbl" x="712" y="503">new policy goes back to the agent</text>
+        </svg>
+      </div>
+      <figcaption>
+        <p>Seven parts, and each one has a single job.</p>
+        <ol class="steps-list">
+          <li><strong>Task definition.</strong> Says what the job is before anyone starts. It holds the instruction, how to build the environment, the grading rules and a known-good solution. In this series it is a Harbor task folder.</li>
+          <li><strong>Agent.</strong> Does the work. It is a model plus the program that feeds it observations and turns its replies into actions. The model's weights are the policy.</li>
+          <li><strong>Environment.</strong> The world the agent acts in. Here it is an MCP server, the <strong>MCP gym</strong>. It holds the data, offers the actions as tools, saves what the agent submits, logs every call, and starts fresh for each trial.</li>
+          <li><strong>Grader.</strong> Turns finished work into a number. It runs only after the agent stops, and it reads the evidence the environment saved. In Harbor it is called the verifier.</li>
+          <li><strong>Runner.</strong> Runs the whole trial: builds the sandbox, starts the agent, enforces time limits, runs the grader, and records the trajectory and the reward. Running many trials together is a job. Here the runner is <strong>Harbor</strong>.</li>
+          <li><strong>Training bridge.</strong> Prepares graded trials for training. It checks that each reward belongs to the right trial, groups several attempts at the same task, and works out which ones did better than average. Here it is <strong>HarborRL</strong>.</li>
+          <li><strong>Trainer.</strong> Changes the model's weights using the bridge's output, so the next policy does more of what worked. It needs a model server and GPUs. It is described in this series, not run.</li>
+        </ol>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="why-h">
+    <div class="chapter-head"><span class="chapter-num">05</span><h2 id="why-h">Why the parts are kept apart</h2></div>
+    <ul class="owners">
+      <li><div class="note note--green" style="--r:-1deg"><span class="note-title">The agent can't grade itself</span><dl><dd>The grader runs after the agent stops, and the agent never sees the grading rules. If it could read them, it could learn to satisfy the checks instead of doing the job.</dd></dl></div></li>
+      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">The environment owns the evidence</span><dl><dd>Only the environment writes the saved work and the log of actions. The grader judges what really happened, not what the agent says happened.</dd></dl></div></li>
+      <li><div class="note note--yellow" style="--r:.6deg"><span class="note-title">Every trial starts the same</span><dl><dd>Each trial gets a fresh sandbox and a clean environment. Then a difference in score comes from a difference in behaviour, not from leftovers of an earlier run.</dd></dl></div></li>
+      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Attempts are compared, not judged alone</span><dl><dd>A score of 0.6 means little by itself. Next to a 1.0 and a 0.0 on the same task, it says "better than average, but not the best". That comparison is what the trainer learns from.</dd></dl></div></li>
+    </ul>
+    <figure class="fig"><div class="card diagram"><div class="flow-row">
+      <div class="flow-box"><b>Group of attempts</b>Same task, several tries: rewards 1.0, 0.6 and 0.0</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><b>Group average</b>(1.0 + 0.6 + 0.0) ÷ 3 ≈ 0.53</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><b>Advantage</b>Each reward minus the average: about +0.47, +0.07 and −0.53</div>
+    </div></div><figcaption>
+      <p>The advantage is how much better or worse one attempt did than its group.</p>
+      <p>A positive advantage means "do more of this". A negative one means "do less of this". Comparing tries within a group like this is the heart of a training method called GRPO. The next page, <a href="../00-how-it-learns/">How it learns</a>, walks through it step by step and shows where each of our tools fits.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" id="scenarios" aria-labelledby="scen-h">
+    <div class="chapter-head"><span class="chapter-num">06</span><h2 id="scen-h">How each scenario uses these parts</h2></div>
+    <ul class="owners">
+      <li><div class="note note--yellow" style="--r:-1deg"><span class="note-title">Part 1 · one question</span><dl>
+        <dt>Environment</dt><dd>A small MCP gym with 5 tools: read the draft, the rules, the learner feedback and the source, then submit a review.</dd>
+        <dt>Episode</dt><dd>One trial with one task.</dd>
+        <dt>Reward</dt><dd>Six checks. Using every tool, the right answer and the right source are hard gates.</dd></dl></div></li>
+      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">Part 2 · reward to training</span><dl>
+        <dt>Bridge</dt><dd>HarborRL's own demo: two scripted attempts, rewards 0 and 1.</dd>
+        <dt>Shows</dt><dd>How a group of graded attempts becomes advantages and a training batch.</dd></dl></div></li>
+      <li><div class="note note--green" style="--r:.6deg"><span class="note-title">Part 3 · long horizon</span><dl>
+        <dt>Environment</dt><dd>The SAA-C03 Domain 1 gym: 12 made-up assets and 10 tools.</dd>
+        <dt>Episode</dt><dd>One trial in four milestones. The saved state carries over between them.</dd>
+        <dt>Reward</dt><dd>One per milestone. A low score stops the run early.</dd></dl></div></li>
+      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Parts 4 and 5 · kit, grader, bridge</span><dl>
+        <dt>Kit</dt><dd>certgym builds the environment and packages the task for Harbor.</dd>
+        <dt>Grader</dt><dd>The 100-point rubric with four hard gates.</dd>
+        <dt>Bridge</dt><dd>HarborRL groups three real Harbor trials and works out their advantages.</dd></dl></div></li>
+    </ul>
+  </section>
+
+  <section class="wrap chapter" id="words" aria-labelledby="words-h">
+    <div class="chapter-head"><span class="chapter-num">07</span><h2 id="words-h">The words, in one place</h2></div>
+    <figure class="fig"><div class="card diagram"><dl class="glossary">
+      <dt>Agent</dt><dd>The learner that acts. Here, a model plus the program that runs it.</dd>
+      <dt>Policy</dt><dd>How the agent decides what to do from what it sees. For a model, its weights.</dd>
+      <dt>Environment</dt><dd>The world the agent acts in. Here, the MCP gym.</dd>
+      <dt>MCP</dt><dd>Model Context Protocol: a standard way for a model to discover and call tools.</dd>
+      <dt>Observation · action</dt><dd>What the agent sees, and one thing it does. Here, a tool's reply, and a tool call.</dd>
+      <dt>Reward</dt><dd>A number that says how good the result was. Here, 0 to 1.</dd>
+      <dt>Episode · trial</dt><dd>One attempt from start to finish. Harbor calls it a trial.</dd>
+      <dt>Trajectory</dt><dd>The full record of one attempt: every message and action, in order.</dd>
+      <dt>Grader · verifier</dt><dd>The program that checks finished work and gives the reward.</dd>
+      <dt>Rubric · hard gate</dt><dd>The list of checks with their points, and the checks that set the reward to 0 if they fail.</dd>
+      <dt>Job</dt><dd>Many trials run together.</dd>
+      <dt>Rollout</dt><dd>Running the current policy to collect trajectories for training.</dd>
+      <dt>Token</dt><dd>A small piece of text, about a word, that a model writes one at a time.</dd>
+      <dt>Advantage</dt><dd>How much better or worse an attempt did than the average of its group.</dd>
+      <dt>GRPO</dt><dd>Group Relative Policy Optimization: the training method that compares tries within a group. See <a href="../00-how-it-learns/">How it learns</a>.</dd>
+      <dt>Training batch</dt><dd>Grouped trajectories with their rewards and advantages, ready for the trainer.</dd>
+    </dl></div></figure>
+  </section>
+
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">Where to go next</span><p>You now know the words. Next, <a href="../00-how-it-learns/">How it learns</a> shows the actual training method, GRPO, and exactly where the MCP gym, Harbor and HarborRL fit into it. After that, Part 1 builds the smallest gym and runs it for real.</p></div></section>
+
+  <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://gymnasium.farama.org/introduction/basic_usage/">Gymnasium basic usage</a>, <a href="https://gymnasium.farama.org/environments/classic_control/mountain_car/">Gymnasium Mountain Car</a>, <a href="https://docs.harborframework.com/core-concepts">Harbor core concepts</a>, and <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at revision 419aea8. The Mountain Car output and picture come from a run of the lab in this repository.</aside>
+
+  <nav class="wrap pager"><a class="note note--blue" href="../"><span class="note-num">&larr; All guides</span><span class="note-title">Back to RL Gyms</span></a><a class="note note--pink" href="../00-how-it-learns/"><span class="note-num">Next &rarr;</span><span class="note-title">How the agent learns</span></a></nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>
+<script>(function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');function close(){z.classList.remove('open');z.hidden=true}document.querySelectorAll('.fig img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;zi.alt=i.alt;z.hidden=false;z.classList.add('open')})});z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>
+</body>
+</html>

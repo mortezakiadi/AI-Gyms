@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build a Long-Horizon Gym | RL Gyms</title>
-<meta name="description" content="A four-milestone SAA-C03 Domain 1 content refresh: find every affected asset, rewrite the teaching, repair the questions, and decide whether the change can ship.">
-<meta property="og:title" content="Build a Long-Horizon Gym">
-<meta property="og:description" content="Four dependent milestones on a synthetic SAA-C03 Domain 1 catalog, gated by reward in Harbor.">
+<title>A Longer Job: Refresh a Whole Course | RL Gyms</title>
+<meta name="description" content="A real job for a certification team, in four steps that depend on each other: find every broken item, rewrite the lessons, fix the questions, and decide if it can ship.">
+<meta property="og:title" content="A Longer Job: Refresh a Whole Course">
+<meta property="og:description" content="Four steps that depend on each other, scored at every step, on a practice course for the AWS Solutions Architect Associate exam.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F5F7F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,86 +16,87 @@
 </head>
 <body>
 <main>
-  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#real-result">Real result</a><a href="https://github.com/mortezakiadi/AI-Gyms/tree/main/gyms/saa-c03-workload-credentials">Source on GitHub</a></nav></div>
+  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#real-result">The real runs</a><a href="https://github.com/mortezakiadi/AI-Gyms/tree/main/gyms/saa-c03-workload-credentials">Source on GitHub</a></nav></div>
 
   <header class="wrap brief-hero">
     <p class="kicker">Part 3 of 5</p>
-    <h1>Build a Long-Horizon Gym</h1>
+    <h1>A Longer Job: Refresh a Whole Course</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
-    <p class="lede">A real content job for a certification team: four steps, each one built on the last, and a score at every gate.</p>
-    <ul class="parts-bar"><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><span aria-current="page">3. Long horizon</span></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <p class="lede">Part 1 fixed one question. Real work is bigger: find everything that's wrong across a course, fix it all, and make sure the fixes agree with each other.</p>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><span aria-current="page">3. Long horizon</span></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">The big idea</span><p>The agent doesn't answer one question and stop. It finds every affected asset, rewrites what it found, fixes the questions that test it, and only then says the change can ship. If it misses something in step one, every later step is built on that mistake.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">The big idea</span><p>Some jobs are a chain. You can't write the fix until you know what's broken, and you can't sign off until the fixes are done. If the first step misses something, every step after it is built on a mistake. A "long-horizon" job means exactly this: many steps, each depending on the last, with the final result only clear at the end.</p></div></section>
 
   <section class="wrap chapter" aria-labelledby="job">
-    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="job">The job: one certification, one domain</h2></div>
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="job">The job</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>SAA-C03, Domain 1</b>Design Secure Architectures. The gym uses task statements 1.1, 1.2 and 1.3 from the public exam guide.</div>
+      <div class="flow-box"><b>The exam</b>AWS Certified Solutions Architect – Associate (SAA-C03). We focus on its security section, called Domain 1.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>A change request</b>IAM guidance says workloads should use IAM roles. Roles give out temporary credentials, so no long-term access key is needed.</div>
+      <div class="flow-box"><b>The request</b>"AWS says programs should use roles, not stored keys. Find every place our practice course teaches it the old way, and fix it."</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>A synthetic catalog</b>12 practice assets: 3 lessons, 2 labs, 2 diagrams, 4 questions and a glossary entry.</div>
+      <div class="flow-box"><b>The course</b>12 practice items: 3 lessons, 2 hands-on labs, 2 diagrams, 4 quiz questions and 1 glossary entry.</div>
     </div></div><figcaption>
-      <p>Five assets are wrong, and seven are right and must be left alone.</p>
-      <p>The wrong five are a lesson that saves an access key in the machine image, a lab that pastes a key into the instance, a diagram that shows the key built into the image, and two questions whose answer keys reward the old habit.</p>
-      <p>Two of the correct assets are traps. The root-user lesson talks about access keys, but its advice is right. The Secrets Manager question is about credentials, but it is right too. An agent that only searches for the words "access key" will change things it shouldn't.</p>
-      <p>Every asset is synthetic practice material, not exam content. The blueprint comes from the public <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html">SAA-C03 Domain 1 guide</a>. The technical facts come from six public AWS documentation pages, each with the date I retrieved it.</p>
+      <p>Picture a content lead dropping this on your desk on your first week.</p>
+      <p>Five of the twelve items are wrong. One lesson tells learners to save a key inside the server image. One lab has them paste a key into the server. One diagram shows the key built into the image. And two quiz questions mark the old, unsafe answer as correct.</p>
+      <p>The other seven are fine and should be left alone. Two of those are traps on purpose. One lesson about the account's main login talks about keys, but its advice is right. One quiz question is about storing passwords, and it's right too. If you just searched for the word "key", you'd change things that don't need changing.</p>
+      <p>We wrote all twelve items ourselves. None of it comes from a real exam. The list of exam topics comes from <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html">AWS's public exam guide</a>, and the security facts come from six AWS help pages.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="milestones">
-    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="milestones">Four milestones that depend on each other</h2></div>
+    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="milestones">Four steps, each built on the last</h2></div>
     <figure class="fig"><div class="card diagram">
       <div class="flow-row">
-        <div class="flow-box"><b>1. Impact map</b>Open all 12 assets. List exactly the five affected ones, and map each to a Domain 1 knowledge or skill item.</div>
+        <div class="flow-box"><b>1. Find what's broken</b>Open all 12 items. List exactly the 5 wrong ones, and say which exam topic each one relates to.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>2. Revise teaching</b>Read the accepted map. Rewrite the lesson, the lab and the diagram in plain language.</div>
+        <div class="flow-box"><b>2. Fix the teaching</b>Using that list, rewrite the lesson, the lab and the diagram in plain words.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>3. Repair assessment</b>Fix both questions: one defensible answer, and a reason why each wrong option is wrong.</div>
+        <div class="flow-box"><b>3. Fix the quiz</b>Repair both questions. Each needs one clear right answer, and a reason why each wrong answer is wrong.</div>
       </div>
       <div class="arrow-down">then &darr;</div>
-      <div class="flow-box"><b>4. Release readiness</b>Read everything accepted so far. List the exact changed and unchanged assets, run four checks, and decide whether to ship.</div>
+      <div class="flow-box"><b>4. Sign off</b>Look back over everything. Confirm exactly what changed and what didn't, run four checks, and decide whether it's ready to publish.</div>
     </div><figcaption>
-      <p>Each milestone has its own gate.</p>
-      <p>The impact map must score 1.0, because everything after it depends on that list. Revising the teaching and repairing the questions each need at least 0.8. Release readiness is graded with the full 100-point rubric, and that grade becomes the trial's final reward. If a gate fails, Harbor stops the run and the later milestones never start.</p>
+      <p>Each step gets its own score, and a bad score stops the job.</p>
+      <p>Step 1 has to be perfect, because everything after it depends on that list. Steps 2 and 3 need at least 0.8 out of 1. Step 4 is scored with the full 100-point checklist from Part 5, and that becomes the final score for the whole job. If a step falls short, Harbor stops right there. The later steps never start, so no work gets built on a bad foundation.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="tools">
-    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="tools">The MCP gym holds the job</h2></div>
+    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="tools">What the gym gives the agent</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Read</b>get_overview<br>get_change_request<br>get_blueprint<br>list_sources, get_source<br>list_assets, get_asset</div>
+      <div class="flow-box"><b>Things to read</b>An overview of the job<br>The request<br>The exam topics<br>The AWS help pages<br>Every course item</div>
       <div class="flow-arrow">&harr;</div>
-      <div class="flow-box"><b>Remember</b>Accepted submissions<br>An audit line for every call<br>A hash of the saved state</div>
+      <div class="flow-box"><b>A memory</b>Everything handed in so far<br>A log of every action<br>A fingerprint of the saved work</div>
       <div class="flow-arrow">&harr;</div>
-      <div class="flow-box"><b>Write</b>submit(milestone, payload)<br>get_submission(milestone)<br>get_state</div>
+      <div class="flow-box"><b>Things to do</b>Hand in a step<br>Read back an earlier step<br>Check what's been handed in</div>
     </div></div><figcaption>
-      <p>The agent can't skip the tools, and the tools write everything down.</p>
-      <p><code>submit</code> checks the payload's shape before saving it. If something is wrong, it returns the errors so the agent can fix them. Each milestone starts a new agent session, so the next session reads earlier work back with <code>get_submission</code>. The audit trail lets the grader see what the agent actually opened, not just what it wrote at the end.</p>
-      <p>In this four-milestone version, the MCP gym runs in its own container. The agent's container can only read its state, so the agent can't change submissions or the audit trail behind the grader's back.</p>
+      <p>The gym is the agent's whole world for this job. It can only see and do what the gym offers.</p>
+      <p>When the agent hands something in, the gym checks it's in the right shape first. If something's missing, the gym says what's wrong so the agent can fix it and try again.</p>
+      <p>Each step starts the agent fresh, with no memory of the last step's conversation. That's on purpose. To build on earlier work, it has to read back what it handed in. And the log shows the grader what the agent actually opened, not just what it claimed at the end.</p>
+      <p>In this version, the gym runs in its own sealed container. The agent can look at the saved work but can't change it. So it can't quietly rewrite its earlier answers or tidy up the log before it gets graded.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" id="real-result" aria-labelledby="run">
     <div class="chapter-head"><span class="chapter-num">04</span><h2 id="run">The real runs</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-milestones-careful.png" alt="Real terminal screenshot: four Harbor milestones, each 100 points and reward 1.00, final reward 1.0, no exceptions, 28 seconds" width="2896" height="555" loading="lazy"></div><figcaption>
-      <p>The reference solution passes every milestone.</p>
-      <p>Harbor ran the four milestones in order, kept the MCP gym and its state alive between them, and graded each one. Every milestone scored 100 points. The final reward was 1.0, with no exceptions, in 28 seconds.</p>
-      <p>This run used the reference solution. It proves the task, the tools, the state handoff and the graders agree. It does not prove that a model can do the job.</p>
+      <p>First, the answer-key script. It passes every step.</p>
+      <p>Harbor ran the four steps in order, kept the gym and its memory alive between them, and scored each one. All four got 100 points, and the final score was 1.0. No errors, and it took 28 seconds.</p>
+      <p>Like Part 1, this "agent" is a script that already knows the answers. It proves the job, the tools, the memory and the scoring all work together. It doesn't prove an AI model could do this.</p>
     </figcaption></figure>
     <figure class="fig"><div class="card"><img src="images/real-milestones-careless.png" alt="Real terminal screenshot: the careless policy scores 56 points on milestone 1 and Harbor stops with final reward 0.0" width="2896" height="499" loading="lazy"></div><figcaption>
-      <p>A careless reviewer is stopped at the first gate.</p>
-      <p>This run used a scripted careless policy. It found only two of the five affected assets. Milestone 1 still earned 56 points, but leaving out a required asset is a hard gate, so its reward was 0.0. Harbor did not start milestone 2. Nothing was built on the broken list.</p>
+      <p>Then a script that's sloppy on purpose. It gets stopped at step 1.</p>
+      <p>This one only found 2 of the 5 broken items. Step 1 still earned 56 points for what it did find. But missing a broken item is a must-pass check, so its score dropped to 0. Harbor stopped there and never started step 2. That's the point: nothing gets built on a list that's missing three problems.</p>
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">What we proved</span><p>A synthetic SAA-C03 Domain 1 catalog can be turned into a long, stateful job for an agent. Harbor keeps the state between milestones, grades each one, and stops the run when an early step is wrong. Part 4 shows the kit that packages this gym. Part 5 explains the 100-point rubric and hands real trials to HarborRL.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">What we showed</span><p>A practice course can be turned into a long, step-by-step job for an agent. Harbor remembers the work between steps, scores each one, and stops the moment an early step goes wrong. In Part 4, we look at the kit that builds this gym. Part 5 opens up the 100-point checklist and hands real results to HarborRL.</p></div></section>
 
-  <aside class="source-note"><strong>Sources:</strong> <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html">SAA-C03 Content Domain 1</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">IAM security best practices</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html">IAM roles for applications on EC2</a>, and <a href="https://docs.harborframework.com/core-concepts/tasks/multi-step">Harbor multi-step tasks</a>.</aside>
+  <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html">the SAA-C03 exam guide, Domain 1</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">AWS's IAM security best practices</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html">AWS's guide to roles for EC2 servers</a>, and <a href="https://docs.harborframework.com/core-concepts/tasks/multi-step">Harbor's docs on multi-step tasks</a>.</aside>
 
-  <nav class="wrap pager"><a class="note note--blue" href="../02-reward-to-training/"><span class="note-num">&larr; Part 2</span><span class="note-title">Reward to training</span></a><a class="note note--orange" href="../04-gym-kit/"><span class="note-num">Part 4 &rarr;</span><span class="note-title">Package it with a gym kit</span></a></nav>
-  <p class="wrap fine">Morteza Kiadi, 2026. All course assets and questions in this lab are synthetic.</p>
+  <nav class="wrap pager"><a class="note note--blue" href="../02-reward-to-training/"><span class="note-num">&larr; Part 2</span><span class="note-title">From a score to training</span></a><a class="note note--orange" href="../04-gym-kit/"><span class="note-num">Part 4 &rarr;</span><span class="note-title">A kit for building gyms</span></a></nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. Every course item here is one we wrote ourselves.</p>
 </main>
 <div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>
 <script>(function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');function close(){z.classList.remove('open');z.hidden=true}document.querySelectorAll('.fig img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;zi.alt=i.alt;z.hidden=false;z.classList.add('open')})});z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>

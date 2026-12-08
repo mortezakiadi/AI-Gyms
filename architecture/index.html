@@ -28,11 +28,11 @@
     <p class="kicker">Companion page</p>
     <h1>How the Pieces Fit</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
-    <p class="lede">One map of the whole RL gym: what each component is, who talks to whom, and in what order.</p>
-    <ul class="parts-bar"><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><span aria-current="page">Map</span></li></ul>
+    <p class="lede">One page that shows every piece, who talks to whom, and the order things happen in.</p>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><span aria-current="page">Map</span></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>An RL gym for agents is four jobs kept apart on purpose. The MCP gym is the job itself. Harbor runs an attempt and grades it. HarborRL turns graded attempts into training data. A trainer uses that data to change the model. Keeping the jobs apart means you can trust each one on its own.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>We keep four jobs apart on purpose. The MCP gym is the job itself. Harbor runs each try and scores it. HarborRL turns scored tries into something a trainer can use. The trainer changes the model. Because the jobs are separate, you can check each one on its own, and when something looks wrong, you know where to look. If you haven't yet, read <a href="../00-how-it-learns/">How it learns</a> first. This page zooms into its steps 2 to 4.</p></div></section>
 
   <section class="wrap chapter" id="architecture" aria-labelledby="arch-h">
     <div class="chapter-head"><span class="chapter-num">01</span><h2 id="arch-h">The architecture</h2></div>
@@ -129,18 +129,18 @@
       </div>
       <div class="legend"><span>ran in this series</span><span class="not-run">described, not run</span></div>
       <figcaption>
-        <p>Three areas, nine handoffs.</p>
-        <p>Harbor runs on your machine. Each trial gets its own small network of containers, which Harbor removes afterwards. HarborRL sits after Harbor and reads what Harbor wrote down.</p>
+        <p>Three areas, and nine handoffs between them.</p>
+        <p>Harbor runs on your machine. For each try, it builds a small, sealed set of containers, and throws them away afterwards. HarborRL works after Harbor is done, reading what Harbor wrote down.</p>
         <ol class="steps-list">
-          <li>Harbor reads the task folder: the instruction, the settings, the environment, the milestones and the tests.</li>
-          <li>Harbor builds the containers, waits until the MCP gym answers its health check, and starts the agent.</li>
-          <li>The agent uses the MCP gym's tools over HTTP. It reads evidence first, then submits its work.</li>
-          <li>Only the MCP gym writes to the shared volume. It saves each submission and logs every tool call.</li>
-          <li>After the agent stops, the verifier runs in the agent container. It reads the shared volume, which that container can only read.</li>
-          <li>The verifier writes its scores, and Harbor copies them and the logs into the job record.</li>
-          <li>HarborRL reads the job record and writes a receipt that ties the reward to that exact trial and task version.</li>
-          <li>HarborRL joins the receipt to the model's tokens, then groups related attempts into a training batch.</li>
-          <li>A trainer would update the model and hand a new policy back to the agent. That step is not run in this series.</li>
+          <li>Harbor reads the task folder. That's the instructions, the setup, the steps and the tests.</li>
+          <li>Harbor builds the containers. It waits until the gym says it's ready, then starts the agent.</li>
+          <li>The agent uses the gym's tools. It reads the material first, then hands in its work.</li>
+          <li>Only the gym writes to the shared storage. It saves every hand-in and logs every action.</li>
+          <li>When the agent stops, the grader runs in the agent's container. It reads the shared storage, which that container can only read, not change.</li>
+          <li>The grader writes its scores. Harbor copies them and the logs into the job record.</li>
+          <li>HarborRL reads the job record. It writes a receipt that ties each score to its exact try.</li>
+          <li>HarborRL adds the model's tokens to each receipt, then groups tries at the same job into a training batch.</li>
+          <li>A trainer would update the model and give the new version back to the agent. We haven't run this step.</li>
         </ol>
       </figcaption>
     </figure>
@@ -188,9 +188,9 @@
       </div>
       <figcaption>
         <p>The order is what makes the score fair.</p>
-        <p>The agent and the verifier never run at the same time. The agent finishes first (step 8). Only then does Harbor run the tests (step 9). So the agent cannot see the tests, and the verifier only judges work that is already saved.</p>
-        <p>The verifier reads the shared state but can't change it (step 10). The evidence it grades is exactly what the MCP gym recorded during the attempt.</p>
-        <p>In the long-horizon gym, steps 3 to 12 repeat once per milestone. The containers and the shared state stay up between milestones, so the next agent session can read what the last one saved. A milestone that scores below 1.0 stops the chain at step 12.</p>
+        <p>The agent and the grader never run at the same time. The agent finishes first (step 8), and only then does Harbor bring in the tests (step 9). So the agent never sees what it'll be marked on, and the grader only looks at work that's already been saved.</p>
+        <p>The grader can read the saved work but can't change it (step 10). What it marks is exactly what the gym wrote down during the try.</p>
+        <p>In the longer job from Part 3, steps 3 to 12 happen once per step of the job. The containers and the saved work stay up in between, so the next step can pick up where the last one left off. If a step scores too low, Harbor stops at step 12 and doesn't go on.</p>
       </figcaption>
     </figure>
   </section>
@@ -199,21 +199,21 @@
     <div class="chapter-head"><span class="chapter-num">03</span><h2 id="owners-h">Who owns what</h2></div>
     <ul class="owners">
       <li><div class="note note--green" style="--r:-1deg"><span class="note-title">MCP gym</span><dl>
-        <dt>Owns</dt><dd>The synthetic course data, the tools the agent can call, and the shared state.</dd>
-        <dt>Produces</dt><dd>Saved submissions and a log of every tool call.</dd>
-        <dt>Does not</dt><dd>Grade the work, decide pass or fail, or train anything.</dd></dl></div></li>
-      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">Harbor · runner and grader</span><dl>
-        <dt>Owns</dt><dd>The containers, the time limits, the order of milestones, and running the verifier.</dd>
-        <dt>Produces</dt><dd>A reward for each milestone, the logs, and one result for the trial.</dd>
-        <dt>Does not</dt><dd>Hold the course data or change the model.</dd></dl></div></li>
-      <li><div class="note note--pink" style="--r:.6deg"><span class="note-title">HarborRL · the bridge to training</span><dl>
-        <dt>Owns</dt><dd>Checking that each reward belongs to the right trial, task version and model output.</dd>
-        <dt>Produces</dt><dd>Reward receipts, trajectory records and grouped training batches.</dd>
-        <dt>Does not</dt><dd>Call the gym's tools or judge the course content itself.</dd></dl></div></li>
-      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Trainer and model server</span><dl>
-        <dt>Owns</dt><dd>Serving the model, recording its tokens, and updating its weights.</dd>
-        <dt>Produces</dt><dd>A new policy version for the agent to use next time.</dd>
-        <dt>In this series</dt><dd>Described, not run. It needs model-backed trials and GPUs.</dd></dl></div></li>
+        <dt>Looks after</dt><dd>The course material, the tools the agent can use, and the saved work.</dd>
+        <dt>Produces</dt><dd>Everything the agent handed in, plus a log of every action.</dd>
+        <dt>Doesn't</dt><dd>Score anything, decide pass or fail, or train the model.</dd></dl></div></li>
+      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">Harbor · runs and scores</span><dl>
+        <dt>Looks after</dt><dd>The containers, the time limits, the order of the steps, and running the grader.</dd>
+        <dt>Produces</dt><dd>A score for each step, the logs, and one result for the whole try.</dd>
+        <dt>Doesn't</dt><dd>Hold the course material or change the model.</dd></dl></div></li>
+      <li><div class="note note--pink" style="--r:.6deg"><span class="note-title">HarborRL · gets it ready for training</span><dl>
+        <dt>Looks after</dt><dd>Making sure each score belongs to the right try, the right job and the right model output.</dd>
+        <dt>Produces</dt><dd>Receipts, training records, and groups of tries with their advantages.</dd>
+        <dt>Doesn't</dt><dd>Use the gym's tools or judge the course content itself.</dd></dl></div></li>
+      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Model server and trainer</span><dl>
+        <dt>Looks after</dt><dd>Running the model, recording the tokens it writes, and changing the model.</dd>
+        <dt>Produces</dt><dd>A new, slightly better version of the model.</dd>
+        <dt>In this series</dt><dd>Described, not run. It needs an AI model and GPUs.</dd></dl></div></li>
     </ul>
   </section>
 
@@ -241,9 +241,9 @@
       </div>
       <div class="legend"><span>ran in this series</span><span class="not-run">described, not run</span></div>
       <figcaption>
-        <p>Training is this loop, run many times.</p>
-        <p>Each turn starts with the current model. Harbor runs several attempts at the same kind of task and grades each one. HarborRL compares the attempts and builds a batch. The trainer uses the batch to favour the better behaviour, and a new version of the model starts the next turn.</p>
-        <p>The solid arrows are what this series ran. Harbor ran and graded both gyms using reference solutions instead of a model. HarborRL built a batch from three real Harbor trials of our certification gym, with placeholder tokens because scripted policies have none. The dashed arrows need a real model agent, a model server that records tokens, and GPUs.</p>
+        <p>Training is this loop, run over and over.</p>
+        <p>Each round starts with the current model. Harbor runs a few tries at the same job and scores each one. HarborRL compares them and builds a batch. The trainer uses that batch to favour the better behaviour, and the new version of the model starts the next round. This is the GRPO loop from <a href="../00-how-it-learns/">How it learns</a>, drawn with the tools in place.</p>
+        <p>The solid arrows are what we actually ran. Harbor ran and scored both gyms, using scripts instead of an AI model. HarborRL built a batch from three real Harbor tries of our certification job, with pretend tokens because scripts don't write any. The dashed arrows need a real AI model, a model server that records its tokens, and GPUs.</p>
       </figcaption>
     </figure>
   </section>
@@ -251,20 +251,20 @@
   <section class="wrap chapter" id="shapes" aria-labelledby="shapes-h">
     <div class="chapter-head"><span class="chapter-num">05</span><h2 id="shapes-h">One gym, two shapes</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Gym source</b>Data, schemas, an answer key, grading checks, instructions and policies. The certgym kit validates it.</div>
+      <div class="flow-box"><b>The gym's source</b>The material, the answer key, the scoring, the instructions and the test scripts. The kit checks it.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>Milestones · sidecar</b>Four gated Harbor steps. The MCP gym has its own container. The agent can only read the state. Use it to evaluate.</div>
+      <div class="flow-box"><b>Step-by-step version</b>Four scored steps. The gym has its own sealed container, and the agent can look but not touch. Use it for testing.</div>
       <div class="flow-arrow">+</div>
-      <div class="flow-box"><b>Episode · one container</b>One Harbor step. The agent starts the MCP gym over stdio. This is the shape HarborRL accepts today.</div>
+      <div class="flow-box"><b>All-in-one version</b>One step, one container. The agent starts the gym itself. This is the version HarborRL accepts today.</div>
     </div></div><figcaption>
-      <p>The kit builds both shapes from the same source, with the same tools and grader.</p>
-      <p>The sidecar shape protects the evidence: the agent can't rewrite its submissions or the audit trail. The one-container shape gives up that protection because HarborRL needs it. HarborRL's task check, at the revision used here, accepts only single-step tasks without Docker Compose. Part 4 shows both shapes being built, and Part 5 shows HarborRL accepting the episode task.</p>
+      <p>The kit builds both versions from the same source, with the same tools and the same scoring.</p>
+      <p>The step-by-step version protects the evidence. The agent can't rewrite what it handed in, and it can't touch the log. The all-in-one version gives that up, because HarborRL needs it. At the version used here, HarborRL only accepts single-step jobs in one container. Part 4 shows both versions being built, and Part 5 shows HarborRL accepting the all-in-one one.</p>
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">Why keep the jobs apart</span><p>Each piece can be checked on its own. You can test the gym and its grader with a reference solution before any model touches it. You can check HarborRL's batches before you spend GPU time. And when a score looks wrong, the layers tell you where to look: in the task, in the run, or in the training data.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">Why keep the jobs apart</span><p>You can check each piece on its own. You can test the gym and its scoring with an answer-key script before any AI model touches it. You can check HarborRL's batches before spending money on GPUs. And when a score looks wrong, you know where to look: the job, the run, or the training data.</p></div></section>
 
-  <aside class="source-note"><strong>Sources:</strong> <a href="https://docs.harborframework.com/core-concepts/tasks/overview">Harbor task overview</a>, <a href="https://docs.harborframework.com/tasks/environment">Harbor environments</a>, <a href="https://docs.harborframework.com/core-concepts/tasks/multi-step">Harbor multi-step tasks</a>, <a href="https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/recipes/mcp-tools">Harbor MCP recipe</a>, and <a href="https://github.com/datamllab/HarborRL">HarborRL</a>. The order of steps matches the trial records from the runs in Parts 1 and 3.</aside>
+  <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://docs.harborframework.com/core-concepts/tasks/overview">Harbor task overview</a>, <a href="https://docs.harborframework.com/tasks/environment">Harbor environments</a>, <a href="https://docs.harborframework.com/core-concepts/tasks/multi-step">Harbor multi-step tasks</a>, <a href="https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/recipes/mcp-tools">Harbor MCP recipe</a>, and <a href="https://github.com/datamllab/HarborRL">HarborRL</a>. The order of the steps matches the records from the real runs in Parts 1 and 3.</aside>
 
   <nav class="wrap pager"><a class="note note--pink" href="../05-score-and-train/"><span class="note-num">&larr; Part 5</span><span class="note-title">Score it, then hand it to HarborRL</span></a><a class="note note--orange" href="../"><span class="note-num">All guides &rarr;</span><span class="note-title">Back to RL Gyms</span></a></nav>
   <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original.</p>

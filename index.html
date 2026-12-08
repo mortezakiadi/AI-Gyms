@@ -26,61 +26,71 @@
       <p class="kicker">AI Agents / an illustrated lab series</p>
       <h1><span>RL</span><span>Gyms</span></h1>
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
-      <p class="lede">Build a safe practice room for an AI agent. Let it try, score what it did, then turn those scores into training signals.</p>
-      <p class="bio">The example is a synthetic AWS certification-content review. Every result shown in the guides comes from a run on this repository.</p>
-      <div class="actions"><a class="btn btn--solid" href="01-meet-the-gym/">Start with Part 1</a><a class="btn" href="https://github.com/mortezakiadi/AI-Gyms">See the repository</a></div>
+      <p class="lede">Give an AI agent a safe place to practise a real job. Let it try, score how it did, and use the scores to make it better.</p>
+      <p class="bio">The example job is one a certification team really does: keeping practice content for an AWS exam up to date. Every screenshot comes from a real run of the code in this repository.</p>
+      <div class="actions"><a class="btn btn--solid" href="00-fundamentals/">Start with the basics</a><a class="btn" href="https://github.com/mortezakiadi/AI-Gyms">See the repository</a></div>
     </div>
 
     <div class="stack-sketch" id="stack" aria-label="The three layers of the public stack">
-      <div class="layer"><b>1. MCP gym</b><span>The practice room: data, tools, state and rules, built with the certgym kit.</span></div>
+      <div class="layer"><b>1. MCP gym</b><span>The practice room: the material, the tools, and a record of everything the agent did.</span></div>
       <div class="arrow-down">hands an attempt to &darr;</div>
-      <div class="layer"><b>2. Harbor</b><span>The runner and grader: isolation, trajectory and reward.</span></div>
+      <div class="layer"><b>2. Harbor</b><span>Runs each try in a clean room, then scores it.</span></div>
       <div class="arrow-down">hands scored attempts to &darr;</div>
-      <div class="layer"><b>3. HarborRL</b><span>The trainer: compare attempts and prepare policy updates.</span></div>
+      <div class="layer"><b>3. HarborRL</b><span>Lines up the scored tries and works out which ones to learn from.</span></div>
     </div>
   </header>
 
   <section class="wrap wall" id="parts" aria-labelledby="parts-title">
     <div class="wall-head"><h2 id="parts-title">The guides</h2><p>Pictures first, plain language underneath, real output throughout.</p></div>
     <ul class="notes">
+      <li><a class="note note--blue" style="--r:1.2deg" href="00-fundamentals/">
+        <span class="note-num">Start here</span><span class="note-title">Fundamentals: what an RL gym is</span>
+        <span class="note-body">What learning by trying means, a classic gym you can run, how an AI agent's gym is different, and what every piece is for.</span>
+        <span class="note-tags">No background needed</span><span class="note-cta">Read the basics</span>
+      </a></li>
+      <li><a class="note note--pink" style="--r:-1deg" href="00-how-it-learns/">
+        <span class="note-num">Start here · 2</span><span class="note-title">How the agent learns: GRPO</span>
+        <span class="note-body">The training method, explained with a classroom instead of maths, and where the MCP gym, Harbor and HarborRL fit into it.</span>
+        <span class="note-tags">The flow every later part builds on</span><span class="note-cta">Read it</span>
+      </a></li>
       <li><a class="note note--yellow" style="--r:-1.4deg" href="01-meet-the-gym/">
         <span class="note-num">Part 1</span><span class="note-title">Meet the agent gym</span>
-        <span class="note-body">Why an MCP server is the practice room, why Harbor is the referee, and what a reward actually means.</span>
-        <span class="note-tags">Synthetic certification question, real Harbor score</span><span class="note-cta">Read Part 1</span>
+        <span class="note-body">The smallest gym we can build: one broken practice question, five tools, and a fair grader. Run for real.</span>
+        <span class="note-tags">One practice question, a real Harbor score</span><span class="note-cta">Read Part 1</span>
       </a></li>
       <li><a class="note note--blue" style="--r:1deg" href="02-reward-to-training/">
         <span class="note-num">Part 2</span><span class="note-title">From a reward to training data</span>
-        <span class="note-body">Run HarborRL's CPU walkthrough and see how two scored attempts become one comparison group.</span>
+        <span class="note-body">Why one score can't teach a model much, and how HarborRL lines up several tries so a trainer can compare them.</span>
         <span class="note-tags">Real HarborRL output, no GPU claim</span><span class="note-cta">Read Part 2</span>
       </a></li>
       <li><a class="note note--green" style="--r:-.8deg" href="03-long-horizon-refresh/">
-        <span class="note-num">Part 3</span><span class="note-title">Build a long-horizon gym</span>
-        <span class="note-body">Refresh a synthetic SAA-C03 Domain 1 catalog in four gated milestones: map, rewrite, repair, release.</span>
+        <span class="note-num">Part 3</span><span class="note-title">A longer job: refresh a whole course</span>
+        <span class="note-body">A real team job on a practice course for the AWS Solutions Architect exam: find what's broken, fix the lessons, fix the quiz, sign off.</span>
         <span class="note-tags">12 assets, real Harbor gates, early stop shown</span><span class="note-cta">Read Part 3</span>
       </a></li>
       <li><a class="note note--orange" style="--r:1.3deg" href="04-gym-kit/">
-        <span class="note-num">Part 4</span><span class="note-title">Package it with a gym kit</span>
-        <span class="note-body">certgym supplies the MCP server, state, audit trail, validation and Harbor packaging. Authors write data and a rubric.</span>
-        <span class="note-tags">Two shapes: sidecar and one container</span><span class="note-cta">Read Part 4</span>
+        <span class="note-num">Part 4</span><span class="note-title">A kit for building gyms</span>
+        <span class="note-body">The repetitive parts of every gym, written once, so a new gym is just its material and answer key.</span>
+        <span class="note-tags">Two versions: step-by-step and all-in-one</span><span class="note-cta">Read Part 4</span>
       </a></li>
       <li><a class="note note--pink" style="--r:-1.1deg" href="05-score-and-train/">
-        <span class="note-num">Part 5</span><span class="note-title">Score it, then hand it to HarborRL</span>
-        <span class="note-body">A 100-point rubric with four hard gates, proved against planted defects, then three Harbor trials turned into a HarborRL batch.</span>
+        <span class="note-num">Part 5</span><span class="note-title">Scoring, then training</span>
+        <span class="note-body">A 100-point checklist with four deal-breakers, tested against planted mistakes, then three real tries handed to HarborRL.</span>
         <span class="note-tags">Real rewards and advantages, labelled placeholder tokens</span><span class="note-cta">Read Part 5</span>
       </a></li>
       <li><a class="note note--yellow" style="--r:1deg" href="architecture/">
         <span class="note-num">Map</span><span class="note-title">How the pieces fit</span>
-        <span class="note-body">The architecture, one trial step by step, who owns what, and the whole training loop on one page.</span>
+        <span class="note-body">Every piece on one page: who talks to whom, the order things happen in, and who looks after what.</span>
         <span class="note-tags">Original diagrams</span><span class="note-cta">Open the map</span>
       </a></li>
     </ul>
   </section>
 
   <footer class="wrap foot" id="about">
-    <div><h2>About the series</h2><p>I build and explain infrastructure for AI agents. This series keeps the words simple and the evidence visible: a screenshot is labeled real only after the corresponding lab passes.</p></div>
+    <div><h2>About the series</h2><p>I build and explain infrastructure for AI agents. This series is written for someone on their first week, with no background. Every screenshot is from a real run, and anything that didn't run is clearly said.</p></div>
     <a class="note note--pink" style="--r:2deg" href="https://mortezakiadi.github.io/aboutme/"><span class="note-title">More of my work</span><span class="note-body">AI agents, platform engineering and illustrated technical guides.</span><span class="note-cta">Visit my page</span></a>
   </footer>
-  <p class="wrap fine">Morteza Kiadi, 2026. Synthetic training content only. Technical claims link to public sources.</p>
+  <p class="wrap fine">Morteza Kiadi, 2026. All practice content here is written by us. Every AWS fact links to AWS's own pages.</p>
 </main>
 </body>
 </html>
