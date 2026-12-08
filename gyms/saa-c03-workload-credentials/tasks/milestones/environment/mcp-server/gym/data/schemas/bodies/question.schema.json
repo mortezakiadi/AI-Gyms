@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "required": [
+    "stem",
+    "options",
+    "correct_option_id",
+    "explanation"
+  ],
+  "properties": {
+    "stem": {
+      "type": "string",
+      "minLength": 40
+    },
+    "options": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "correct_option_id": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 30
+    },
+    "distractor_rationales": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

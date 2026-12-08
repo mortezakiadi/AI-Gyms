@@ -1,0 +1,6 @@
+{
+  "title": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+  "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+  "retrieved": "2026-12-07",
+  "fact": "AWS recommends using an IAM role to provide temporary credentials to applications on EC2 instead of distributing long-term access keys to the instance."
+}

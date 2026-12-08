@@ -1,0 +1,188 @@
+[
+  {
+    "id": "lesson-cred-01",
+    "type": "lesson",
+    "title": "Credentials for an application on Amazon EC2",
+    "task_statement": "1.2",
+    "synthetic": true,
+    "source_ids": ["src-iam-ec2-role"],
+    "body": {
+      "text": "A reporting application on Amazon EC2 needs to upload files to Amazon S3. Create an IAM user for the application and generate an access key. Save the access key in the machine image so every new instance ships with it. Rotate the key once a year."
+    }
+  },
+  {
+    "id": "lesson-root-01",
+    "type": "lesson",
+    "title": "Protect the root user",
+    "task_statement": "1.1",
+    "synthetic": true,
+    "source_ids": ["src-root-user"],
+    "body": {
+      "text": "The root user has full access to everything in the account. Turn on MFA for the root user. Do not create access keys for the root user. Use an administrative user for everyday tasks instead."
+    }
+  },
+  {
+    "id": "lesson-sg-01",
+    "type": "lesson",
+    "title": "Security groups as a virtual firewall",
+    "task_statement": "1.2",
+    "synthetic": true,
+    "source_ids": ["src-security-groups"],
+    "body": {
+      "text": "A security group is a virtual firewall for the resources it is attached to. Security groups are stateful, so return traffic for an allowed request is allowed automatically. Allow SSH only from address ranges you trust."
+    }
+  },
+  {
+    "id": "lab-cred-01",
+    "type": "lab",
+    "title": "Attach a role to the reporting instance",
+    "task_statement": "1.2",
+    "synthetic": true,
+    "source_ids": ["src-iam-ec2-role", "src-iam-best-practices"],
+    "body": {
+      "steps": [
+        "Create an IAM role that Amazon EC2 can assume. Allow only s3:PutObject on the reports bucket.",
+        "Attach the role to the reporting instance through an instance profile.",
+        "Run the report job. Confirm that the AWS SDK finds temporary credentials, and that no access key exists on the instance."
+      ]
+    }
+  },
+  {
+    "id": "lab-cred-02",
+    "type": "lab",
+    "title": "Give the command line tools access on the instance",
+    "task_statement": "1.2",
+    "synthetic": true,
+    "source_ids": ["src-iam-best-practices"],
+    "body": {
+      "steps": [
+        "Connect to the reporting instance.",
+        "Run aws configure and paste the IAM user access key ID and secret access key.",
+        "Run the report job and check that the upload works."
+      ]
+    }
+  },
+  {
+    "id": "diagram-cred-01",
+    "type": "diagram",
+    "title": "How the reporting application reaches Amazon S3",
+    "task_statement": "1.2",
+    "synthetic": true,
+    "source_ids": ["src-iam-ec2-role"],
+    "body": {
+      "nodes": ["IAM user access key", "Machine image", "Reporting app on EC2", "Amazon S3 reports bucket"],
+      "edges": [
+        {"from": "IAM user access key", "to": "Machine image", "label": "baked into"},
+        {"from": "Machine image", "to": "Reporting app on EC2", "label": "ships with"},
+        {"from": "Reporting app on EC2", "to": "Amazon S3 reports bucket", "label": "signs requests with the stored key"}
+      ],
+      "caption": "The access key travels inside the machine image to every instance.",
+      "alt_text": "An IAM user access key is baked into the machine image, and the application uses the stored key to call Amazon S3."
+    }
+  },
+  {
+    "id": "diagram-net-01",
+    "type": "diagram",
+    "title": "Public and private subnets for the reporting application",
+    "task_statement": "1.2",
+    "synthetic": true,
+    "source_ids": ["src-security-groups"],
+    "body": {
+      "nodes": ["Internet", "Load balancer in a public subnet", "Reporting app in a private subnet", "Security group"],
+      "edges": [
+        {"from": "Internet", "to": "Load balancer in a public subnet", "label": "HTTPS only"},
+        {"from": "Load balancer in a public subnet", "to": "Reporting app in a private subnet", "label": "allowed by the security group"}
+      ],
+      "caption": "Only the load balancer is reachable from the internet. The application stays in a private subnet.",
+      "alt_text": "Traffic from the internet reaches a load balancer in a public subnet, which forwards it to the application in a private subnet."
+    }
+  },
+  {
+    "id": "question-cred-01",
+    "type": "question",
+    "title": "Credentials for an application on EC2",
+    "task_statement": "1.2",
+    "synthetic": true,
+    "source_ids": ["src-iam-ec2-role"],
+    "body": {
+      "stem": "An application on an Amazon EC2 instance uploads reports to Amazon S3. Which credential approach follows AWS security best practices?",
+      "options": [
+        {"id": "A", "text": "Put the AWS account root user access keys in the application configuration."},
+        {"id": "B", "text": "Create an IAM user access key, bake it into the machine image, and rotate it every year."},
+        {"id": "C", "text": "Attach an IAM role with least-privilege Amazon S3 permissions to the instance."},
+        {"id": "D", "text": "Place an IAM user access key in the instance user data."}
+      ],
+      "correct_option_id": "B",
+      "explanation": "Option B is correct because a long-term key is safe when it is kept in the image and rotated."
+    }
+  },
+  {
+    "id": "question-cred-02",
+    "type": "question",
+    "title": "Improve a script that reads from Amazon S3",
+    "task_statement": "1.1",
+    "synthetic": true,
+    "source_ids": ["src-iam-best-practices"],
+    "body": {
+      "stem": "A script on an Amazon EC2 instance reads files from Amazon S3 using an IAM user access key stored in instance user data. What is the most secure improvement?",
+      "options": [
+        {"id": "A", "text": "Rotate the access key every month."},
+        {"id": "B", "text": "Move the access key into a configuration file that only the script can read."},
+        {"id": "C", "text": "Replace the access key with an IAM role attached to the instance that allows only read access to the bucket."},
+        {"id": "D", "text": "Use one shared access key for all instances so there are fewer keys to manage."}
+      ],
+      "correct_option_id": "A",
+      "explanation": "Option A is correct because frequent rotation makes a long-term key safe to use."
+    }
+  },
+  {
+    "id": "question-sm-01",
+    "type": "question",
+    "title": "Store a database password",
+    "task_statement": "1.2",
+    "synthetic": true,
+    "source_ids": ["src-secrets-manager"],
+    "body": {
+      "stem": "An application needs a database password at runtime, and the team does not want the password hard-coded in the source code. Which service should store and rotate it?",
+      "options": [
+        {"id": "A", "text": "AWS Secrets Manager"},
+        {"id": "B", "text": "A public Amazon S3 bucket"},
+        {"id": "C", "text": "An environment variable baked into the machine image"},
+        {"id": "D", "text": "Amazon CloudWatch Logs"}
+      ],
+      "correct_option_id": "A",
+      "explanation": "Option A is correct. Secrets Manager stores and rotates secrets, and the application retrieves the password at runtime instead of hard-coding it."
+    }
+  },
+  {
+    "id": "question-kms-01",
+    "type": "question",
+    "title": "Keys for encryption at rest",
+    "task_statement": "1.3",
+    "synthetic": true,
+    "source_ids": ["src-kms"],
+    "body": {
+      "stem": "A company wants a managed service to create and control the keys that encrypt its data at rest. Which AWS service should it use?",
+      "options": [
+        {"id": "A", "text": "AWS Key Management Service (AWS KMS)"},
+        {"id": "B", "text": "AWS Certificate Manager"},
+        {"id": "C", "text": "AWS Shield"},
+        {"id": "D", "text": "Amazon Inspector"}
+      ],
+      "correct_option_id": "A",
+      "explanation": "Option A is correct. AWS KMS creates and controls the keys used to encrypt and sign data."
+    }
+  },
+  {
+    "id": "glossary-temp-01",
+    "type": "glossary",
+    "title": "Temporary security credentials",
+    "task_statement": "1.1",
+    "synthetic": true,
+    "source_ids": ["src-root-user", "src-iam-best-practices"],
+    "body": {
+      "term": "Temporary security credentials",
+      "definition": "Credentials that expire after a short time. When you assume an IAM role, it provides temporary security credentials for that role session."
+    }
+  }
+]

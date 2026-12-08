@@ -1,0 +1,65 @@
+[
+  {
+    "id": "src-iam-ec2-role",
+    "title": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+    "retrieved": "2026-12-07",
+    "facts": [
+      "Applications on an Amazon EC2 instance should use an IAM role to get temporary credentials.",
+      "With a role, you do not distribute long-term credentials such as access keys to the instance."
+    ]
+  },
+  {
+    "id": "src-iam-best-practices",
+    "title": "Security best practices in IAM",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "retrieved": "2026-12-08",
+    "facts": [
+      "Require workloads to use temporary credentials with IAM roles to access AWS.",
+      "On AWS compute services such as Amazon EC2 or Lambda, AWS delivers the temporary credentials of an IAM role to the compute resource, and AWS SDKs discover and use them.",
+      "Apply least-privilege permissions: grant only the permissions required to perform a task."
+    ]
+  },
+  {
+    "id": "src-root-user",
+    "title": "Root user best practices for your AWS account",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+    "retrieved": "2026-12-08",
+    "facts": [
+      "Use multi-factor authentication for the root user.",
+      "Do not create access keys for the root user.",
+      "Create an administrative user for everyday tasks instead of using the root user.",
+      "When you assume an IAM role, it provides temporary security credentials for the role session."
+    ]
+  },
+  {
+    "id": "src-secrets-manager",
+    "title": "What is AWS Secrets Manager?",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+    "retrieved": "2026-12-08",
+    "facts": [
+      "Secrets Manager helps you manage, retrieve and rotate database credentials and other secrets.",
+      "Applications replace hard-coded credentials with a runtime call to Secrets Manager."
+    ]
+  },
+  {
+    "id": "src-security-groups",
+    "title": "Control traffic to your AWS resources using security groups",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+    "retrieved": "2026-12-08",
+    "facts": [
+      "A security group acts as a virtual firewall that controls inbound and outbound traffic for associated resources.",
+      "Security groups are stateful.",
+      "Authorize SSH or RDP only from specific IP address ranges."
+    ]
+  },
+  {
+    "id": "src-kms",
+    "title": "AWS Key Management Service",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+    "retrieved": "2026-12-08",
+    "facts": [
+      "AWS KMS is a managed service for creating and controlling the keys used to encrypt and sign data."
+    ]
+  }
+]

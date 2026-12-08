@@ -1,0 +1,3 @@
+{
+  "feedback": "The draft says a key inside the machine image is safe, but I thought AWS services could provide credentials automatically. I do not understand which answer to trust."
+}

@@ -1,0 +1,9 @@
+{
+  "rules": [
+    "The question must have one clearly best answer.",
+    "The answer and explanation must match current public AWS documentation.",
+    "The explanation must tell a beginner why the best answer is safer.",
+    "The review must cite the supplied public documentation URL.",
+    "The gym must use synthetic practice content only."
+  ]
+}

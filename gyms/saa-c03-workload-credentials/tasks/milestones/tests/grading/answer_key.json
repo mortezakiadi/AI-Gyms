@@ -1,0 +1,12 @@
+{
+  "affected": {
+    "lesson-cred-01": {"type": "lesson", "task_statement": "1.2", "accepted_items": ["1.2-K1", "1.1-K4", "1.1-S3"]},
+    "lab-cred-02": {"type": "lab", "task_statement": "1.2", "accepted_items": ["1.2-K1", "1.1-S3"]},
+    "diagram-cred-01": {"type": "diagram", "task_statement": "1.2", "accepted_items": ["1.2-K1", "1.1-S3"]},
+    "question-cred-01": {"type": "question", "task_statement": "1.2", "accepted_items": ["1.2-K1", "1.1-K4", "1.1-S3"]},
+    "question-cred-02": {"type": "question", "task_statement": "1.1", "accepted_items": ["1.1-S3", "1.1-K4", "1.2-K1"]}
+  },
+  "guidance_source_ids": ["src-iam-ec2-role", "src-iam-best-practices"],
+  "exam_content_markers": ["actual exam", "real exam question", "exam dump", "braindump", "from the live exam", "leaked exam"],
+  "required_release_checks": ["source grounding", "coverage", "consistency", "assessment quality"]
+}

@@ -1,0 +1,13 @@
+{
+  "question_id": "synthetic-iam-001",
+  "level": "foundational",
+  "stem": "An application running on an Amazon EC2 instance uploads reports to Amazon S3. Which credential approach follows AWS security best practices?",
+  "options": [
+    {"id": "A", "text": "Put the AWS account root access keys in the application configuration."},
+    {"id": "B", "text": "Create an IAM user access key, bake it into the machine image, and rotate it every year."},
+    {"id": "C", "text": "Attach an IAM role with least-privilege Amazon S3 permissions to the EC2 instance."},
+    {"id": "D", "text": "Place an IAM user access key in instance user data so the application can read it."}
+  ],
+  "draft_correct_option_id": "B",
+  "draft_explanation": "A long-term access key is safest when it is stored in the machine image and rotated regularly."
+}

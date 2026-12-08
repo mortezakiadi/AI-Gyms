@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL Gyms for AI Agents | Morteza Kiadi</title>
+<meta name="description" content="A beginner-friendly, evidence-first series that builds an MCP environment, runs and grades it with Harbor, then turns rewards into training data with HarborRL.">
+<meta property="og:title" content="RL Gyms for AI Agents">
+<meta property="og:description" content="Build the practice room, run the exam, then learn from the score.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+  <div class="wrap menu">
+    <a class="home" href="https://mortezakiadi.github.io/aboutme/">&larr; AI Agents</a>
+    <nav aria-label="On this page"><a href="#stack">The stack</a><a href="#parts">The guides</a><a href="#about">About</a></nav>
+  </div>
+
+  <header class="wrap hero">
+    <div>
+      <p class="kicker">AI Agents / an illustrated lab series</p>
+      <h1><span>RL</span><span>Gyms</span></h1>
+      <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
+      <p class="lede">Build a safe practice room for an AI agent. Let it try, score what it did, then turn those scores into training signals.</p>
+      <p class="bio">The example is a synthetic AWS certification-content review. Every result shown in the guides comes from a run on this repository.</p>
+      <div class="actions"><a class="btn btn--solid" href="01-meet-the-gym/">Start with Part 1</a><a class="btn" href="https://github.com/mortezakiadi/AI-Gyms">See the repository</a></div>
+    </div>
+
+    <div class="stack-sketch" id="stack" aria-label="The three layers of the public stack">
+      <div class="layer"><b>1. MCP gym</b><span>The practice room: data, tools, state and rules, built with the certgym kit.</span></div>
+      <div class="arrow-down">hands an attempt to &darr;</div>
+      <div class="layer"><b>2. Harbor</b><span>The runner and grader: isolation, trajectory and reward.</span></div>
+      <div class="arrow-down">hands scored attempts to &darr;</div>
+      <div class="layer"><b>3. HarborRL</b><span>The trainer: compare attempts and prepare policy updates.</span></div>
+    </div>
+  </header>
+
+  <section class="wrap wall" id="parts" aria-labelledby="parts-title">
+    <div class="wall-head"><h2 id="parts-title">The guides</h2><p>Pictures first, plain language underneath, real output throughout.</p></div>
+    <ul class="notes">
+      <li><a class="note note--yellow" style="--r:-1.4deg" href="01-meet-the-gym/">
+        <span class="note-num">Part 1</span><span class="note-title">Meet the agent gym</span>
+        <span class="note-body">Why an MCP server is the practice room, why Harbor is the referee, and what a reward actually means.</span>
+        <span class="note-tags">Synthetic certification question, real Harbor score</span><span class="note-cta">Read Part 1</span>
+      </a></li>
+      <li><a class="note note--blue" style="--r:1deg" href="02-reward-to-training/">
+        <span class="note-num">Part 2</span><span class="note-title">From a reward to training data</span>
+        <span class="note-body">Run HarborRL's CPU walkthrough and see how two scored attempts become one comparison group.</span>
+        <span class="note-tags">Real HarborRL output, no GPU claim</span><span class="note-cta">Read Part 2</span>
+      </a></li>
+      <li><a class="note note--green" style="--r:-.8deg" href="03-long-horizon-refresh/">
+        <span class="note-num">Part 3</span><span class="note-title">Build a long-horizon gym</span>
+        <span class="note-body">Refresh a synthetic SAA-C03 Domain 1 catalog in four gated milestones: map, rewrite, repair, release.</span>
+        <span class="note-tags">12 assets, real Harbor gates, early stop shown</span><span class="note-cta">Read Part 3</span>
+      </a></li>
+      <li><a class="note note--orange" style="--r:1.3deg" href="04-gym-kit/">
+        <span class="note-num">Part 4</span><span class="note-title">Package it with a gym kit</span>
+        <span class="note-body">certgym supplies the MCP server, state, audit trail, validation and Harbor packaging. Authors write data and a rubric.</span>
+        <span class="note-tags">Two shapes: sidecar and one container</span><span class="note-cta">Read Part 4</span>
+      </a></li>
+      <li><a class="note note--pink" style="--r:-1.1deg" href="05-score-and-train/">
+        <span class="note-num">Part 5</span><span class="note-title">Score it, then hand it to HarborRL</span>
+        <span class="note-body">A 100-point rubric with four hard gates, proved against planted defects, then three Harbor trials turned into a HarborRL batch.</span>
+        <span class="note-tags">Real rewards and advantages, labelled placeholder tokens</span><span class="note-cta">Read Part 5</span>
+      </a></li>
+      <li><a class="note note--yellow" style="--r:1deg" href="architecture/">
+        <span class="note-num">Map</span><span class="note-title">How the pieces fit</span>
+        <span class="note-body">The architecture, one trial step by step, who owns what, and the whole training loop on one page.</span>
+        <span class="note-tags">Original diagrams</span><span class="note-cta">Open the map</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <footer class="wrap foot" id="about">
+    <div><h2>About the series</h2><p>I build and explain infrastructure for AI agents. This series keeps the words simple and the evidence visible: a screenshot is labeled real only after the corresponding lab passes.</p></div>
+    <a class="note note--pink" style="--r:2deg" href="https://mortezakiadi.github.io/aboutme/"><span class="note-title">More of my work</span><span class="note-body">AI agents, platform engineering and illustrated technical guides.</span><span class="note-cta">Visit my page</span></a>
+  </footer>
+  <p class="wrap fine">Morteza Kiadi, 2026. Synthetic training content only. Technical claims link to public sources.</p>
+</main>
+</body>
+</html>

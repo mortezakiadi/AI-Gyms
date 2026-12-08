@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": [
+    "term",
+    "definition"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "term": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,20 @@
+version = "1.0"
+
+[agent]
+timeout_sec = 900.0
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "shared"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+
+[[environment.mcp_servers]]
+name = "certification-gym"
+transport = "stdio"
+command = "python3"
+args = ["/opt/certgym/server.py"]

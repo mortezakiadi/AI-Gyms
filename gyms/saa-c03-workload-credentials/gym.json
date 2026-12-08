@@ -1,0 +1,22 @@
+{
+  "name": "saa-c03-workload-credentials",
+  "title": "Refresh SAA-C03 Domain 1 practice content on workload credentials",
+  "certification": {
+    "code": "SAA-C03",
+    "name": "AWS Certified Solutions Architect - Associate",
+    "domain": "Content Domain 1: Design Secure Architectures",
+    "exam_guide_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
+    "retrieved": "2026-12-08"
+  },
+  "entities": ["blueprint", "sources", "change_request", "assets"],
+  "milestones": [
+    {"id": "impact-map", "step": "01-impact-map", "title": "Find every affected asset and map it to the blueprint", "min_reward": 1.0},
+    {"id": "revise-teaching", "step": "02-revise-teaching", "title": "Rewrite the affected lesson, lab and diagram", "min_reward": 0.8},
+    {"id": "repair-assessment", "step": "03-repair-assessment", "title": "Repair the affected practice questions", "min_reward": 0.8},
+    {"id": "release-readiness", "step": "04-release-readiness", "title": "Check the whole change and decide whether it can ship"}
+  ],
+  "packaging": {
+    "milestones": {"profile": "sidecar", "reward_strategy": "final"},
+    "episode": {"profile": "single-container"}
+  }
+}

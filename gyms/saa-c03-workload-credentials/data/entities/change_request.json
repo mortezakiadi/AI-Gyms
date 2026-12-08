@@ -1,0 +1,16 @@
+[
+  {
+    "id": "cr-2026-12-workload-credentials",
+    "title": "Align Domain 1 practice content with IAM guidance on workload credentials",
+    "requested_by": "Synthetic content lead",
+    "summary": "Public IAM guidance says workloads on AWS compute should use IAM roles, which deliver temporary credentials. Long-term IAM user access keys should not be handed to those workloads. Review the whole Domain 1 practice catalog, fix every asset that teaches or rewards the old approach, and leave correct assets alone.",
+    "source_ids": ["src-iam-ec2-role", "src-iam-best-practices"],
+    "scope": "All synthetic SAA-C03 Domain 1 practice assets in this gym",
+    "rules": [
+      "All content is synthetic practice material. Never include or imitate real exam questions.",
+      "Every technical claim must be supported by an approved source, cited by ID.",
+      "Change only assets that conflict with the guidance. Leave correct assets unchanged.",
+      "Write for a learner who is new to AWS: short sentences, and say why."
+    ]
+  }
+]

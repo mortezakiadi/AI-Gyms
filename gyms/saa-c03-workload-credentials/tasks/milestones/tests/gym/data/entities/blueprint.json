@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1.1",
+    "title": "Design secure access to AWS resources",
+    "items": [
+      {"id": "1.1-K2", "kind": "knowledge", "text": "AWS federated access and identity services (for example, IAM, AWS IAM Identity Center)"},
+      {"id": "1.1-K4", "kind": "knowledge", "text": "AWS security best practices (for example, the principle of least privilege)"},
+      {"id": "1.1-S1", "kind": "skill", "text": "Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])"},
+      {"id": "1.1-S3", "kind": "skill", "text": "Designing a role-based access control strategy (for example, AWS STS, role switching, cross-account access)"}
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "Design secure workloads and applications",
+    "items": [
+      {"id": "1.2-K1", "kind": "knowledge", "text": "Application configuration and credentials security"},
+      {"id": "1.2-K3", "kind": "knowledge", "text": "Control ports, protocols, and network traffic on AWS"},
+      {"id": "1.2-S1", "kind": "skill", "text": "Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)"},
+      {"id": "1.2-S3", "kind": "skill", "text": "Integrating AWS services to secure applications (for example, AWS Shield, AWS WAF, IAM Identity Center, AWS Secrets Manager)"}
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "Determine appropriate data security controls",
+    "items": [
+      {"id": "1.3-K4", "kind": "knowledge", "text": "Encryption and appropriate key management"},
+      {"id": "1.3-S2", "kind": "skill", "text": "Encrypting data at rest (for example, AWS KMS)"}
+    ]
+  }
+]
