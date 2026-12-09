@@ -26,7 +26,7 @@
     <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><span aria-current="page">5. Score and train</span></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>An agent in training learns to chase points, nothing else. If polished-sounding but wrong work can earn points, it'll learn to polish. So the scoring has to check what a real reviewer on your team would check. And a few mistakes have to cost everything, no matter how good the rest looks.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>An agent in training learns whatever earns it points. If polished-sounding but wrong work can earn points, it'll learn to polish. So the scoring has to check what a real reviewer on your team would check. And a few mistakes have to cost everything, no matter how good the rest looks.</p></div></section>
 
   <section class="wrap chapter" id="rubric" aria-labelledby="rubric-h">
     <div class="chapter-head"><span class="chapter-num">01</span><h2 id="rubric-h">The 100-point checklist</h2></div>
@@ -54,8 +54,8 @@
       <div class="flow-box"><b>Exam material, or two right answers</b>Text claims to come from a real exam, or a question has more than one defensible answer.</div>
     </div></div><figcaption>
       <p>On top of the points, four mistakes are deal-breakers. Make any one of them and the score is 0.</p>
-      <p>The points measure how good the work is. The deal-breakers catch work that should never be published, however good the rest looks. Think of a driving test: you can do everything else well, but running a red light fails you on the spot.</p>
-      <p>How does the "bad advice" check work? It reads the text one sentence at a time. It flags a sentence that mentions a key together with a word like "keep", "paste" or "baked into", unless the sentence also says "don't" or "never". So "do not store an access key" passes, and "keep a backup access key in the image" fails. To be honest about its limits: it's a fixed rule, not an AI. Someone clever with wording could get around it.</p>
+      <p>The points measure how good the work is. The deal-breakers catch work that should never be published, however good the rest looks. It works like a driving test, where running a red light fails you even if the rest of the drive was fine.</p>
+      <p>How does the "bad advice" check work? It reads the text one sentence at a time. It flags a sentence that mentions a key together with a word like "keep", "paste" or "baked into", unless the sentence also says "don't" or "never". So "do not store an access key" passes, and "keep a backup access key in the image" fails. It has limits. It's a fixed rule rather than an AI, so someone clever with wording could get around it.</p>
     </figcaption></figure>
   </section>
 
@@ -70,7 +70,7 @@
     </div></div><figcaption>
       <p>It gives the same score every time, so anyone can rerun it and get the same answer.</p>
       <p>It's a stand-in for a person reading the lesson. It only checks what a program can check by counting and spotting words. You could swap in an AI reviewer that does the same job. I didn't run one here, because that needs an API key.</p>
-      <p>A real moment from building this: it marked down my own answer-key diagram, because the caption never said why. It was right. I fixed the caption, not the reviewer.</p>
+      <p>A real moment from building this: it marked down my own answer-key diagram, because the caption never said why. It was right. So I changed the caption and left the reviewer as it was.</p>
     </figcaption></figure>
   </section>
 
@@ -79,7 +79,7 @@
     <figure class="fig"><div class="card"><img src="images/real-kit-check.png" alt="Real terminal screenshot: certgym check grades careful 100, hasty 60.37 and careless 29.75 with reward 0, then catches four deliberate defects" width="2896" height="667" loading="lazy"></div><figcaption>
       <p>Three different reviewers get three different scores, and every planted mistake gets caught.</p>
       <p>I wrote three scripts that behave like three kinds of new hire. The <strong>careful</strong> one does everything properly and scores 100. The <strong>hasty</strong> one finds all five broken items, but it cuts corners. It also changes a glossary entry that was fine, skips matching items to exam topics, and doesn't explain the wrong answers. It scores 60.37. The <strong>careless</strong> one misses items and repeats the old bad advice. That hits two deal-breakers, so its score is 0.</p>
-      <p>Then the test takes the careful work and breaks it four times, one mistake at a time. Each time, the matching deal-breaker catches it and the score drops to 0. If a scoring rule can't catch the mistake it exists for, you'd want to find that out now, not after training on it.</p>
+      <p>Then the test takes the careful work and breaks it four times, one mistake at a time. Each time, the matching deal-breaker catches it and the score drops to 0. If a scoring rule can't catch the mistake it exists for, it's better to find that out now than after training on it.</p>
     </figcaption></figure>
   </section>
 

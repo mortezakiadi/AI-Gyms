@@ -43,7 +43,7 @@
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-box"><b>To make it better</b>You need lots of scored tries to compare, so the model can learn which ways of working pay off.</div>
     </div></div><figcaption>
-      <p>The lesson in this series is a practice job, not the point.</p>
+      <p>We only use the lesson as a practice job.</p>
       <p>We picked it because it's small and we know exactly what the right fix looks like, so every try can be checked. Everything we build around it is for a different question: <em>can an AI agent do this kind of work on its own, reliably, and can we make it better at it?</em> Answering that is what needs the machinery.</p>
       <p>Each piece is there because that question needs it:</p>
       <ul>
@@ -57,7 +57,7 @@
 
     <figure class="fig"><div class="card diagram">
       <div class="flow-row">
-        <div class="flow-box"><b>Build it once</b>The kit does the repetitive work. A new course is new material and a new answer key, not new code.</div>
+        <div class="flow-box"><b>Build it once</b>The kit does the repetitive work. To add a course, you add its material and an answer key. You don't write new code.</div>
         <div class="flow-arrow">&rarr;</div>
         <div class="flow-box"><b>Run many at once</b>Every try is sealed off from the others, so they can run side by side: 4 on a laptop, or 100 at a time on a cloud service.</div>
         <div class="flow-arrow">&rarr;</div>
@@ -68,22 +68,22 @@
         <div class="flow-arrow">&rarr;</div>
         <div class="flow-box"><b>Rerun any time</b>The same jobs and the same grader give the same yardstick next month, after a model or prompt change.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>Train on the same jobs</b>The tries you scored for testing are also the material training learns from. Nothing is built twice.</div>
+        <div class="flow-box"><b>Train on the same jobs</b>The tries you scored for testing are also what training learns from, so you only build the jobs once.</div>
       </div>
     </div><figcaption>
       <p>Why it scales: the expensive work happens once, and everything after that is cheap and automatic.</p>
       <p>The costly part is human: someone has to write the job and its answer key, and test that the grader is fair. That's a one-time cost per kind of job. After that, adding a course means adding its material. Running more tries means turning a dial. Harbor's default is 4 tries at a time on your own machine. Its documentation shows running 100 at a time on a cloud service called Daytona, and it describes running thousands in parallel. Scoring them needs no people at all.</p>
-      <p>In this series, I only ran it on my laptop, a few tries at a time. The 100-at-a-time figure is from Harbor's documentation, not something I ran.</p>
+      <p>In this series, I only ran it on my laptop, a few tries at a time. The 100-at-a-time figure comes from Harbor's documentation. I didn't run it that way myself.</p>
     </figcaption></figure>
 
     <ul class="owners">
       <li><div class="note note--green" style="--r:-1deg"><span class="note-title">How it helps the team</span><dl>
         <dt>Before you trust an agent</dt><dd>Run it on dozens of real-looking jobs and see its scores, instead of judging it from one demo.</dd>
-        <dt>When choosing between agents</dt><dd>Give every candidate the same jobs and the same grader. The comparison is fair because nothing else changes.</dd>
+        <dt>When choosing between agents</dt><dd>Give every candidate the same jobs and the same grader. Since the jobs and the grader stay the same, the only difference is the agent.</dd>
         <dt>When something changes</dt><dd>New model, new prompt, new AWS guidance? Rerun the same jobs and see if scores went up or down.</dd></dl></div></li>
       <li><div class="note note--yellow" style="--r:.8deg"><span class="note-title">How it helps the agent</span><dl>
-        <dt>It learns the work, not the wording</dt><dd>Because the grader checks real evidence, the agent can't score well by sounding confident.</dd>
-        <dt>It learns habits, not answers</dt><dd>Training rewards ways of working, like reading every item before deciding. Those carry over to new courses.</dd>
+        <dt>It has to do the actual work</dt><dd>Because the grader checks real evidence, the agent can't score well by sounding confident.</dd>
+        <dt>It picks up good habits</dt><dd>Training rewards ways of working, like reading every item before deciding. Those carry over to new courses.</dd>
         <dt>People spend time where it counts</dt><dd>Reviewers write answer keys and spot-check results, instead of checking every single fix by hand.</dd></dl></div></li>
     </ul>
 
@@ -94,13 +94,13 @@
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-box"><b>Still needs people</b>Someone writes each answer key and checks the grader is fair. A clever agent could still find gaps in a rule-based grader.</div>
     </div></div><figcaption>
-      <p>The honest trade.</p>
+      <p>What it costs, and when it's worth it.</p>
       <p>This setup costs real effort up front, plus computer time for every try. It pays off only when the work repeats. It also doesn't remove people. It moves them from doing every fix to defining what a good fix is, and checking that the scoring stays fair.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" id="loop" aria-labelledby="loop-h">
-    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="loop-h">The loop at the heart of it</h2></div>
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="loop-h">The basic loop</h2></div>
     <figure class="fig">
       <div class="card">
         <svg class="arch" viewBox="0 0 1200 400" role="img" aria-labelledby="f1-title f1-desc">
@@ -183,7 +183,7 @@ while not (terminated or truncated):
         <div class="flow-arrow">&rarr;</div>
         <div class="flow-box"><b>Observation</b>The text a tool returns: a lesson, a question, a source</div>
         <div class="flow-arrow"></div>
-        <div class="flow-box">A model reads words, not sensor numbers.</div>
+        <div class="flow-box">A language model reads text, so the observation is text.</div>
       </div>
       <div class="flow-row">
         <div class="flow-box"><b>Action</b>Push left, do nothing, push right</div>
@@ -211,7 +211,7 @@ while not (terminated or truncated):
         <div class="flow-arrow">&rarr;</div>
         <div class="flow-box"><b>Policy</b>The model's weights</div>
         <div class="flow-arrow"></div>
-        <div class="flow-box">Training changes the weights, not the gym.</div>
+        <div class="flow-box">Training changes the model's weights. The gym stays the same.</div>
       </div>
     </div><figcaption>
       <p>The loop stays the same. What fills each slot changes.</p>
@@ -289,7 +289,7 @@ while not (terminated or truncated):
           <li><strong>Grader.</strong> Turns finished work into a number. It runs only after the agent stops, and it reads the evidence the environment saved. In Harbor it is called the verifier.</li>
           <li><strong>Runner.</strong> Runs the whole trial: builds the sandbox, starts the agent, enforces time limits, runs the grader, and records the trajectory and the reward. Running many trials together is a job. Here the runner is <strong>Harbor</strong>.</li>
           <li><strong>Training bridge.</strong> Prepares graded trials for training. It checks that each reward belongs to the right trial, groups several attempts at the same task, and works out which ones did better than average. Here it is <strong>HarborRL</strong>.</li>
-          <li><strong>Trainer.</strong> Changes the model's weights using the bridge's output, so the next policy does more of what worked. It needs a model server and GPUs. It is described in this series, not run.</li>
+          <li><strong>Trainer.</strong> Changes the model's weights using the bridge's output, so the next policy does more of what worked. It needs a model server and GPUs. This series describes it but doesn't run it.</li>
         </ol>
       </figcaption>
     </figure>
@@ -299,8 +299,8 @@ while not (terminated or truncated):
     <div class="chapter-head"><span class="chapter-num">05</span><h2 id="why-h">Why the parts are kept apart</h2></div>
     <ul class="owners">
       <li><div class="note note--green" style="--r:-1deg"><span class="note-title">The agent can't grade itself</span><dl><dd>The grader runs after the agent stops, and the agent never sees the grading rules. If it could read them, it could learn to satisfy the checks instead of doing the job.</dd></dl></div></li>
-      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">The environment owns the evidence</span><dl><dd>Only the environment writes the saved work and the log of actions. The grader judges what really happened, not what the agent says happened.</dd></dl></div></li>
-      <li><div class="note note--yellow" style="--r:.6deg"><span class="note-title">Every trial starts the same</span><dl><dd>Each trial gets a fresh sandbox and a clean environment. Then a difference in score comes from a difference in behaviour, not from leftovers of an earlier run.</dd></dl></div></li>
+      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">The environment owns the evidence</span><dl><dd>Only the environment writes the saved work and the log of actions. So the grader marks what the agent actually did, rather than the agent's own account of it.</dd></dl></div></li>
+      <li><div class="note note--yellow" style="--r:.6deg"><span class="note-title">Every trial starts the same</span><dl><dd>Each trial gets a fresh sandbox and a clean environment. So if two scores differ, it's because the agent behaved differently, and leftovers from an earlier run can't be the cause.</dd></dl></div></li>
       <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Attempts are compared, not judged alone</span><dl><dd>A score of 0.6 means little by itself. Next to a 1.0 and a 0.0 on the same task, it says "better than average, but not the best". That comparison is what the trainer learns from.</dd></dl></div></li>
     </ul>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
@@ -311,7 +311,7 @@ while not (terminated or truncated):
       <div class="flow-box"><b>Advantage</b>Each reward minus the average: about +0.47, +0.07 and −0.53</div>
     </div></div><figcaption>
       <p>The advantage is how much better or worse one attempt did than its group.</p>
-      <p>A positive advantage means "do more of this". A negative one means "do less of this". Comparing tries within a group like this is the heart of a training method called GRPO. The next page, <a href="../00-how-it-learns/">How it learns</a>, walks through it step by step and shows where each of our tools fits.</p>
+      <p>A positive advantage means "do more of this". A negative one means "do less of this". A training method called GRPO is built on this kind of comparison within a group. The next page, <a href="../00-how-it-learns/">How it learns</a>, walks through it step by step and shows where each of our tools fits.</p>
     </figcaption></figure>
   </section>
 

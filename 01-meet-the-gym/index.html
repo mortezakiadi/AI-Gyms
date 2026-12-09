@@ -81,8 +81,8 @@
       <figcaption>
         <p>The agent can't wander around. It can only use the five tools we give it.</p>
         <p>The gym runs as an <strong>MCP server</strong>. MCP is a standard way for an AI model to see which tools exist and use them, a bit like a menu of buttons it's allowed to press. Four buttons let it read things. The fifth hands in its answer.</p>
-        <p>Here's the important part. The gym writes down every button the agent presses. So later, the grader can tell an agent that actually read the AWS page apart from one that just guessed and got lucky.</p>
-      <div class="snippet"><span class="snippet-label">The part of the gym that matters most</span><pre class="code"><code>@mcp.tool()
+        <p>The gym also writes down every button the agent presses. So later, the grader can tell an agent that actually read the AWS page apart from one that just guessed and got lucky.</p>
+      <div class="snippet"><span class="snippet-label">Where the gym saves the answer</span><pre class="code"><code>@mcp.tool()
 def get_public_source_card() -&gt; dict:
     return load_the_approved_source()
 
@@ -101,9 +101,9 @@ def submit_review(decision, correct_option_id,
     <figure class="fig">
       <div class="card"><img src="images/real-harbor-pass.png" alt="Real terminal screenshot showing one Harbor trial, zero exceptions, and full scores for the certification-review gym" width="2896" height="1016" loading="lazy"></div>
       <figcaption>
-        <p>This is a real screenshot from my laptop, not a mockup.</p>
+        <p>I took this screenshot on my laptop when I ran it.</p>
         <p>Harbor started two containers, which you can think of as small, sealed computers: one for the agent and one for the gym. It let the agent work, then ran the grader. The table shows one try, no errors, and a score of 1.0 on every check. 1.0 is a perfect score.</p>
-        <p>One honest note. The "agent" here isn't an AI model yet. It's a script that already knows the right answer, which Harbor calls the oracle. We run it first to prove the gym and the grader work. If even the answer key can't score 1.0, the problem is in the gym, not the agent.</p>
+        <p>The "agent" in this run isn't an AI model yet. It's a script that already knows the right answer, which Harbor calls the oracle. We run it first to prove the gym and the grader work. If even the answer key can't score 1.0, then something in the gym is broken.</p>
       </figcaption>
     </figure>
 
@@ -118,8 +118,8 @@ def submit_review(decision, correct_option_id,
         </div>
       </div>
       <figcaption>
-        <p>A score is a measurement, not a compliment.</p>
-        <p>The grader is just a small program. It looks at what was saved and turns it into a number. Some checks are must-pass: if the agent picks the wrong answer or never reads the AWS page, it gets 0, however nicely it writes. That matters once we start training. An agent in training learns to chase whatever earns points. We don't want it to learn that sounding confident is enough.</p>
+        <p>The score only measures what the grader checked.</p>
+        <p>The grader is just a small program. It looks at what was saved and turns it into a number. Some checks are must-pass: if the agent picks the wrong answer or never reads the AWS page, it gets 0, however nicely it writes. This becomes important once we start training, because an agent in training learns to chase whatever earns points. We don't want it to learn that sounding confident is enough.</p>
       </figcaption>
     </figure>
   </section>

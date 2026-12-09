@@ -73,7 +73,7 @@
     </div></div><figcaption>
       <p>The gym is the agent's whole world for this job. It can only see and do what the gym offers.</p>
       <p>When the agent hands something in, the gym checks it's in the right shape first. If something's missing, the gym says what's wrong so the agent can fix it and try again.</p>
-      <p>Each step starts the agent fresh, with no memory of the last step's conversation. That's on purpose. To build on earlier work, it has to read back what it handed in. And the log shows the grader what the agent actually opened, not just what it claimed at the end.</p>
+      <p>Each step starts the agent fresh, with no memory of the last step's conversation. That's on purpose. To build on earlier work, it has to read back what it handed in. The log also shows the grader which items the agent actually opened, which can differ from what it says at the end.</p>
       <p>In this version, the gym runs in its own sealed container. The agent can look at the saved work but can't change it. So it can't quietly rewrite its earlier answers or tidy up the log before it gets graded.</p>
     </figcaption></figure>
   </section>
@@ -87,7 +87,7 @@
     </figcaption></figure>
     <figure class="fig"><div class="card"><img src="images/real-milestones-careless.png" alt="Real terminal screenshot: the careless policy scores 56 points on milestone 1 and Harbor stops with final reward 0.0" width="2896" height="499" loading="lazy"></div><figcaption>
       <p>Then a script that's sloppy on purpose. It gets stopped at step 1.</p>
-      <p>This one only found 2 of the 5 broken items. Step 1 still earned 56 points for what it did find. But missing a broken item is a must-pass check, so its score dropped to 0. Harbor stopped there and never started step 2. That's the point: nothing gets built on a list that's missing three problems.</p>
+      <p>This one only found 2 of the 5 broken items. Step 1 still earned 56 points for what it did find. But missing a broken item is a must-pass check, so its score dropped to 0. Harbor stopped there and never started step 2. So none of the later work got built on a list that was missing three problems.</p>
     </figcaption></figure>
   </section>
 

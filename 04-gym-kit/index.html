@@ -85,9 +85,9 @@ def submit(milestone: str, payload: dict) -&gt; dict:
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-box"><b>Same job, same scoring</b>Both use the same material, the same tools and the same 100-point checklist.</div>
     </div></div><figcaption>
-      <p>Each version gives up something. Here's the trade.</p>
+      <p>Each version gives up something different.</p>
       <p>The <strong>step-by-step version</strong> is the safer one for testing an agent. The agent can't change its saved work or the log, and Harbor can stop the job between steps. Use this one when you want a score you can trust.</p>
-      <p>The <strong>all-in-one version</strong> exists because HarborRL needs it. I read HarborRL's code, then ran its own check on both versions. At the version used here, it only accepts single-step jobs that run in one container. It accepted the all-in-one version and turned down the step-by-step one. The catch: in the all-in-one version, the saved work sits in the same container as the agent. A determined agent could edit it directly. So don't treat its scores as tamper-proof.</p>
+      <p>The <strong>all-in-one version</strong> exists because HarborRL needs it. I read HarborRL's code, then ran its own check on both versions. At the version used here, it only accepts single-step jobs that run in one container. It accepted the all-in-one version and turned down the step-by-step one. The downside is that in the all-in-one version, the saved work sits in the same container as the agent. A determined agent could edit it directly. So don't treat its scores as tamper-proof.</p>
     </figcaption></figure>
   </section>
 

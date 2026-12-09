@@ -44,7 +44,7 @@
       <div class="flow-box"><b>Compare to the average</b>The 9 was better than usual. The 2 was worse. The 7 and 6 were about normal.</div>
     </div></div><figcaption>
       <p>The student doesn't learn from "you got a 7". They learn from "this one was better than your usual".</p>
-      <p>That comparison is the heart of GRPO. The name stands for <strong>Group Relative Policy Optimization</strong>. In plain words: improve the model's habits (its <em>policy</em>) by comparing each try to the rest of its <em>group</em>. A team at DeepSeek introduced it in 2024.</p>
+      <p>GRPO is built on that comparison. The name stands for <strong>Group Relative Policy Optimization</strong>. Put simply, it improves the model's habits (its <em>policy</em>) by comparing each try to the rest of its <em>group</em>. A team at DeepSeek introduced it in 2024.</p>
       <p>Why compare instead of just using the score? Some jobs are hard and some are easy. A 6 on a hard job might be great, and a 6 on an easy job might be poor. Comparing tries at the <em>same</em> job takes that out of the picture.</p>
       <p>GRPO is a variation of an older method called PPO. PPO trains a second model just to guess what score to expect, so it has something to compare against. GRPO skips that second model and uses the group's average instead. That's simpler, and it saves a lot of memory.</p>
     </figcaption></figure>
@@ -202,7 +202,7 @@
       <div class="flow-box"><b>Why that's normal</b>Several later studies found both extras unnecessary, or even unhelpful. Many tools now leave them out by default.</div>
     </div></div><figcaption>
       <p>GRPO has a few flavours. I read HarborRL's code to see exactly which one it uses.</p>
-      <p>At the version used here, HarborRL works out the advantage as score minus group average, and nothing else. Every token in a try gets the same advantage. Each try counts equally, whether it's long or short. The update has the 20% limit, and it has no extra term pulling the model back toward its starting version.</p>
+      <p>At the version used here, HarborRL works out the advantage as the score minus the group average, with no other adjustment. Every token in a try gets the same advantage. Each try counts equally, whether it's long or short. The update has the 20% limit, and it has no extra term pulling the model back toward its starting version.</p>
       <p>The original paper did divide by the spread and did include that pull-back. Hugging Face's widely used GRPO trainer explains why many people now drop the pull-back. They also offer turning off the dividing, which one study found makes the model favour easy questions. So HarborRL's choice isn't unusual. It's just one of the common variants.</p>
       <p>For a sense of scale, HarborRL's own example setup trains an 8-billion-parameter model on 8 GPUs. Four GPUs run the tries and four do the training, with groups of 2 tries per task.</p>
     </figcaption></figure>
@@ -217,12 +217,12 @@
         <dt>Step 3</dt><dd>Harbor's grader scored them 1.00, 0.60 and 0.</dd>
         <dt>Step 4</dt><dd>HarborRL checked the scores and worked out the advantages.</dd></dl></div></li>
       <li><div class="note note--orange" style="--r:.8deg"><span class="note-title">Not run yet</span><dl>
-        <dt>A real model in step 2</dt><dd>Our tries came from three fixed scripts, not an AI model. Scripts write no tokens, so HarborRL marks those records "not for real training".</dd>
+        <dt>A real model in step 2</dt><dd>Our tries came from three fixed scripts. No AI model was involved. Scripts write no tokens, so HarborRL marks those records "not for real training".</dd>
         <dt>Steps 5 and 6</dt><dd>Nudging the model needs a model server that records tokens, plus GPUs. We haven't set those up.</dd></dl></div></li>
     </ul>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">Keep this picture in mind</span><p>Every later part zooms in on one step of this flow. Part 1 and Part 3 build the job the agent tries (steps 1 and 2). Part 5 covers the scoring and the comparison (steps 3 and 4). Part 2 and the map show how the results travel from step to step.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">How the rest of the series fits</span><p>Every later part zooms in on one step of this flow. Part 1 and Part 3 build the job the agent tries (steps 1 and 2). Part 5 covers the scoring and the comparison (steps 3 and 4). Part 2 and the map show how the results travel from step to step.</p></div></section>
 
   <aside class="source-note"><strong>Where this comes from:</strong> the <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath paper</a> that introduced GRPO, <a href="https://huggingface.co/docs/trl/main/en/grpo_trainer">Hugging Face's GRPO trainer guide</a>, and the source code of <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at version 419aea8, which I read for the details in section 06.</aside>
 
