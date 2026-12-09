@@ -22,7 +22,7 @@
   </defs>
 </svg>
 <main>
-  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#loop">The loop</a><a href="#agent-gym">Agent gyms</a><a href="#components">Components</a><a href="#scenarios">The scenarios</a><a href="#words">Words</a></nav></div>
+  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#why">Why bother</a><a href="#loop">The loop</a><a href="#agent-gym">Agent gyms</a><a href="#components">Components</a><a href="#scenarios">The scenarios</a><a href="#words">Words</a></nav></div>
 
   <header class="wrap brief-hero">
     <p class="kicker">Start here · 1 of 2</p>
@@ -33,6 +33,71 @@
   </header>
 
   <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>Reinforcement learning is learning by trying. Nobody shows the learner the right answer. It tries something, gets a score, and slowly does more of what scored well. A gym is the safe place where that trying happens, and where every attempt can be scored the same way.</p></div></section>
+
+  <section class="wrap chapter" id="why" aria-labelledby="why-h">
+    <div class="chapter-head"><span class="chapter-num">00</span><h2 id="why-h">Why all this machinery?</h2></div>
+    <figure class="fig"><div class="card diagram"><div class="flow-row">
+      <div class="flow-box"><b>To fix one lesson</b>You don't need any of this. A person, or one question to an AI model, does the job in minutes.</div>
+      <div class="flow-arrow">vs.</div>
+      <div class="flow-box"><b>To trust an agent with the job</b>You need to see it do the job many times, under the same conditions, and score it fairly every time.</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><b>To make it better</b>You need lots of scored tries to compare, so the model can learn which ways of working pay off.</div>
+    </div></div><figcaption>
+      <p>The lesson in this series is a practice job, not the point.</p>
+      <p>We picked it because it's small and we know exactly what the right fix looks like, so every try can be checked. Everything we build around it is for a different question: <em>can an AI agent do this kind of work on its own, reliably, and can we make it better at it?</em> Answering that is what needs the machinery.</p>
+      <p>Each piece is there because that question needs it:</p>
+      <ul>
+        <li><strong>A fresh, sealed room for every try.</strong> If leftovers from one try could leak into the next, you couldn't tell whether the agent improved or just got lucky.</li>
+        <li><strong>A grader that isn't the agent.</strong> An agent that marks its own homework will say it did well.</li>
+        <li><strong>A record of every action.</strong> It shows whether the agent really read the AWS page, or guessed the right answer.</li>
+        <li><strong>Many tries at the same job.</strong> One good result proves very little, and training learns by comparing better tries with worse ones.</li>
+        <li><strong>A careful matcher (HarborRL).</strong> It makes sure each score is attached to the right try before anything learns from it.</li>
+      </ul>
+    </figcaption></figure>
+
+    <figure class="fig"><div class="card diagram">
+      <div class="flow-row">
+        <div class="flow-box"><b>Build it once</b>The kit does the repetitive work. A new course is new material and a new answer key, not new code.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Run many at once</b>Every try is sealed off from the others, so they can run side by side: 4 on a laptop, or 100 at a time on a cloud service.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Score for free</b>The grader is a program. Scoring a thousand tries takes no more human time than scoring one.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box"><b>Swap the agent</b>Harbor can run many ready-made agents on the same job, so you can compare them fairly.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Rerun any time</b>The same jobs and the same grader give the same yardstick next month, after a model or prompt change.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Train on the same jobs</b>The tries you scored for testing are also the material training learns from. Nothing is built twice.</div>
+      </div>
+    </div><figcaption>
+      <p>Why it scales: the expensive work happens once, and everything after that is cheap and automatic.</p>
+      <p>The costly part is human: someone has to write the job and its answer key, and test that the grader is fair. That's a one-time cost per kind of job. After that, adding a course means adding its material. Running more tries means turning a dial. Harbor's default is 4 tries at a time on your own machine. Its documentation shows running 100 at a time on a cloud service called Daytona, and it describes running thousands in parallel. Scoring them needs no people at all.</p>
+      <p>In this series, I only ran it on my laptop, a few tries at a time. The 100-at-a-time figure is from Harbor's documentation, not something I ran.</p>
+    </figcaption></figure>
+
+    <ul class="owners">
+      <li><div class="note note--green" style="--r:-1deg"><span class="note-title">How it helps the team</span><dl>
+        <dt>Before you trust an agent</dt><dd>Run it on dozens of real-looking jobs and see its scores, instead of judging it from one demo.</dd>
+        <dt>When choosing between agents</dt><dd>Give every candidate the same jobs and the same grader. The comparison is fair because nothing else changes.</dd>
+        <dt>When something changes</dt><dd>New model, new prompt, new AWS guidance? Rerun the same jobs and see if scores went up or down.</dd></dl></div></li>
+      <li><div class="note note--yellow" style="--r:.8deg"><span class="note-title">How it helps the agent</span><dl>
+        <dt>It learns the work, not the wording</dt><dd>Because the grader checks real evidence, the agent can't score well by sounding confident.</dd>
+        <dt>It learns habits, not answers</dt><dd>Training rewards ways of working, like reading every item before deciding. Those carry over to new courses.</dd>
+        <dt>People spend time where it counts</dt><dd>Reviewers write answer keys and spot-check results, instead of checking every single fix by hand.</dd></dl></div></li>
+    </ul>
+
+    <figure class="fig"><div class="card diagram"><div class="flow-row">
+      <div class="flow-box"><b>Worth it when</b>The same kind of job comes up again and again: many courses, many guidance changes, every month.</div>
+      <div class="flow-arrow">vs.</div>
+      <div class="flow-box"><b>Not worth it when</b>It's a one-off fix, or the right answer can't be written down and checked.</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><b>Still needs people</b>Someone writes each answer key and checks the grader is fair. A clever agent could still find gaps in a rule-based grader.</div>
+    </div></div><figcaption>
+      <p>The honest trade.</p>
+      <p>This setup costs real effort up front, plus computer time for every try. It pays off only when the work repeats. It also doesn't remove people. It moves them from doing every fix to defining what a good fix is, and checking that the scoring stays fair.</p>
+    </figcaption></figure>
+  </section>
 
   <section class="wrap chapter" id="loop" aria-labelledby="loop-h">
     <div class="chapter-head"><span class="chapter-num">01</span><h2 id="loop-h">The loop at the heart of it</h2></div>
