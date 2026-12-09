@@ -316,24 +316,95 @@ while not (terminated or truncated):
   </section>
 
   <section class="wrap chapter" id="scenarios" aria-labelledby="scen-h">
-    <div class="chapter-head"><span class="chapter-num">06</span><h2 id="scen-h">How each scenario uses these parts</h2></div>
-    <ul class="owners">
-      <li><div class="note note--yellow" style="--r:-1deg"><span class="note-title">Part 1 · one question</span><dl>
-        <dt>Environment</dt><dd>A small MCP gym with 5 tools: read the draft, the rules, the learner feedback and the source, then submit a review.</dd>
-        <dt>Episode</dt><dd>One trial with one task.</dd>
-        <dt>Reward</dt><dd>Six checks. Using every tool, the right answer and the right source are hard gates.</dd></dl></div></li>
-      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">Part 2 · reward to training</span><dl>
-        <dt>Bridge</dt><dd>HarborRL's own demo: two scripted attempts, rewards 0 and 1.</dd>
-        <dt>Shows</dt><dd>How a group of graded attempts becomes advantages and a training batch.</dd></dl></div></li>
-      <li><div class="note note--green" style="--r:.6deg"><span class="note-title">Part 3 · long horizon</span><dl>
-        <dt>Environment</dt><dd>The SAA-C03 Domain 1 gym: 12 made-up assets and 10 tools.</dd>
-        <dt>Episode</dt><dd>One trial in four milestones. The saved state carries over between them.</dd>
-        <dt>Reward</dt><dd>One per milestone. A low score stops the run early.</dd></dl></div></li>
-      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Parts 4 and 5 · kit, grader, bridge</span><dl>
-        <dt>Kit</dt><dd>certgym builds the environment and packages the task for Harbor.</dd>
-        <dt>Grader</dt><dd>The 100-point rubric with four hard gates.</dd>
-        <dt>Bridge</dt><dd>HarborRL groups three real Harbor trials and works out their advantages.</dd></dl></div></li>
-    </ul>
+    <div class="chapter-head"><span class="chapter-num">06</span><h2 id="scen-h">The same seven parts, in our certification job</h2></div>
+    <figure class="fig">
+      <div class="card">
+        <svg class="arch" viewBox="0 0 1200 720" role="img" aria-labelledby="s6-title s6-desc">
+          <title id="s6-title">The seven parts, filled in for the certification job</title>
+          <desc id="s6-desc">The job: refresh the SAA-C03 Domain 1 practice content. The reviewer: three scripts, careful, hasty and careless. The certification gym: 12 course items, 6 AWS pages and 10 tools. The checklist: 100 points and 4 deal-breakers, which scored the tries 1.0, 0.60 and 0. Harbor runs each try in a sealed room. HarborRL grouped the three tries and worked out advantages of plus 0.47, plus 0.07 and minus 0.53. The trainer has not run yet.</desc>
+
+          <rect class="box f-white" x="40" y="30" width="320" height="180"/>
+          <text class="t" x="60" y="65">1. The job</text>
+          <text class="s" x="60" y="95">Refresh the SAA-C03 Domain 1</text>
+          <text class="s" x="60" y="118">practice content: 4 steps,</text>
+          <text class="s" x="60" y="141">12 course items, an answer key</text>
+          <g class="pill"><rect x="60" y="160" width="128" height="28" rx="14"/><text x="124" y="179">Parts 1, 3, 4</text></g>
+
+          <rect class="group dashed" x="420" y="30" width="740" height="430"/>
+          <text class="gt" x="440" y="65">One try, in its own sealed room</text>
+
+          <rect class="box f-yellow" x="450" y="90" width="290" height="175"/>
+          <text class="t" x="470" y="125">2. The reviewer</text>
+          <text class="s" x="470" y="155">Three scripts so far: careful,</text>
+          <text class="s" x="470" y="178">hasty and careless.</text>
+          <text class="s" x="470" y="201">An AI model takes over later.</text>
+          <g class="pill"><rect x="470" y="220" width="104" height="28" rx="14"/><text x="522" y="239">Parts 3, 5</text></g>
+
+          <rect class="box f-green" x="840" y="90" width="290" height="175"/>
+          <text class="t" x="860" y="125">3. Certification gym</text>
+          <text class="s" x="860" y="155">12 course items, 6 AWS pages,</text>
+          <text class="s" x="860" y="178">10 tools, the saved work,</text>
+          <text class="s" x="860" y="201">and a log of every action</text>
+          <g class="pill"><rect x="860" y="220" width="128" height="28" rx="14"/><text x="924" y="239">Parts 1, 3, 4</text></g>
+
+          <path class="wire" d="M742 140 H837"/>
+          <text class="lbl" x="790" y="128" text-anchor="middle">open, submit</text>
+          <path class="wire ink" d="M838 215 H743"/>
+          <text class="lbl" x="790" y="243" text-anchor="middle">what it sees</text>
+
+          <rect class="box f-orange" x="640" y="300" width="320" height="140"/>
+          <text class="t" x="660" y="335">4. The checklist</text>
+          <text class="s" x="660" y="363">100 points, 4 deal-breakers.</text>
+          <text class="s" x="660" y="386">Scored the tries 1.0, 0.60, 0</text>
+          <g class="pill"><rect x="660" y="400" width="104" height="28" rx="14"/><text x="712" y="419">Parts 3, 5</text></g>
+          <path class="wire" d="M985 267 L 915 297"/>
+          <text class="lbl" x="992" y="290">saved work + log</text>
+
+          <rect class="box f-blue" x="40" y="250" width="320" height="190"/>
+          <text class="t" x="60" y="285">5. Harbor</text>
+          <text class="s" x="60" y="315">A sealed room for every try.</text>
+          <text class="s" x="60" y="338">Runs the 4 steps in order,</text>
+          <text class="s" x="60" y="361">and stops early if one fails.</text>
+          <text class="s" x="60" y="384">Records every score.</text>
+          <g class="pill"><rect x="60" y="398" width="128" height="28" rx="14"/><text x="124" y="417">Parts 1, 3, 5</text></g>
+          <path class="wire ink" d="M638 370 H363"/>
+          <text class="lbl" x="500" y="358" text-anchor="middle">scores 1.0 · 0.60 · 0</text>
+          <path class="wire" d="M362 100 H447"/>
+          
+          <rect class="box f-pink" x="40" y="520" width="520" height="175"/>
+          <text class="t" x="60" y="555">6. HarborRL</text>
+          <text class="s" x="60" y="585">Grouped the 3 tries. Average score: 0.53.</text>
+          <text class="s" x="60" y="608">Advantages: +0.47 careful, +0.07 hasty, −0.53 careless.</text>
+          <text class="s" x="60" y="631">Tokens are placeholders until a real model runs.</text>
+          <g class="pill"><rect x="60" y="648" width="104" height="28" rx="14"/><text x="112" y="667">Parts 2, 5</text></g>
+          <path class="wire" d="M200 442 V517"/>
+          <text class="lbl" x="215" y="485">3 tries</text>
+
+          <rect class="box dashed" x="640" y="520" width="520" height="175"/>
+          <text class="t" x="660" y="555">7. Trainer · not run yet</text>
+          <text class="s" x="660" y="585">Would push the model toward the careful try</text>
+          <text class="s" x="660" y="608">and away from the careless one.</text>
+          <text class="s" x="660" y="631">Needs a real AI model and GPUs.</text>
+          <g class="pill pill-off"><rect x="660" y="648" width="84" height="28" rx="14"/><text x="702" y="667">Not run</text></g>
+          <path class="wire dashed" d="M562 607 H637"/>
+          <path class="wire dashed" d="M1100 518 V 480 H 595 V 268"/>
+          <text class="lbl" x="1090" y="503" text-anchor="end">a better model for the next round</text>
+        </svg>
+      </div>
+      <div class="legend"><span>ran in this series</span><span class="not-run">described, not run</span></div>
+      <figcaption>
+        <p>This is the diagram from section 04, filled in with our actual job.</p>
+        <p>Each box shows what that part really is in the certification work. The dark tag says which part of the series covers it.</p>
+        <ul>
+          <li><strong>Part 1</strong> builds a tiny version of boxes 1, 3 and 5: one broken question, five tools, one try.</li>
+          <li><strong>Part 2</strong> shows box 6 using HarborRL's own small demo.</li>
+          <li><strong>Part 3</strong> builds the full job, gym and Harbor run for the 12-item course.</li>
+          <li><strong>Part 4</strong> shows the kit that makes boxes 1 and 3 from plain files.</li>
+          <li><strong>Part 5</strong> fills in boxes 2, 4 and 6 with real runs and real scores.</li>
+          <li><strong>Box 7</strong> hasn't run. It's the step that actually changes the model.</li>
+        </ul>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="wrap chapter" id="words" aria-labelledby="words-h">

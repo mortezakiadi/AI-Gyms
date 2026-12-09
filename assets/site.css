@@ -157,3 +157,7 @@ a.note:hover { transform: rotate(0) translateY(-5px); }
 .glossary dt { font: 700 1.12rem/1.3 var(--hand); color: var(--red); }
 .glossary dd { margin: 0; }
 @media (max-width: 660px) { .glossary { grid-template-columns: 1fr; } .glossary dd { margin-bottom: .5rem; } }
+.arch .pill rect { fill: var(--ink); }
+.arch .pill text { font: 700 13.5px var(--sans); fill: #fff; text-anchor: middle; }
+.arch .pill-off rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.arch .pill-off text { fill: var(--ink); }
