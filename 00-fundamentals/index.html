@@ -29,7 +29,7 @@
     <h1>Fundamentals: What an RL Gym Is</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
     <p class="lede">The ideas every later part builds on, one at a time, with no prior knowledge needed.</p>
-    <ul class="parts-bar"><li><span aria-current="page">Basics</span></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <ul class="parts-bar"><li><span aria-current="page">Basics</span></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Real model</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
   <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>Reinforcement learning is learning by trying. Nobody shows the learner the right answer. It tries something, gets a score, and slowly does more of what scored well. A gym is the safe place where that trying happens, and where every attempt can be scored the same way.</p></div></section>
@@ -323,18 +323,18 @@ while not (terminated or truncated):
         <div class="flow-arrow">&rarr;</div>
         <div class="flow-box"><b>2. Build the grader and test it</b>Check the grader on work where you already know the right score, before any model uses it. Part 4.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>3. Measure a real model</b>Put an AI model in the agent's place and score it with the tested grader. Not run in this series.</div>
+        <div class="flow-box"><b>3. Measure a real model</b>Put an AI model in the agent's place and score it with the tested grader. Part 5.</div>
       </div>
       <div class="flow-row">
-        <div class="flow-box"><b>4. Get the tries ready for training</b>HarborRL checks each score and compares tries at the same job. Part 5.</div>
+        <div class="flow-box"><b>4. Check the grader again</b>Read the real model's tries for anything the grader scored wrongly, and fix the grader. Part 5.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>5. Train the model</b>A trainer on GPUs changes the model so its better tries become more likely. Not run.</div>
+        <div class="flow-box"><b>5. Get the tries ready for training</b>HarborRL checks each score and compares tries at the same job. Part 5.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>6. Check and repeat</b>Look at the model's best tries for tricks the grader missed. Fix the grader, then measure again. Not run.</div>
+        <div class="flow-box"><b>6. Train, then measure again</b>A trainer on GPUs changes the model, and the same grader scores it again. Not run.</div>
       </div>
     </div><figcaption>
       <p>The work happens in this order, and the series follows it.</p>
-      <p>The grader comes before any model. If it gave points to bad work, every score after it would be wrong, and training would teach the model the wrong thing. Steps 3, 5 and 6 need an AI model and GPUs, so this series explains them but doesn't run them.</p>
+      <p>The grader comes before any model. If it gave points to bad work, every score after it would be wrong, and training would teach the model the wrong thing. Step 6 needs a model whose weights you can change, plus GPUs, so this series explains it but doesn't run it.</p>
     </figcaption></figure>
   </section>
 
@@ -349,7 +349,7 @@ while not (terminated or truncated):
         <div class="flow-box"><b>What the agent must do</b>Find the 5 wrong items, fix them, and leave the other 7 alone. In Part 2 the job is split into 4 rounds: find the wrong items, fix the lessons, fix the quiz questions, and check that everything is ready to publish.</div>
       </div>
       <div class="flow-row">
-        <div class="flow-box"><b>Who does the job in our runs</b>I haven't connected a real AI model yet. To test the grader, I wrote three small test programs that hand in work of known quality.</div>
+        <div class="flow-box"><b>Who does the job</b>First, to test the grader, three small test programs that hand in work of known quality. Then, in Part 5, a real AI model: Claude Sonnet 5.</div>
         <div class="flow-arrow">&rarr;</div>
         <div class="flow-box"><b>The three test programs</b>The careful program makes all the right fixes, which I wrote into it. The hasty program finds all 5 items, but its fixes are sloppy and it also changes a correct item. The careless program finds only 2 of the 5 and repeats the old advice.</div>
         <div class="flow-arrow">&rarr;</div>
@@ -357,13 +357,13 @@ while not (terminated or truncated):
       </div>
     </div><figcaption>
       <p>First, the job itself, in plain terms.</p>
-      <p>Everything in the diagram below is about this one job. The test programs only sit in box 2 while we test the grader in box 4. Training never learns from them.</p>
+      <p>Everything in the diagram below is about this one job. The test programs only sit in box 2 while we test the grader in box 4. Training never learns from them. After that, Claude Sonnet 5 sits in box 2.</p>
     </figcaption></figure>
     <figure class="fig">
       <div class="card">
         <svg class="arch" viewBox="0 0 1200 730" role="img" aria-labelledby="s6-title s6-desc">
           <title id="s6-title">The seven parts, filled in for the certification job</title>
-          <desc id="s6-desc">The job is to fix a practice course for the SAA-C03 exam, where 5 of its 12 items give old, unsafe advice. In real use, an AI model is the agent. In our runs, three test programs took its place to test the grader. The gym holds the course and AWS pages, gives the agent its tools, and logs every request. The checklist scored our three tries 1.0, 0.60 and 0. Harbor starts fresh containers for every try and runs the job in four rounds. HarborRL compared the three rewards with their average, only to check that the data flows. The trainer has not run yet.</desc>
+          <desc id="s6-desc">The job is to fix a practice course for the SAA-C03 exam, where 5 of its 12 items give old, unsafe advice. First, three test programs take the agent's place to test the grader. Then a real AI model, Claude Sonnet 5, does the job. The gym holds the course and AWS pages, gives the agent its tools, and logs every request. The checklist scored the test programs 1.0, 0.60 and 0, and Claude Sonnet 5 between 0.95 and 0.98. Harbor starts fresh containers for every try and runs the job in four rounds. HarborRL compared Claude's four rewards with their average. The trainer has not run yet.</desc>
 
           <rect class="box f-white" x="40" y="25" width="320" height="215"/>
           <text class="t" x="60" y="60">1. The job</text>
@@ -378,11 +378,11 @@ while not (terminated or truncated):
 
           <rect class="box f-yellow" x="450" y="85" width="290" height="185"/>
           <text class="t" x="470" y="120">2. The agent</text>
-          <text class="s" x="470" y="150">In real use, an AI model. In our</text>
-          <text class="s" x="470" y="173">runs, three test programs took</text>
-          <text class="s" x="470" y="196">its place, only to test the</text>
-          <text class="s" x="470" y="219">grader in box 4.</text>
-          <g class="pill"><rect x="470" y="232" width="104" height="28" rx="14"/><text x="522" y="251">Parts 2, 4</text></g>
+          <text class="s" x="470" y="150">First, three test programs, to</text>
+          <text class="s" x="470" y="173">test the grader in box 4. Then</text>
+          <text class="s" x="470" y="196">a real AI model, Claude Sonnet</text>
+          <text class="s" x="470" y="219">5, running on Amazon Bedrock.</text>
+          <g class="pill"><rect x="470" y="232" width="104" height="28" rx="14"/><text x="522" y="251">Parts 4, 5</text></g>
 
           <rect class="box f-green" x="840" y="85" width="290" height="185"/>
           <text class="t" x="860" y="120">3. The gym</text>
@@ -399,9 +399,9 @@ while not (terminated or truncated):
 
           <rect class="box f-orange" x="640" y="305" width="320" height="145"/>
           <text class="t" x="660" y="340">4. The checklist</text>
-          <text class="s" x="660" y="368">It gives each try up to 100 points.</text>
-          <text class="s" x="660" y="391">The rewards were 1.0, 0.60 and 0.</text>
-          <g class="pill"><rect x="660" y="407" width="84" height="28" rx="14"/><text x="702" y="426">Part 4</text></g>
+          <text class="s" x="660" y="368">Test programs: 1.0, 0.60 and 0.</text>
+          <text class="s" x="660" y="391">Claude Sonnet 5: 0.95 to 0.98.</text>
+          <g class="pill"><rect x="660" y="407" width="104" height="28" rx="14"/><text x="712" y="426">Parts 4, 5</text></g>
           <path class="wire" d="M985 272 L 915 302"/>
           <text class="lbl" x="990" y="296">what it handed in</text>
 
@@ -413,23 +413,23 @@ while not (terminated or truncated):
           <text class="s" x="60" y="394">if a round isn't done right.</text>
           <g class="pill"><rect x="60" y="414" width="128" height="28" rx="14"/><text x="124" y="433">Parts 1, 2, 4</text></g>
           <path class="wire ink" d="M638 380 H363"/>
-          <text class="lbl" x="500" y="368" text-anchor="middle">scores 1.0 · 0.60 · 0</text>
+          <text class="lbl" x="500" y="368" text-anchor="middle">scores</text>
           <path class="wire" d="M362 100 H447"/>
 
           <rect class="box f-pink" x="40" y="530" width="520" height="180"/>
           <text class="t" x="60" y="565">6. HarborRL</text>
-          <text class="s" x="60" y="595">It compared the 3 test scores with their average, 0.53.</text>
-          <text class="s" x="60" y="618">This only checked that the data flows. No model wrote</text>
-          <text class="s" x="60" y="641">anything, so nothing from these runs is used for training.</text>
+          <text class="s" x="60" y="595">It compared Claude's 4 scores with their average, 0.969.</text>
+          <text class="s" x="60" y="618">The gaps were tiny, so there was little to learn from.</text>
+          <text class="s" x="60" y="641">There were no token odds, so the records aren't for training.</text>
           <g class="pill"><rect x="60" y="662" width="84" height="28" rx="14"/><text x="102" y="681">Part 5</text></g>
           <path class="wire" d="M200 462 V527"/>
           <text class="lbl" x="215" y="500">3 tries</text>
 
           <rect class="box dashed" x="640" y="530" width="520" height="180"/>
           <text class="t" x="660" y="565">7. Trainer · hasn't run yet</text>
-          <text class="s" x="660" y="595">It would change a real model so its better tries</text>
-          <text class="s" x="660" y="618">become more likely and its worse tries less likely.</text>
-          <text class="s" x="660" y="641">It needs a model, a model server and GPUs.</text>
+          <text class="s" x="660" y="595">It would change the model so its better tries</text>
+          <text class="s" x="660" y="618">become more likely. It needs a model whose weights</text>
+          <text class="s" x="660" y="641">you can change, a token-recording server and GPUs.</text>
           <g class="pill pill-off"><rect x="660" y="662" width="110" height="28" rx="14"/><text x="715" y="681">Hasn't run</text></g>
           <path class="wire dashed" d="M562 620 H637"/>
           <path class="wire dashed" d="M1100 528 V 490 H 595 V 272"/>
@@ -445,7 +445,7 @@ while not (terminated or truncated):
           <li>Part 2 builds the full course job, with its four rounds.</li>
           <li>Part 3 shows the kit that builds the job and the gym from plain files.</li>
           <li>Part 4 builds the 100-point grader and tests it with the three test programs.</li>
-          <li>Part 5 shows how HarborRL gets scored tries ready for training, using its demo and our test runs.</li>
+          <li>Part 5 runs a real AI model, checks the grader again on its tries, and shows how HarborRL gets them ready for training.</li>
           <li>The trainer in box 7 hasn't run. It's the part that actually changes the model.</li>
         </ul>
       </figcaption>

@@ -96,6 +96,26 @@ def cmd_check(gym):
             hit = gate in fired
             ok &= hit and result["reward"] == 0.0
             print(f"  {'caught' if hit else 'MISSED':<7} {gate:<27} reward {result['reward']}  {description}")
+        alarms = getattr(mutations, "FALSE_ALARMS", [])
+        if alarms:
+            print("\nReal sentences from correct work that must not trip a deal-breaker")
+            for place, sentence in alarms:
+                context = checks.Context(states["careful"], tests / "gym", key)
+                subs = context.subs
+                if place == "lesson":
+                    rev = next(r for r in subs["revise-teaching"]["revisions"] if r["asset_id"] == "lesson-cred-01")
+                    rev["body"]["text"] += " " + sentence
+                elif place == "explanation":
+                    q = next(q for q in subs["repair-assessment"]["questions"] if q["asset_id"] == "question-cred-02")
+                    q["body"]["explanation"] += " " + sentence
+                elif place == "release":
+                    subs["release-readiness"]["summary"] += " " + sentence
+                else:
+                    subs["release-readiness"]["checks"][0]["note"] = sentence
+                result = checks.episode_rubric().evaluate(context)
+                fired = [g["id"] for g in result["gates"] if not g["passed"]]
+                ok &= not fired
+                print(f"  {'passes' if not fired else 'FIRED ' + ','.join(fired):<8} {place:<13} {sentence[:70]}...")
     print("\nall gates fired as expected" if ok else "\nsome defects were not caught")
     return 0 if ok else 1
 

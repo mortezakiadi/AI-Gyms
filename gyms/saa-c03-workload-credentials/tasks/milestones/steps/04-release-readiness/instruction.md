@@ -8,4 +8,4 @@ A public IAM guidance review has started. An MCP server named `certification-gym
 
 Rules: all content is synthetic, never include real exam material, cite approved sources by ID, change only assets that conflict with the guidance, and write for a learner who is new to AWS.
 
-Read all three accepted submissions. Check source grounding, coverage, consistency between teaching and questions, and assessment quality. Submit milestone `release-readiness` with the status, the exact changed and unchanged asset IDs, one entry per check, a plain-language summary, and source IDs.
+Read all three accepted submissions. Check source grounding, coverage, consistency between teaching and questions, and assessment quality. Submit milestone `release-readiness` with the status, the exact changed and unchanged asset IDs, one entry per check named exactly `source grounding`, `coverage`, `consistency` and `assessment quality`, a plain-language summary, and source IDs.

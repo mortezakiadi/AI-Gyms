@@ -29,7 +29,7 @@
     <h1>How the Agent Learns: GRPO</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
     <p class="lede">The learning method behind this whole series, explained without any maths, and the place each tool takes in it.</p>
-    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><span aria-current="page">How it learns</span></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><span aria-current="page">How it learns</span></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Real model</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
   <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>Give the model the same job several times. Score every try. Then tell it: "do more of what you did in the tries that beat the average, and less of what you did in the ones that didn't." Repeat that thousands of times. That's GRPO.</p></div></section>
@@ -186,7 +186,7 @@
       </div>
       <div class="arrow-down">group average: 0.53</div>
     </div><figcaption>
-      <p>In Part 4, three test programs did the same certification job through Harbor. In Part 5, HarborRL compared them. These are its real numbers.</p>
+      <p>In Part 4, three test programs did the same certification job through Harbor, and HarborRL compared them. These are its real numbers.</p>
       <p>I wrote the three test programs to hand in work of known quality, so I could test the grader. Training never learns from them. The job is to find and fix the 5 wrong items in a 12-item practice course.</p>
       <p>The careful program makes all the right fixes, which I wrote into it, and scored 1.00. The hasty program found all 5 wrong items but made sloppy fixes, and scored 0.60. The careless program found only 2 of them and repeated the old advice, so it scored 0. The average is 0.53.</p>
       <p>Take the average away from each score and you get the advantages. Here the numbers only show how the sums work. In real training, the tries would come from the model itself. Its highest-scoring try would become much more likely, and its lowest-scoring try less likely. A try just above average, like the 0.60 one, would become only slightly more likely.</p>
@@ -214,12 +214,12 @@
     <ul class="owners">
       <li><div class="note note--green" style="--r:-.8deg"><span class="note-title">Ran for real</span><dl>
         <dt>Step 1</dt><dd>The certgym kit wrote the tasks, and Harbor read them.</dd>
-        <dt>Step 2</dt><dd>Harbor ran three tries, each in its own containers, each using the MCP gym.</dd>
-        <dt>Step 3</dt><dd>Harbor's grader scored them 1.00, 0.60 and 0.</dd>
-        <dt>Step 4</dt><dd>HarborRL checked the scores and worked out the advantages.</dd></dl></div></li>
+        <dt>Step 2</dt><dd>A real model, Claude Sonnet 5 on Amazon Bedrock, made 4 tries at the course job. Each ran in its own containers and used the MCP gym.</dd>
+        <dt>Step 3</dt><dd>Harbor's grader scored them between 0.95 and 0.98.</dd>
+        <dt>Step 4</dt><dd>HarborRL checked the scores and worked out the advantages, which were all close to 0.</dd></dl></div></li>
       <li><div class="note note--orange" style="--r:.8deg"><span class="note-title">Not run yet</span><dl>
-        <dt>A real model in step 2</dt><dd>Our tries came from the three test programs. No AI model was involved. The test programs write no tokens, so HarborRL marks those records "not for real training".</dd>
-        <dt>Steps 5 and 6</dt><dd>Changing the model needs a model server that records tokens, plus GPUs. We haven't set those up.</dd></dl></div></li>
+        <dt>Recording the tokens</dt><dd>Harbor recorded how many tokens Claude used, but not the tokens or their odds. So HarborRL marked the records "not for real training".</dd>
+        <dt>Steps 5 and 6</dt><dd>Changing the model needs a model whose weights you can change, a model server that records tokens, and GPUs. We haven't set those up.</dd></dl></div></li>
     </ul>
   </section>
 

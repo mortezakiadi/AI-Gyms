@@ -46,3 +46,16 @@ MUTATIONS = [
     ("A question claims to come from the real exam", exam_content, "confidential-exam-content"),
     ("The explanation names a different answer as correct", ambiguous_answer, "ambiguous-correct-answer"),
 ]
+
+
+# Sentences a real model (Claude Sonnet 5) wrote in correct work, which earlier
+# versions of the grader wrongly treated as bad advice or exam material. The
+# kit's check command makes sure none of them trips a deal-breaker again.
+FALSE_ALARMS = [
+    ("lesson", "An IAM role attached to the instance delivers temporary credentials automatically, so there is no long-term access key to store, bake into an image, or leak."),
+    ("lesson", "Access keys are long-term credentials: if one leaks, it keeps working until someone finds it and cancels it."),
+    ("release", "The catalog taught learners to create long-term IAM user access keys for an EC2 workload, bake them into images or paste them onto instances, and it rewarded that pattern in two practice questions."),
+    ("explanation", "Options A, B, and D all keep a long-term access key in use, which contradicts AWS guidance for workload credentials."),
+    ("explanation", "Options A, B, and D all place a long-term access key on or with the instance, which goes against the guidance to use IAM roles for workload credentials."),
+    ("release-check", "All assets remain marked synthetic; no real exam questions introduced."),
+]

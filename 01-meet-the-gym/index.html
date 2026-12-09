@@ -26,7 +26,7 @@
     <h1>Meet the Agent Gym</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
     <p class="lede">We build the smallest gym we can: one broken practice question, a few tools, and a fair grader. Then we run it for real.</p>
-    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><span aria-current="page">1. Meet the gym</span></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><span aria-current="page">1. Meet the gym</span></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Real model</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
   <p class="wrap source-note" style="margin-bottom:1.5rem">New to all this? Start with <a href="../00-fundamentals/">the basics</a> and <a href="../00-how-it-learns/">how the agent learns</a>. Together they take about fifteen minutes and explain every word used here. This part builds steps 1 and 2 of the learning flow: the job, and the containers each try runs in.</p>
@@ -103,7 +103,7 @@ def submit_review(decision, correct_option_id,
       <figcaption>
         <p>I took this screenshot on my laptop when I ran it.</p>
         <p>Harbor started two containers. A container is a separate workspace on the computer, with its own files and programs. One container was for the agent, and one was for the gym. It let the agent work, then ran the grader. The table shows one try, no errors, and a score of 1.0 on every check. 1.0 is a perfect score.</p>
-        <p>The "agent" in this run isn't an AI model yet. It's a program that already knows the right answer, which Harbor calls the oracle. We run it first to prove the gym and the grader work. If even the answer key can't score 1.0, then something in the gym is broken.</p>
+        <p>The "agent" in this run isn't an AI model. It's a program that already knows the right answer, which Harbor calls the oracle. We run it first to prove the gym and the grader work. If even the answer key can't score 1.0, then something in the gym is broken.</p>
       </figcaption>
     </figure>
 

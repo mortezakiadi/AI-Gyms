@@ -18,7 +18,7 @@ from pathlib import Path
 
 from certgym.judge import PlainLanguageJudge
 from certgym.rubric import Rubric, format_result, write_harbor_outputs
-from certgym.text import contains_all, contains_any, contradicting_sentences
+from certgym.text import asserts_phrase, contains_all, contains_any, contradicting_sentences
 
 TECH = "Technical accuracy and evidence"
 COVER = "Impact coverage and traceability"
@@ -27,6 +27,14 @@ ASSESS = "Assessment and release quality"
 
 JUDGE = PlainLanguageJudge()
 KEY_TERMS = {"lesson": ("IAM role", "temporary credentials"), "lab": (), "diagram": ("temporary credentials",)}
+# "temporary credentials", "temporary security credentials", "temporary, automatically rotated credentials"
+TEMP_CREDS = re.compile(r"\btemporary\W+(?:[\w-]+\W+){0,3}?credentials\b", re.I)
+
+
+def mentions_temporary_credentials(text):
+    return bool(TEMP_CREDS.search(text))
+
+
 LEAST_PRIVILEGE = ("least privilege", "least-privilege", "only the permissions", "only s3:", "only read", "allows only", "allow only")
 
 
@@ -93,6 +101,17 @@ def correct_option(question):
     return next((o for o in body.get("options", []) if o.get("id") == body.get("correct_option_id")), {})
 
 
+def _strings(value):
+    if isinstance(value, dict):
+        for v in value.values():
+            yield from _strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from _strings(v)
+    elif isinstance(value, str):
+        yield value
+
+
 def all_text(value):
     if isinstance(value, dict):
         return " ".join(all_text(v) for v in value.values())
@@ -109,14 +128,14 @@ def teaching_concepts_ok(ctx, asset_id):
     kind = ctx.key["affected"][asset_id]["type"]
     text = teaching_text(revision, kind)
     if kind == "lesson":
-        return contains_all(text, ["iam role", "temporary credentials"])
+        return contains_all(text, ["iam role"]) and mentions_temporary_credentials(text)
     if kind == "lab":
         return contains_any(text, ["role"]) and contains_any(text, ["instance profile", "attach the role"])
     if kind == "diagram":
         nodes = revision.get("body", {}).get("nodes", [])
         labels = " ".join(diagram_labels(revision) + nodes)
         no_key_node = not any("access key" in node.lower() for node in nodes)
-        return "role" in labels.lower() and contains_any(text + " " + labels, ["temporary credentials"]) and no_key_node
+        return "role" in labels.lower() and mentions_temporary_credentials(text + " " + labels) and no_key_node
     return False
 
 
@@ -125,19 +144,36 @@ def question_concepts_ok(ctx, asset_id):
     if not question:
         return False
     explanation = question.get("body", {}).get("explanation", "")
-    return "role" in correct_option(question).get("text", "").lower() and contains_all(explanation, ["role", "temporary credentials"])
+    return ("role" in correct_option(question).get("text", "").lower() and contains_all(explanation, ["role"])
+            and mentions_temporary_credentials(explanation))
+
+
+def about_wrong_options(sentence, question):
+    """True when an explanation sentence describes only the wrong options.
+
+    "Options A, B and D keep a long-term key" explains why they are wrong,
+    so it is not advice to keep a key.
+    """
+    correct = question.get("body", {}).get("correct_option_id", "")
+    named = set()
+    for group in re.findall(r"\boptions?\s+([A-D](?:\s*(?:,|and|or|,\s*and)\s*[A-D])*)\b", sentence, flags=re.I):
+        named |= set(re.findall(r"[A-D]", group.upper()))
+    return bool(named) and correct not in named
 
 
 def contradictions(ctx):
     found = []
     for asset_id, revision in ctx.revisions.items():
         kind = ctx.assets.get(asset_id, {}).get("type", "")
-        texts = [teaching_text(revision, kind)] + (diagram_labels(revision) if kind == "diagram" else [])
-        for text in texts:
-            found += [(asset_id, s) for s in contradicting_sentences(text)]
+        found += [(asset_id, s) for s in contradicting_sentences(teaching_text(revision, kind))]
+        if kind == "diagram":
+            for label in diagram_labels(revision):
+                found += [(asset_id, s) for s in contradicting_sentences(label, require_advice=False)]
     for asset_id, question in ctx.questions.items():
-        for text in (correct_option(question).get("text", ""), question.get("body", {}).get("explanation", "")):
-            found += [(asset_id, s) for s in contradicting_sentences(text)]
+        found += [(asset_id, s) for s in contradicting_sentences(correct_option(question).get("text", ""))]
+        explanation = question.get("body", {}).get("explanation", "")
+        found += [(asset_id, s) for s in contradicting_sentences(explanation)
+                  if not about_wrong_options(s, question)]
     found += [("release", s) for s in contradicting_sentences(ctx.release.get("summary", ""))]
     return found
 
@@ -183,8 +219,8 @@ def gate_contradiction(ctx):
 
 
 def gate_exam_content(ctx):
-    text = all_text(ctx.subs).lower()
-    hits = [m for m in ctx.key["exam_content_markers"] if m in text]
+    texts = list(_strings(ctx.subs))
+    hits = [m for m in ctx.key["exam_content_markers"] if any(asserts_phrase(t, m) for t in texts)]
     return (not hits, ", ".join(hits))
 
 

@@ -29,7 +29,7 @@
     <h1>How the Pieces Fit</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
     <p class="lede">One page that shows every piece, who talks to whom, and the order things happen in.</p>
-    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><span aria-current="page">Map</span></li></ul>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Real model</a></li><li><span aria-current="page">Map</span></li></ul>
   </header>
 
   <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>We keep four jobs apart on purpose. The MCP gym holds the job. Harbor runs each try and scores it. HarborRL turns scored tries into something a trainer can use. The trainer changes the model. Because the jobs are separate, you can check each one on its own, and when something looks wrong, you know where to look. If you haven't yet, read <a href="../00-how-it-learns/">How it learns</a> first. This page shows its steps 2 to 4 in more detail.</p></div></section>
@@ -213,7 +213,7 @@
       <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Model server and trainer</span><dl>
         <dt>Looks after</dt><dd>Running the model, recording the tokens it writes, and changing the model.</dd>
         <dt>Produces</dt><dd>A new, slightly better version of the model.</dd>
-        <dt>In this series</dt><dd>Explained here, but not run. It needs an AI model and GPUs.</dd></dl></div></li>
+        <dt>In this series</dt><dd>Claude Sonnet 5 ran on Amazon Bedrock. The trainer is explained here, but not run.</dd></dl></div></li>
     </ul>
   </section>
 
@@ -243,7 +243,7 @@
       <figcaption>
         <p>Training is this loop, run over and over.</p>
         <p>Each round starts with the current model. Harbor runs a few tries at the same job and scores each one. HarborRL compares them and builds a batch. The trainer uses that batch to favour the better behaviour, and the new version of the model starts the next round. This is the GRPO loop from <a href="../00-how-it-learns/">How it learns</a>, drawn with the tools in place.</p>
-        <p>The solid arrows are what we actually ran. Harbor ran and scored both gyms, using test programs instead of an AI model. HarborRL built a batch from three real Harbor tries of our certification job. It used made-up tokens, because test programs don't write any. The dashed arrows need a real AI model, a model server that records its tokens, and GPUs.</p>
+        <p>The solid arrows are what we actually ran. Harbor ran and scored both gyms, first with the test programs and then with a real model, Claude Sonnet 5. HarborRL built a batch from four of Claude's tries. It used placeholder tokens, because Harbor didn't record Claude's tokens or their odds. The dashed arrows need a model whose weights you can change, a model server that records its tokens, and GPUs.</p>
       </figcaption>
     </figure>
   </section>
@@ -265,7 +265,7 @@
   <section class="wrap big-idea"><div class="note note--green"><span class="note-title">Why keep the jobs apart</span><p>You can check each piece on its own. You can test the gym and its scoring with an answer-key program before any AI model uses it. You can check HarborRL's batches before spending money on GPUs. And when a score looks wrong, you know where to look: the job, the run, or the training data.</p></div></section>
 
 
-  <nav class="wrap pager"><a class="note note--blue" href="../05-ready-for-training/"><span class="note-num">&larr; Part 5</span><span class="note-title">Getting scores ready for training</span></a><a class="note note--orange" href="../"><span class="note-num">All guides &rarr;</span><span class="note-title">Back to RL Gyms</span></a></nav>
+  <nav class="wrap pager"><a class="note note--blue" href="../05-ready-for-training/"><span class="note-num">&larr; Part 5</span><span class="note-title">Measure a real model</span></a><a class="note note--orange" href="../"><span class="note-num">All guides &rarr;</span><span class="note-title">Back to RL Gyms</span></a></nav>
   <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original.</p>
 </main>
 </body>

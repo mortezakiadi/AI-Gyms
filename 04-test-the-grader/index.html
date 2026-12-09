@@ -23,7 +23,7 @@
     <h1>Build the Grader, Then Test It</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
     <p class="lede">Before you measure or train any AI agent, you need to know the grader scores correctly. This part builds the grader for our course job and tests it.</p>
-    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><span aria-current="page">4. Test the grader</span></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><span aria-current="page">4. Test the grader</span></li><li><a href="../05-ready-for-training/">5. Real model</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
   <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>The grader comes before the agent. An agent in training learns whatever earns it points. If the grader gave points to wrong work, every score would be wrong, and training would teach the agent to do wrong work. So before any AI model runs, we check the grader on work where we already know the right score.</p></div></section>
@@ -35,7 +35,7 @@
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-box"><b>This part</b>Write the grader, then test it with three programs that hand in work of known quality. No AI model is needed for this.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>Only after that</b>Put a real AI model in the agent's place, score it with this grader, and later train it. Part 5 covers what happens to the scores.</div>
+      <div class="flow-box"><b>Only after that</b>Put a real AI model in the agent's place and score it with this grader. Part 5 does that with Claude Sonnet 5.</div>
     </div></div><figcaption>
       <p>A grader is a program that checks the finished work and gives it a score.</p>
       <p>To test it, I wrote three small test programs that do the job the way an agent would. The careful program hands in the right fixes. The hasty program hands in sloppy fixes. The careless program misses most of the problems. A fair grader should score them high, middle and zero. Their only job is to test the grader. Training never learns from them.</p>
@@ -83,7 +83,7 @@
       <div class="flow-box"><b>Says why</b>The text gives a reason, with words like "because" or "that way".</div>
     </div></div><figcaption>
       <p>It gives the same score every time, so anyone can rerun it and get the same answer.</p>
-      <p>It does part of what a person reading the lesson would do. It only checks what a program can check by counting and spotting words. You could swap in an AI reviewer that does the same job. I didn't run one here, because that needs an API key.</p>
+      <p>It does part of what a person reading the lesson would do. It only checks what a program can check by counting and spotting words. You could swap in an AI reviewer that does the same job. I didn't use one here, so every score can be rerun and come out the same.</p>
       <p>While I was building this, it marked down my own answer-key diagram, because the caption never said why. It was right. So I changed the caption and left the reviewer as it was.</p>
     </figcaption></figure>
   </section>
@@ -109,9 +109,9 @@
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The grader gave the careful program 1.0, the hasty program 0.60 and the careless program 0. Each deal-breaker caught the mistake it's there for, and Harbor gave the same scores as the quick test. The test programs only make the mistakes I thought of, so the grader should be checked again on a real model's tries. Part 5 shows how scored tries get ready for training.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The grader gave the careful program 1.0, the hasty program 0.60 and the careless program 0. Each deal-breaker caught the mistake it's there for, and Harbor gave the same scores as the quick test. The test programs only make the mistakes I thought of, so the grader has to be checked again on a real model's tries. Part 5 does that.</p></div></section>
 
-  <nav class="wrap pager"><a class="note note--orange" href="../03-gym-kit/"><span class="note-num">&larr; Part 3</span><span class="note-title">A kit for building gyms</span></a><a class="note note--blue" href="../05-ready-for-training/"><span class="note-num">Part 5 &rarr;</span><span class="note-title">Getting scores ready for training</span></a></nav>
+  <nav class="wrap pager"><a class="note note--orange" href="../03-gym-kit/"><span class="note-num">&larr; Part 3</span><span class="note-title">A kit for building gyms</span></a><a class="note note--blue" href="../05-ready-for-training/"><span class="note-num">Part 5 &rarr;</span><span class="note-title">Measure a real model</span></a></nav>
   <p class="wrap fine">Morteza Kiadi, 2026. Every course item here is one we wrote ourselves.</p>
 </main>
 <div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>

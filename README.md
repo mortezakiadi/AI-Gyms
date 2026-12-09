@@ -54,6 +54,27 @@ PYTHONPATH=kit uvx harbor run -p gyms/saa-c03-workload-credentials/tasks/episode
 
 Verified results: the reference solution scores 1.0 on both tasks. The careful, hasty and careless policies score 1.0, 0.6037 and 0.0 on the episode task. On the milestone task, the careless policy is stopped after milestone 1.
 
+## Run a real model on Amazon Bedrock
+
+Harbor's `claude-code` agent can call Claude on Amazon Bedrock with a short-term Bedrock API key, which works only for Bedrock, in one Region, for up to 12 hours.
+
+```bash
+# Generate a short-term key from your AWS credentials (never paste it into files you commit)
+export AWS_BEARER_TOKEN_BEDROCK=$(AWS_REGION=us-west-2 uv run -q --no-project --with aws-bedrock-token-generator \
+  python -c "from aws_bedrock_token_generator import provide_token; print(provide_token(region='us-west-2'))")
+
+AWS_REGION=us-west-2 uvx harbor run -p gyms/saa-c03-workload-credentials/tasks/episode \
+  -a claude-code -m us.anthropic.claude-sonnet-5 -k 4 -n 2 \
+  --ae ANTHROPIC_SMALL_FAST_MODEL=us.anthropic.claude-haiku-4-5-20251001-v1:0 \
+  --ae ANTHROPIC_DEFAULT_HAIKU_MODEL=us.anthropic.claude-haiku-4-5-20251001-v1:0
+
+# Summarise the tries, and regrade earlier tries with the current grader without calling the model
+PYTHONPATH=kit uv run --no-project --with fastmcp==2.13.1 python labs/show_real_model_runs.py jobs/<job>
+PYTHONPATH=kit uv run --no-project --with fastmcp==2.13.1 python labs/regrade_real_tries.py jobs/<job>
+```
+
+Verified results: four Claude Sonnet 5 tries scored 0.9775, 0.97, 0.9768 and 0.9521, with no deal-breakers, for $1.09 in total. Earlier real tries exposed grader false alarms; those sentences are now permanent tests in `grading/mutations.py`.
+
 ## Hand trials to HarborRL
 
 ```bash
@@ -62,11 +83,11 @@ uv run --no-project --with "harborrl @ git+https://github.com/datamllab/HarborRL
   careful=jobs/<job>/<trial>/ hasty=jobs/<job>/<trial>/ careless=jobs/<job>/<trial>/
 ```
 
-The rewards, receipts, grouping and advantages are real. Scripted policies produce no model tokens, so the bridge uses placeholder tokens. HarborRL labels those records `CONTRACT_READY`, not `RL_READY`, and they must never be used to train a model.
+The rewards, receipts, grouping and advantages are real. Neither the scripted policies nor the Claude runs provide model tokens with their odds, so the bridge uses placeholder tokens. HarborRL labels those records `CONTRACT_READY`, not `RL_READY`, and they must never be used to train a model.
 
 ## What has not run
 
-No model-backed agent, no model server recording real tokens, and no GPU policy update. Those need a model API key and GPU capacity.
+No model server recording real tokens and their log-probabilities, and no GPU policy update. Harbor records Claude's token counts but not its tokens, so HarborRL still labels those records `CONTRACT_READY`. Training needs a model whose weights you can change, a token-recording model server, and GPUs.
 
 ## Public sources
 

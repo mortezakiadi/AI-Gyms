@@ -134,6 +134,23 @@ def _instruction(root, name):
     return (root / "instructions" / f"{name}.md").read_text(encoding="utf-8").replace("{{context}}", context)
 
 
+def _episode_instruction(root, config):
+    """The one-session instruction, followed by every milestone's own instruction.
+
+    The step-by-step task shows each milestone's instruction at its step. The
+    one-session task has no steps, so it must carry the same requirements, or
+    the agent is graded on things it was never told.
+    """
+    parts = [_instruction(root, "episode").rstrip()]
+    for milestone in config["milestones"]:
+        body = (root / "instructions" / f"{milestone['id']}.md").read_text(encoding="utf-8")
+        body = "\n".join(line for line in body.splitlines()
+                         if line.strip() not in ("{{context}}",) and not line.startswith("Milestone ID:")
+                         and "must be perfect before the next one starts" not in line)
+        parts.append(body.strip())
+    return "\n\n".join(parts) + "\n"
+
+
 def _tests_dir(root, target, state_dir):
     _copy_runtime(target / "certgym")
     _copy_gym_data(root, target / "gym")
@@ -203,7 +220,7 @@ def build_episode(root, out):
            f"RUN mkdir -p {state}\nWORKDIR /app\n")
     _server_dir(root, env / "certgym-server", state, "stdio")
     _tests_dir(root, out / "tests", state)
-    _write(out / "instruction.md", _instruction(root, "episode"))
+    _write(out / "instruction.md", _episode_instruction(root, _load(root / "gym.json")))
     (out / "solution").mkdir(parents=True, exist_ok=True)
     shutil.copy2(root / "solutions" / "oracle.py", out / "solution" / "oracle.py")
     _write(out / "solution" / "solve.sh",
