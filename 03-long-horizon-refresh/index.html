@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Longer Job: Refresh a Whole Course | RL Gyms</title>
-<meta name="description" content="A real job for a certification team, in four steps that depend on each other: find every broken item, rewrite the lessons, fix the questions, and decide if it can ship.">
+<meta name="description" content="A real job for a certification team, in four steps that depend on each other: find every broken item, rewrite the lessons, fix the questions, and decide if it is ready to publish.">
 <meta property="og:title" content="A Longer Job: Refresh a Whole Course">
 <meta property="og:description" content="Four steps that depend on each other, scored at every step, on a practice course for the AWS Solutions Architect Associate exam.">
 <meta property="og:type" content="article">
@@ -26,21 +26,21 @@
     <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><span aria-current="page">3. Long horizon</span></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">The big idea</span><p>Some jobs are a chain. You can't write the fix until you know what's broken, and you can't sign off until the fixes are done. If the first step misses something, every step after it is built on a mistake. A "long-horizon" job means exactly this: many steps, each depending on the last, with the final result only clear at the end.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">The big idea</span><p>Some jobs have to be done in order. You can't write the fix until you know what's broken, and you can't approve the course for publishing until the fixes are done. If the first step misses something, every later step carries that mistake. A job like this is called "long-horizon". It has many steps, each one depends on the last, and you only see the final result at the end.</p></div></section>
 
   <section class="wrap chapter" aria-labelledby="job">
     <div class="chapter-head"><span class="chapter-num">01</span><h2 id="job">The job</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
       <div class="flow-box"><b>The exam</b>AWS Certified Solutions Architect – Associate (SAA-C03). We focus on its security section, called Domain 1.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>The request</b>"AWS says programs should use roles, not stored keys. Find every place our practice course teaches it the old way, and fix it."</div>
+      <div class="flow-box"><b>The request</b>"AWS says a program should get access through an IAM role, instead of a stored access key. Find every place our practice course teaches the old way, and fix it."</div>
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-box"><b>The course</b>12 practice items: 3 lessons, 2 hands-on labs, 2 diagrams, 4 quiz questions and 1 glossary entry.</div>
     </div></div><figcaption>
-      <p>Picture a content lead dropping this on your desk on your first week.</p>
+      <p>Imagine your manager gives you this request in your first week.</p>
       <p>Five of the twelve items are wrong. One lesson tells learners to save a key inside the server image. One lab has them paste a key into the server. One diagram shows the key built into the image. And two quiz questions mark the old, unsafe answer as correct.</p>
       <p>The other seven are fine and should be left alone. Two of those are traps on purpose. One lesson about the account's main login talks about keys, but its advice is right. One quiz question is about storing passwords, and it's right too. If you just searched for the word "key", you'd change things that don't need changing.</p>
-      <p>We wrote all twelve items ourselves. None of it comes from a real exam. The list of exam topics comes from <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html">AWS's public exam guide</a>, and the security facts come from six AWS help pages.</p>
+      <p>We wrote all twelve items ourselves. None of it comes from a real exam. The list of exam topics comes from <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html">AWS's public exam guide</a>, and the security facts come from six AWS help pages. The gym gives the agent a short note on each page, with its link.</p>
     </figcaption></figure>
   </section>
 
@@ -55,10 +55,10 @@
         <div class="flow-box"><b>3. Fix the quiz</b>Repair both questions. Each needs one clear right answer, and a reason why each wrong answer is wrong.</div>
       </div>
       <div class="arrow-down">then &darr;</div>
-      <div class="flow-box"><b>4. Sign off</b>Look back over everything. Confirm exactly what changed and what didn't, run four checks, and decide whether it's ready to publish.</div>
+      <div class="flow-box"><b>4. Check it's ready to publish</b>Look back over everything. Confirm exactly what changed and what didn't, run four checks, and decide whether it's ready to publish.</div>
     </div><figcaption>
       <p>Each step gets its own score, and a bad score stops the job.</p>
-      <p>Step 1 has to be perfect, because everything after it depends on that list. Steps 2 and 3 need at least 0.8 out of 1. Step 4 is scored with the full 100-point checklist from Part 5, and that becomes the final score for the whole job. If a step falls short, Harbor stops right there. The later steps never start, so no work gets built on a bad foundation.</p>
+      <p>Step 1 has to be perfect, because everything after it depends on that list. Steps 2 and 3 need at least 0.8 out of 1. Step 4 is scored with the full 100-point checklist from Part 5, and that becomes the final score for the whole job. If a step falls short, Harbor stops right there. The later steps never start, so no later work is based on a wrong list.</p>
     </figcaption></figure>
   </section>
 
@@ -67,31 +67,31 @@
     <figure class="fig"><div class="card diagram"><div class="flow-row">
       <div class="flow-box"><b>Things to read</b>An overview of the job<br>The request<br>The exam topics<br>The AWS help pages<br>Every course item</div>
       <div class="flow-arrow">&harr;</div>
-      <div class="flow-box"><b>A memory</b>Everything handed in so far<br>A log of every action<br>A fingerprint of the saved work</div>
+      <div class="flow-box"><b>Saved work</b>Everything handed in so far<br>A log of every tool call<br>A checksum, which shows if the saved work was changed</div>
       <div class="flow-arrow">&harr;</div>
       <div class="flow-box"><b>Things to do</b>Hand in a step<br>Read back an earlier step<br>Check what's been handed in</div>
     </div></div><figcaption>
-      <p>The gym is the agent's whole world for this job. It can only see and do what the gym offers.</p>
+      <p>For this job, the agent can only see and do what the gym's tools offer.</p>
       <p>When the agent hands something in, the gym checks it's in the right shape first. If something's missing, the gym says what's wrong so the agent can fix it and try again.</p>
       <p>Each step starts the agent fresh, with no memory of the last step's conversation. That's on purpose. To build on earlier work, it has to read back what it handed in. The log also shows the grader which items the agent actually opened, which can differ from what it says at the end.</p>
-      <p>In this version, the gym runs in its own sealed container. The agent can look at the saved work but can't change it. So it can't quietly rewrite its earlier answers or tidy up the log before it gets graded.</p>
+      <p>In this version, the gym runs in its own container, separate from the agent's container. The agent's container can read the saved work, but it can't change it. So it can't quietly rewrite its earlier answers or tidy up the log before it gets graded.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" id="real-result" aria-labelledby="run">
     <div class="chapter-head"><span class="chapter-num">04</span><h2 id="run">The real runs</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-milestones-careful.png" alt="Real terminal screenshot: four Harbor milestones, each 100 points and reward 1.00, final reward 1.0, no exceptions, 28 seconds" width="2896" height="555" loading="lazy"></div><figcaption>
-      <p>First, the answer-key script. It passes every step.</p>
-      <p>Harbor ran the four steps in order, kept the gym and its memory alive between them, and scored each one. All four got 100 points, and the final score was 1.0. No errors, and it took 28 seconds.</p>
-      <p>Like Part 1, this "agent" is a script that already knows the answers. It proves the job, the tools, the memory and the scoring all work together. It doesn't prove an AI model could do this.</p>
+      <p>First, the answer-key program, which Harbor calls the oracle. It passes every step.</p>
+      <p>Harbor ran the four steps in order, kept the gym and its saved work running between them, and scored each one. All four got 100 points, and the final score was 1.0. No errors, and it took 28 seconds.</p>
+      <p>Like Part 1, this "agent" is a program that already knows the answers. It shows that the job, the tools, the saved work and the scoring all work together. It doesn't prove an AI model could do this.</p>
     </figcaption></figure>
-    <figure class="fig"><div class="card"><img src="images/real-milestones-careless.png" alt="Real terminal screenshot: the careless policy scores 56 points on milestone 1 and Harbor stops with final reward 0.0" width="2896" height="499" loading="lazy"></div><figcaption>
-      <p>Then a script that's sloppy on purpose. It gets stopped at step 1.</p>
-      <p>This one only found 2 of the 5 broken items. Step 1 still earned 56 points for what it did find. But missing a broken item is a must-pass check, so its score dropped to 0. Harbor stopped there and never started step 2. So none of the later work got built on a list that was missing three problems.</p>
+    <figure class="fig"><div class="card"><img src="images/real-milestones-careless.png" alt="Real terminal screenshot: the careless test program scores 56 points on milestone 1 and Harbor stops with final reward 0.0" width="2896" height="499" loading="lazy"></div><figcaption>
+      <p>Then the careless test program. It gets stopped at step 1.</p>
+      <p>I wrote this program to make mistakes on purpose, so I can check that the scoring catches bad work. It only found 2 of the 5 broken items. Step 1 still earned 56 points for what it did find. But missing a broken item is a must-pass check, so its score dropped to 0. Harbor stopped there and never started step 2. So none of the later work got built on a list that was missing three problems.</p>
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">What we showed</span><p>A practice course can be turned into a long, step-by-step job for an agent. Harbor remembers the work between steps, scores each one, and stops the moment an early step goes wrong. In Part 4, we look at the kit that builds this gym. Part 5 opens up the 100-point checklist and hands real results to HarborRL.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">What we showed</span><p>A practice course can be turned into a long, step-by-step job for an agent. Harbor keeps the saved work between steps, scores each one, and stops the moment an early step goes wrong. In Part 4, we look at the kit that builds this gym. Part 5 opens up the 100-point checklist and hands real results to HarborRL.</p></div></section>
 
   <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html">the SAA-C03 exam guide, Domain 1</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">AWS's IAM security best practices</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html">AWS's guide to roles for EC2 servers</a>, and <a href="https://docs.harborframework.com/core-concepts/tasks/multi-step">Harbor's docs on multi-step tasks</a>.</aside>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From a Score to Training | RL Gyms</title>
-<meta name="description" content="A score alone can't teach a model. Here's how HarborRL turns a group of scored tries into the comparison a trainer needs, shown with HarborRL's own small demo.">
+<meta name="description" content="A score alone can't teach a model. This part shows how HarborRL turns a group of scored tries into the comparison a trainer needs, shown with HarborRL's own small demo.">
 <meta property="og:title" content="From a Score to Training">
 <meta property="og:description" content="How HarborRL turns a group of scored tries into the comparison a trainer needs.">
 <meta property="og:type" content="article">
@@ -26,7 +26,7 @@
     <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><span aria-current="page">2. Reward to training</span></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--blue"><span class="note-title">The big idea</span><p>A single score doesn't tell a model much. "You got 0.6" doesn't say what to change. But "this try beat your other tries, and that one didn't" does. So the model has to try the same job a few times, and something has to put those tries side by side. In our setup, that something is HarborRL.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--blue"><span class="note-title">The big idea</span><p>A single score like 0.6 doesn't tell a model what to change. Comparing several tries at the same job does, because it shows which tries did better than the others. So the model tries the same job a few times, and HarborRL puts those tries side by side.</p></div></section>
 
   <section class="wrap chapter" aria-labelledby="handoff">
     <div class="chapter-head"><span class="chapter-num">01</span><h2 id="handoff">What gets passed along after a try</h2></div>
@@ -53,7 +53,7 @@
       <div class="flow-box"><b>Try 2</b>Writes "ok"<br>Score: 1<br>Advantage: +0.5</div>
     </div></div><figcaption>
       <p>HarborRL comes with a tiny practice job to show the idea.</p>
-      <p>The job is: "create a file that says <em>ok</em>". One try writes "try again" and fails. The other writes "ok" and passes. The average of the two scores is 0.5. Take the average away from each score, and you get the <strong>advantage</strong>: −0.5 for the failure and +0.5 for the success. A trainer would push the model toward the second try and away from the first.</p>
+      <p>The job is: "create a file that says <em>ok</em>". One try writes "try again" and fails. The other writes "ok" and passes. The average of the two scores is 0.5. Take the average away from each score, and you get the <strong>advantage</strong>: −0.5 for the failure and +0.5 for the success. A trainer would make the words of the second try more likely, and the words of the first try less likely.</p>
     </figcaption></figure>
   </section>
 
@@ -62,7 +62,7 @@
     <figure class="fig"><div class="card"><img src="images/real-harborrl-run.png" alt="Real terminal screenshot of the HarborRL CPU walkthrough producing rewards zero and one and exporting a training batch" width="2896" height="553" loading="lazy"></div><figcaption>
       <p>This is what it printed when I ran it on my laptop.</p>
       <p>It set up the tiny job, ran its real grader on the two tries, got scores of 0 and 1, and wrote out a <strong>training batch</strong>. A training batch is the file a trainer reads: the tries, their scores, and their advantages, all in one place.</p>
-      <p>Read the third line of the output. It says no model was run, no sandbox was used, and no training happened. The two tries were scripted, and the "tokens" are made-up placeholders. So this demo shows how the data is shaped and checked. It doesn't show a model getting better, and I'm not claiming it does.</p>
+      <p>Read the third line of the output. It says no model was run, no sandbox was used, and no training happened. A sandbox here means a container. The two tries were written in advance, and the "tokens" are made-up placeholders. So this demo shows how the data is shaped and checked. It doesn't show a model getting better.</p>
     </figcaption></figure>
   </section>
 
@@ -76,7 +76,7 @@
       <div class="flow-box"><b>One training record</b>The score<br>The advantage<br>Which model version made it</div>
     </div></div><figcaption>
       <p>Each try becomes one record, and the score stays tied to it.</p>
-      <p>One detail matters for training. Only the tokens the model <em>wrote</em> get nudged. The prompt it was given doesn't, because the model didn't choose those words.</p>
+      <p>Training only changes the odds of the tokens the model <em>wrote</em>. It leaves the prompt alone, because the model didn't choose those words.</p>
       <div class="snippet"><span class="snippet-label">The last check before the demo writes its file</span><pre class="code"><code>rewards = [0.0, 1.0]
 advantages = [-0.5, 0.5]
 <span class="code-focus">assert weaker_attempt &lt; group_average &lt; stronger_attempt</span>
@@ -88,18 +88,18 @@ export_the_grouped_training_batch()</code></pre></div>
   <section class="wrap chapter" aria-labelledby="our-gym">
     <div class="chapter-head"><span class="chapter-num">05</span><h2 id="our-gym">How this applies to our certification job</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Four tries</b>The same model refreshes the same practice content four times, each in its own clean room.</div>
+      <div class="flow-box"><b>Four tries</b>The same model refreshes the same practice content four times, each in its own fresh containers.</div>
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-box"><b>Four scores</b>Harbor's grader checks each one: is it correct, did it cite AWS, did it miss anything, is it clear?</div>
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-box"><b>One group</b>HarborRL lines up the four and works out which beat the average.</div>
     </div></div><figcaption>
-      <p>That's the plan for the real thing. This demo is the small version of it.</p>
+      <p>That is how training on our job would work. This demo is a small version of it.</p>
       <p>To train for real, we'd need three more things: an actual AI model making the tries, a model server that records its tokens, and GPUs for the training. In Part 5, we get one step closer. This time, HarborRL reads real Harbor results from our own certification gym instead of its built-in demo.</p>
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>Harbor and HarborRL hand off cleanly. Harbor runs a try and scores it. HarborRL checks the score, lines it up with other tries at the same job, and works out the advantages a trainer needs. The demo is honest about which parts are pretend.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>Harbor and HarborRL work together. Harbor runs a try and scores it. HarborRL checks the score, lines it up with other tries at the same job, and works out the advantages a trainer needs. The demo also says plainly which parts are made up.</p></div></section>
 
   <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://github.com/datamllab/HarborRL">HarborRL</a> (the screenshot is from version 419aea8), <a href="https://github.com/harbor-framework/harbor">Harbor</a>, and <a href="https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/harbor_rl">Harbor's example of using its tasks for training</a>.</aside>
 

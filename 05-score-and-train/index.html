@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scoring, Then Training | RL Gyms</title>
-<meta name="description" content="How the 100-point checklist works, proof that it catches the mistakes it should, and three real Harbor tries handed to HarborRL.">
+<meta name="description" content="How the 100-point checklist works, a test showing it catches the mistakes it should, and three real Harbor tries handed to HarborRL.">
 <meta property="og:title" content="Scoring, Then Training">
-<meta property="og:description" content="A fair checklist, proved against planted mistakes, then three real tries handed to HarborRL.">
+<meta property="og:description" content="A checklist tested against planted mistakes, then three real tries handed to HarborRL.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F5F7F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,11 +22,11 @@
     <p class="kicker">Part 5 of 5</p>
     <h1>Scoring, Then Training</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
-    <p class="lede">Score the work the way a careful reviewer on your team would. Then give the trainer a fair comparison between better and worse tries.</p>
+    <p class="lede">Score the work by checking what a reviewer on your team would check. Then give the trainer a fair comparison between better and worse tries.</p>
     <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><span aria-current="page">5. Score and train</span></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>An agent in training learns whatever earns it points. If polished-sounding but wrong work can earn points, it'll learn to polish. So the scoring has to check what a real reviewer on your team would check. And a few mistakes have to cost everything, no matter how good the rest looks.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>An agent in training learns whatever earns it points. If wrong work that sounds good can earn points, the agent learns to write work that only sounds good. So the scoring checks what a reviewer on your team would check. A few mistakes also set the score to 0, however good the rest is.</p></div></section>
 
   <section class="wrap chapter" id="rubric" aria-labelledby="rubric-h">
     <div class="chapter-head"><span class="chapter-num">01</span><h2 id="rubric-h">The 100-point checklist</h2></div>
@@ -41,10 +41,10 @@
       <li><div class="note note--yellow" style="--r:.6deg"><span class="note-title">Does it fit the exam, and is it clear? · 20</span><dl>
         <dt>5 points</dt><dd>Each fixed item stays under the same exam section it started in.</dd>
         <dt>15 points</dt><dd>The plain-language reviewer is happy with the lesson, lab and diagram.</dd></dl></div></li>
-      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Are the quiz and sign-off solid? · 25</span><dl>
+      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Are the quiz and the final check solid? · 25</span><dl>
         <dt>10 points</dt><dd>Each quiz question has four answers, a clear question, and the role as the right answer.</dd>
         <dt>5 points</dt><dd>Each wrong answer comes with a reason why it's wrong.</dd>
-        <dt>10 points</dt><dd>The sign-off lists exactly what changed and runs the four required checks.</dd></dl></div></li>
+        <dt>10 points</dt><dd>The final check before publishing lists exactly what changed and runs the four required checks.</dd></dl></div></li>
     </ul>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
       <div class="flow-box"><b>Still gives the bad advice</b>Any fixed text still tells a program to keep a long-lasting key.</div>
@@ -54,8 +54,8 @@
       <div class="flow-box"><b>Exam material, or two right answers</b>Text claims to come from a real exam, or a question has more than one defensible answer.</div>
     </div></div><figcaption>
       <p>On top of the points, four mistakes are deal-breakers. Make any one of them and the score is 0.</p>
-      <p>The points measure how good the work is. The deal-breakers catch work that should never be published, however good the rest looks. It works like a driving test, where running a red light fails you even if the rest of the drive was fine.</p>
-      <p>How does the "bad advice" check work? It reads the text one sentence at a time. It flags a sentence that mentions a key together with a word like "keep", "paste" or "baked into", unless the sentence also says "don't" or "never". So "do not store an access key" passes, and "keep a backup access key in the image" fails. It has limits. It's a fixed rule rather than an AI, so someone clever with wording could get around it.</p>
+      <p>The points measure how good the work is. The deal-breakers catch work that should never be published, however good the rest looks. For example, a lesson that still tells people to store an access key gets 0, even if it is well written.</p>
+      <p>How does the "bad advice" check work? It reads the text one sentence at a time. It flags a sentence that mentions a key together with a word like "keep", "paste" or "baked into", unless the sentence also says "don't" or "never". So "do not store an access key" passes, and "keep a backup access key in the image" fails. It has limits. It is a fixed rule written as a program, so someone clever with wording could get around it.</p>
     </figcaption></figure>
   </section>
 
@@ -69,16 +69,16 @@
       <div class="flow-box"><b>Says why</b>The text gives a reason, with words like "because" or "that way".</div>
     </div></div><figcaption>
       <p>It gives the same score every time, so anyone can rerun it and get the same answer.</p>
-      <p>It's a stand-in for a person reading the lesson. It only checks what a program can check by counting and spotting words. You could swap in an AI reviewer that does the same job. I didn't run one here, because that needs an API key.</p>
-      <p>A real moment from building this: it marked down my own answer-key diagram, because the caption never said why. It was right. So I changed the caption and left the reviewer as it was.</p>
+      <p>It does part of what a person reading the lesson would do. It only checks what a program can check by counting and spotting words. You could swap in an AI reviewer that does the same job. I didn't run one here, because that needs an API key.</p>
+      <p>While I was building this, it marked down my own answer-key diagram, because the caption never said why. It was right. So I changed the caption and left the reviewer as it was.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="proof">
     <div class="chapter-head"><span class="chapter-num">03</span><h2 id="proof">Test the scoring before trusting it</h2></div>
-    <figure class="fig"><div class="card"><img src="images/real-kit-check.png" alt="Real terminal screenshot: certgym check grades careful 100, hasty 60.37 and careless 29.75 with reward 0, then catches four deliberate defects" width="2896" height="667" loading="lazy"></div><figcaption>
-      <p>Three different reviewers get three different scores, and every planted mistake gets caught.</p>
-      <p>I wrote three scripts that behave like three kinds of new hire. The <strong>careful</strong> one does everything properly and scores 100. The <strong>hasty</strong> one finds all five broken items, but it cuts corners. It also changes a glossary entry that was fine, skips matching items to exam topics, and doesn't explain the wrong answers. It scores 60.37. The <strong>careless</strong> one misses items and repeats the old bad advice. That hits two deal-breakers, so its score is 0.</p>
+    <figure class="fig"><div class="card"><img src="images/real-kit-check.png" alt="Real terminal screenshot: certgym check grades careful 100, hasty 60.37 and careless 29.75 with reward 0, then catches four planted mistakes" width="2896" height="667" loading="lazy"></div><figcaption>
+      <p>The three test programs get three different scores, and every mistake I planted gets caught.</p>
+      <p>I wrote three test programs that do the job in place of an AI model. Each one does the job differently, so I can see whether the checklist scores them differently. The <strong>careful</strong> one does everything properly and scores 100. The <strong>hasty</strong> one finds all five broken items, but its fixes are sloppy. It also changes a glossary entry that was fine, skips matching items to exam topics, and doesn't explain the wrong answers. It scores 60.37. The <strong>careless</strong> one misses 3 of the 5 items and repeats the old, unsafe advice. That hits two deal-breakers, so its score is 0.</p>
       <p>Then the test takes the careful work and breaks it four times, one mistake at a time. Each time, the matching deal-breaker catches it and the score drops to 0. If a scoring rule can't catch the mistake it exists for, it's better to find that out now than after training on it.</p>
     </figcaption></figure>
   </section>
@@ -86,8 +86,8 @@
   <section class="wrap chapter" aria-labelledby="harbor">
     <div class="chapter-head"><span class="chapter-num">04</span><h2 id="harbor">The same three, inside Harbor</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-episode-policies.png" alt="Real terminal screenshot: three Harbor trials of the episode task with final rewards 1.0, 0.6037 and 0.0, no exceptions" width="2896" height="695" loading="lazy"></div><figcaption>
-      <p>Harbor gives the same three scores, each in its own clean room.</p>
-      <p>Next, I ran each of the three scripts as a real Harbor try of the all-in-one job from Part 4. Each script starts the gym and works through its tools, the same way an AI agent would. Harbor's grader gave 1.0, 0.60 and 0, with no errors, in about 10 to 12 seconds each. The scores match the quick test above.</p>
+      <p>Harbor gives the same three scores, with each try in its own fresh container.</p>
+      <p>Next, I ran each of the three test programs as a real Harbor try of the all-in-one job from Part 4. Each program starts the gym and works through its tools, the same way an AI agent would. Harbor's grader gave 1.0, 0.60 and 0, with no errors, in about 10 to 12 seconds each. The scores match the quick test above.</p>
     </figcaption></figure>
   </section>
 
@@ -95,31 +95,31 @@
     <div class="chapter-head"><span class="chapter-num">05</span><h2 id="harborrl-h">Handing the three tries to HarborRL</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-harborrl-batch.png" alt="Real terminal screenshot: HarborRL accepts the task, groups three Harbor trials with mean reward 0.5346 and advantages plus 0.4654, plus 0.0691 and minus 0.5346" width="2896" height="555" loading="lazy"></div><figcaption>
       <p>HarborRL read our real Harbor results and compared them, exactly as in <a href="../00-how-it-learns/">How it learns</a>.</p>
-      <p>First, it checked that the job is the kind it can use, and accepted it. Then it read each try's result, and wrote a receipt tying each score to its exact try. It grouped the three and worked out the average: 0.53. Taking the average away from each score gives the advantages: +0.47 for careful, +0.07 for hasty, and −0.53 for careless. A trainer would push the model toward the careful work and away from the careless work.</p>
-      <p>One part is pretend, and HarborRL says so. Our tries came from scripts, and scripts don't write tokens. So each record carries placeholder tokens. HarborRL labels those records <code>CONTRACT_READY</code> ("the shape is right") rather than <code>RL_READY</code> ("safe to train on"). That label is HarborRL's own safety catch. The scores, receipts, grouping and advantages are all real. The tokens aren't.</p>
+      <p>First, it checked that the job is the kind it can use, and accepted it. Then it read each try's result, and wrote a receipt tying each score to its exact try. It grouped the three and worked out the average: 0.53. Taking the average away from each score gives the advantages: +0.47 for careful, +0.07 for hasty, and −0.53 for careless. A trainer would make work like the careful program's more likely, and work like the careless program's less likely.</p>
+      <p>One part is made up, and HarborRL says so. Our tries came from test programs, and they don't write tokens. So each record carries placeholder tokens. HarborRL labels those records <code>CONTRACT_READY</code> ("the shape is right") rather than <code>RL_READY</code> ("safe to train on"). HarborRL adds that label itself. The scores, receipts, grouping and advantages are all real. The tokens aren't.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap chapter" aria-labelledby="real">
     <div class="chapter-head"><span class="chapter-num">06</span><h2 id="real">What it would take to train for real</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>A real AI agent</b>Swap the scripts for an AI model. The plan is four tries per job, so each group has four to compare.</div>
+      <div class="flow-box"><b>A real AI agent</b>Replace the test programs with an AI model. The plan is four tries per job, so each group has four to compare.</div>
       <div class="flow-arrow">+</div>
       <div class="flow-box"><b>Real tokens</b>A model server that records every token and how likely it was, so HarborRL marks the records safe to train on.</div>
       <div class="flow-arrow">+</div>
       <div class="flow-box"><b>More jobs and GPUs</b>One gym shows the idea. Real training needs many reviewed jobs, and GPUs to do the training.</div>
     </div></div><figcaption>
       <p>Those three things are what's left, and none of them ran here.</p>
-      <p>The gym, the scoring and the link to HarborRL are ready for them. What's missing is an AI model with an API key, a model server that records tokens, and GPUs. I'm not claiming any of that part has run.</p>
+      <p>The gym, the scoring and the link to HarborRL are ready for them. What's missing is an AI model with an API key, a model server that records tokens, and GPUs.</p>
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The checklist tells careful, rushed and sloppy work apart. Each deal-breaker catches the mistake it's there for. Harbor and the quick test agree on every score. And HarborRL accepted three real tries of our job and produced the advantages a trainer would use. The only pretend part is the tokens, and HarborRL labels them.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The checklist gives the three test programs three clearly different scores. Each deal-breaker catches the mistake it's there for. Harbor and the quick test agree on every score. And HarborRL accepted three real tries of our job and produced the advantages a trainer would use. The only made-up part is the tokens, and HarborRL labels them.</p></div></section>
 
   <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at version 419aea8, <a href="https://docs.harborframework.com/agents/custom-agents">Harbor's docs on custom agents</a>, <a href="https://docs.harborframework.com/rewardkit/judge-criteria">Harbor's docs on AI reviewers</a>, and the AWS pages listed in Part 3.</aside>
 
   <nav class="wrap pager"><a class="note note--orange" href="../04-gym-kit/"><span class="note-num">&larr; Part 4</span><span class="note-title">A kit for building gyms</span></a><a class="note note--yellow" href="../architecture/"><span class="note-num">Map &rarr;</span><span class="note-title">How the pieces fit</span></a></nav>
-  <p class="wrap fine">Morteza Kiadi, 2026. Every course item here is one we wrote ourselves. Pretend tokens are labelled wherever they appear.</p>
+  <p class="wrap fine">Morteza Kiadi, 2026. Every course item here is one we wrote ourselves. Made-up tokens are labelled wherever they appear.</p>
 </main>
 <div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>
 <script>(function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');function close(){z.classList.remove('open');z.hidden=true}document.querySelectorAll('.fig img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;zi.alt=i.alt;z.hidden=false;z.classList.add('open')})});z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>

@@ -29,20 +29,20 @@
     <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><span aria-current="page">1. Meet the gym</span></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
-  <p class="wrap source-note" style="margin-bottom:1.5rem">New to all this? Start with <a href="../00-fundamentals/">the basics</a> and <a href="../00-how-it-learns/">how the agent learns</a>. Together they take about fifteen minutes and explain every word used here. This part builds steps 1 and 2 of the learning flow: the job, and a clean place to try it.</p>
-  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>You can't teach someone a job just by describing it. They need to sit down, look at real material, do the work, and hear how they did. An AI agent is the same. A gym gives it something to look at, a few things it's allowed to do, and a fair way to check its work.</p></div></section>
+  <p class="wrap source-note" style="margin-bottom:1.5rem">New to all this? Start with <a href="../00-fundamentals/">the basics</a> and <a href="../00-how-it-learns/">how the agent learns</a>. Together they take about fifteen minutes and explain every word used here. This part builds steps 1 and 2 of the learning flow: the job, and the containers each try runs in.</p>
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>To get better at a job, an AI agent has to actually do the job and find out how well it did. A gym gives the agent the material to work on and a few tools it can call. It also comes with a program that checks the finished work.</p></div></section>
 
   <section class="wrap chapter" aria-labelledby="three-jobs">
-    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="three-jobs">Three pieces, three jobs</h2></div>
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="three-jobs">The three programs and what each one does</h2></div>
     <figure class="fig">
       <div class="card diagram"><div class="flow-row">
-        <div class="flow-box"><b>The gym</b>The practice room. It holds the material and gives the agent a few tools to look at it and hand in its answer.</div>
+        <div class="flow-box"><b>The gym</b>A program that holds the material for the job. It offers the agent a few tools to read the material and hand in its answer.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>Harbor</b>The exam supervisor. It sets up a clean room, lets the agent work, then has the work marked.</div>
+        <div class="flow-box"><b>Harbor</b>A program that runs one try. It starts fresh containers, starts the agent, and runs the grader when the agent is done.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>HarborRL</b>The coach's assistant. It looks at many marked tries and works out which ones to learn from.</div>
+        <div class="flow-box"><b>HarborRL</b>A program that takes many graded tries and works out which ones did better than the rest, so training can learn from them.</div>
       </div></div>
-      <figcaption><p>Think of a driving test.</p><p>The gym is the test route: the roads, the signs, the parking spot. Harbor is the examiner, who makes sure every candidate gets the same route and gets marked the same way. HarborRL is the assistant who later lines up everyone's score sheets so the instructor knows what to practise. This part is about the first two. The assistant shows up in Part 2.</p></figcaption>
+      <figcaption><p>This part covers the gym and Harbor.</p><p>A grader is a program that checks the finished work and gives it a score. Harbor runs the grader after every try, so each try is scored the same way. HarborRL needs many graded tries to compare, so it comes in Part 2.</p></figcaption>
     </figure>
   </section>
 
@@ -79,9 +79,9 @@
         </div>
       </div>
       <figcaption>
-        <p>The agent can't wander around. It can only use the five tools we give it.</p>
-        <p>The gym runs as an <strong>MCP server</strong>. MCP is a standard way for an AI model to see which tools exist and use them, a bit like a menu of buttons it's allowed to press. Four buttons let it read things. The fifth hands in its answer.</p>
-        <p>The gym also writes down every button the agent presses. So later, the grader can tell an agent that actually read the AWS page apart from one that just guessed and got lucky.</p>
+        <p>The agent can only use the five tools we give it.</p>
+        <p>The gym runs as an <strong>MCP server</strong>. MCP stands for Model Context Protocol. It is a standard way for an AI model to ask a program which tools it offers, and then call them. A tool is a function the agent can call, such as one that returns the AWS help page. Four of the tools let the agent read things. The fifth one hands in its answer.</p>
+        <p>The gym also writes down every tool call the agent makes. So later, the grader can tell whether the agent actually read the AWS page, or just guessed and got lucky.</p>
       <div class="snippet"><span class="snippet-label">Where the gym saves the answer</span><pre class="code"><code>@mcp.tool()
 def get_public_source_card() -&gt; dict:
     return load_the_approved_source()
@@ -102,8 +102,8 @@ def submit_review(decision, correct_option_id,
       <div class="card"><img src="images/real-harbor-pass.png" alt="Real terminal screenshot showing one Harbor trial, zero exceptions, and full scores for the certification-review gym" width="2896" height="1016" loading="lazy"></div>
       <figcaption>
         <p>I took this screenshot on my laptop when I ran it.</p>
-        <p>Harbor started two containers, which you can think of as small, sealed computers: one for the agent and one for the gym. It let the agent work, then ran the grader. The table shows one try, no errors, and a score of 1.0 on every check. 1.0 is a perfect score.</p>
-        <p>The "agent" in this run isn't an AI model yet. It's a script that already knows the right answer, which Harbor calls the oracle. We run it first to prove the gym and the grader work. If even the answer key can't score 1.0, then something in the gym is broken.</p>
+        <p>Harbor started two containers. A container is a separate workspace on the computer, with its own files and programs. One container was for the agent, and one was for the gym. It let the agent work, then ran the grader. The table shows one try, no errors, and a score of 1.0 on every check. 1.0 is a perfect score.</p>
+        <p>The "agent" in this run isn't an AI model yet. It's a program that already knows the right answer, which Harbor calls the oracle. We run it first to prove the gym and the grader work. If even the answer key can't score 1.0, then something in the gym is broken.</p>
       </figcaption>
     </figure>
 
@@ -124,7 +124,7 @@ def submit_review(decision, correct_option_id,
     </figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The whole chain works: the gym holds the job, Harbor runs a clean try, and the grader gives a score. We haven't trained anything yet. In Part 2, we'll see how scores like this get lined up so a model can learn from them.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The whole chain works: the gym holds the job, Harbor runs one try in fresh containers, and the grader gives a score. We haven't trained anything yet. In Part 2, we'll see how scores like this get lined up so a model can learn from them.</p></div></section>
 
   <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://docs.harborframework.com/tasks/environment">Harbor's docs on environments</a>, <a href="https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/recipes/mcp-tools">Harbor's example of a gym with MCP tools</a>, and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html">AWS's guide to IAM roles for EC2 servers</a>.</aside>
 

@@ -6,7 +6,7 @@
 <title>A Kit for Building Gyms | RL Gyms</title>
 <meta name="description" content="certgym, a small kit that does the repetitive work of building a gym, so each new gym is just its material, its answer key and its instructions.">
 <meta property="og:title" content="A Kit for Building Gyms">
-<meta property="og:description" content="Every gym needs the same plumbing. The kit writes it once.">
+<meta property="og:description" content="Every gym needs the same basic code. The kit holds that code, so nobody writes it twice.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F5F7F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
     <p class="kicker">Part 4 of 5</p>
     <h1>A Kit for Building Gyms</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
-    <p class="lede">Every gym needs the same plumbing. Write it once, and each new gym is just its own material and answer key.</p>
+    <p class="lede">Every gym needs the same basic code. The kit holds that code, so a new gym only needs its own material and answer key.</p>
     <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><span aria-current="page">4. The gym kit</span></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
@@ -32,7 +32,7 @@
     <div class="chapter-head"><span class="chapter-num">01</span><h2 id="split">Who does what</h2></div>
     <ul class="owners">
       <li><div class="note note--green" style="--r:-1deg"><span class="note-title">The kit handles</span><dl>
-        <dt>Running the gym</dt><dd>Loads the course material, checks it isn't broken, remembers what the agent hands in, and logs every action. It also gives the agent the same set of tools in every gym.</dd>
+        <dt>Running the gym</dt><dd>Loads the course material, checks it isn't broken, saves what the agent hands in, and logs every tool call. It also gives the agent the same set of tools in every gym.</dd>
         <dt>Scoring</dt><dd>A way to write a points checklist with must-pass checks, and to turn it into the score file Harbor expects.</dd>
         <dt>A plain-language reviewer</dt><dd>A simple checker that marks writing down when sentences run long or terms aren't explained.</dd>
         <dt>Four commands</dt><dd>Check a gym, build it, test it, and start a new one.</dd></dl></div></li>
@@ -40,7 +40,7 @@
         <dt>The material</dt><dd>The exam topics, the AWS pages to trust, the request, and the course items.</dd>
         <dt>The answer key and checks</dt><dd>What the right answer is, and how each point is earned. The agent never gets to see these.</dd>
         <dt>Instructions</dt><dd>What to tell the agent at each step.</dd>
-        <dt>Test scripts</dt><dd>One that knows the right answers, plus a couple of weaker ones, on purpose to test the scoring.</dd></dl></div></li>
+        <dt>Test programs</dt><dd>One that knows the right answers, plus two that make mistakes on purpose. They check that the scoring gives good work high marks and bad work low marks.</dd></dl></div></li>
     </ul>
   </section>
 
@@ -62,8 +62,8 @@ def submit(milestone: str, payload: dict) -&gt; dict:
     return {"accepted": True}</code></pre></div>
       <div class="code-explain">Every time the agent opens a course item, the gym writes that down first. That's how the Part 3 scoring knows whether the agent opened all 12 items or just guessed.</div>
     </div><figcaption>
-      <p>A new gym gets these tools for free. Nobody writes them again.</p>
-      <p>The kit gives every gym the same short menu: read an overview, the request, the exam topics, the AWS pages and the course items; hand in a step; read back an earlier step; check what's been handed in. When the agent hands something in, the kit checks its shape first. If it rewrote a quiz question, it still has to be a quiz question with four answers. If something's off, it gets the problems back instead of a save.</p>
+      <p>Every new gym gets these tools without anyone writing them again.</p>
+      <p>The kit gives every gym the same set of tools. They let the agent read an overview, the request, the exam topics, the AWS pages and the course items; hand in a step; read back an earlier step; check what's been handed in. When the agent hands something in, the kit checks its shape first. If it rewrote a quiz question, it still has to be a quiz question with four answers. If something is wrong, the agent gets a list of the problems back, and nothing is saved.</p>
     </figcaption></figure>
   </section>
 
@@ -71,7 +71,7 @@ def submit(milestone: str, payload: dict) -&gt; dict:
     <div class="chapter-head"><span class="chapter-num">03</span><h2 id="build">Check it, then build it</h2></div>
     <figure class="fig"><div class="card"><img src="images/real-validate-build.png" alt="Real terminal screenshot: certgym validate reports the SAA-C03 gym valid with 12 assets and 6 sources, then certgym build writes two Harbor task packages" width="2984" height="551" loading="lazy"></div><figcaption>
       <p>One command checks the gym. A second turns it into something Harbor can run.</p>
-      <p>The check catches the boring mistakes before they waste anyone's time. Is every course item marked as our own practice material? Does every AWS page it points to actually exist in the list? Is every quiz question's answer one of its options? Does every step have instructions?</p>
+      <p>The check catches simple mistakes before anyone runs the gym. Is every course item marked as our own practice material? Does every AWS page it points to actually exist in the list? Is every quiz question's answer one of its options? Does every step have instructions?</p>
       <p>Then the build command writes two ready-to-run Harbor tasks from the same source: one with 75 files, one with 61. Nobody edits those by hand. You change the source and build again.</p>
     </figcaption></figure>
   </section>
@@ -79,7 +79,7 @@ def submit(milestone: str, payload: dict) -&gt; dict:
   <section class="wrap chapter" id="profiles" aria-labelledby="shapes">
     <div class="chapter-head"><span class="chapter-num">04</span><h2 id="shapes">Why the kit builds two versions</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Step-by-step version</b>Four separate steps, scored one at a time. The gym lives in its own sealed container, and the agent can look but not touch.</div>
+      <div class="flow-box"><b>Step-by-step version</b>Four separate steps, scored one at a time. The gym runs in its own container. The agent can read the saved work but can't change it.</div>
       <div class="flow-arrow">vs.</div>
       <div class="flow-box"><b>All-in-one version</b>All four steps in one go, in one container. The agent starts the gym itself, right next to where it works.</div>
       <div class="flow-arrow">&rarr;</div>
@@ -91,7 +91,7 @@ def submit(milestone: str, payload: dict) -&gt; dict:
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>One gym now produces two runnable jobs: a strict, step-by-step one for testing, and an all-in-one one HarborRL can use for training. The repetitive work lives in the kit. Next, in Part 5, we look inside the scoring, prove it catches the mistakes it should, and hand real results to HarborRL.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>One gym now produces two runnable jobs: a strict, step-by-step one for testing, and an all-in-one one HarborRL can use for training. The repetitive work lives in the kit. Next, in Part 5, we look inside the scoring, check that it catches the mistakes it should, and hand real results to HarborRL.</p></div></section>
 
   <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://docs.harborframework.com/tasks/environment">Harbor's docs on environments and MCP servers</a>, <a href="https://docs.harborframework.com/tasks/multi-container">Harbor's docs on multi-container jobs</a>, and <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at version 419aea8. The kit is free to use, under the MIT licence, in this repository.</aside>
 

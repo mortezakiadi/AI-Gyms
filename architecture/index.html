@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the Pieces Fit | RL Gyms</title>
-<meta name="description" content="The architecture and flow of an RL gym for AI agents: the MCP gym, Harbor as runner and grader, HarborRL as the bridge to training, and the trainer that closes the loop.">
+<meta name="description" content="The architecture and flow of an RL gym for AI agents: the MCP gym, Harbor as runner and grader, HarborRL to get scored tries ready for training, and the trainer that changes the model.">
 <meta property="og:title" content="How the Pieces Fit">
 <meta property="og:description" content="Who talks to whom, in what order, and who owns which piece of an RL gym for AI agents.">
 <meta property="og:type" content="article">
@@ -32,7 +32,7 @@
     <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><span aria-current="page">Map</span></li></ul>
   </header>
 
-  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>We keep four jobs apart on purpose. The MCP gym is the job itself. Harbor runs each try and scores it. HarborRL turns scored tries into something a trainer can use. The trainer changes the model. Because the jobs are separate, you can check each one on its own, and when something looks wrong, you know where to look. If you haven't yet, read <a href="../00-how-it-learns/">How it learns</a> first. This page zooms into its steps 2 to 4.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>We keep four jobs apart on purpose. The MCP gym holds the job. Harbor runs each try and scores it. HarborRL turns scored tries into something a trainer can use. The trainer changes the model. Because the jobs are separate, you can check each one on its own, and when something looks wrong, you know where to look. If you haven't yet, read <a href="../00-how-it-learns/">How it learns</a> first. This page shows its steps 2 to 4 in more detail.</p></div></section>
 
   <section class="wrap chapter" id="architecture" aria-labelledby="arch-h">
     <div class="chapter-head"><span class="chapter-num">01</span><h2 id="arch-h">The architecture</h2></div>
@@ -40,56 +40,56 @@
       <div class="card">
         <svg class="arch" viewBox="0 0 1200 870" role="img" aria-labelledby="a1-title a1-desc">
           <title id="a1-title">Architecture of the RL gym</title>
-          <desc id="a1-desc">Harbor on the left holds the task folder, the trial runner and the job record. In the middle, one isolated trial holds the agent container, the MCP gym and a shared state volume. At the bottom, HarborRL turns the job record into a reward receipt, a trajectory record and a training batch, which a trainer would use to make a new policy.</desc>
+          <desc id="a1-desc">Harbor on the left holds the task folder, the trial runner and the job record. In the middle, one try runs in its own set of containers: the agent container, the MCP gym and a shared folder for the saved work. At the bottom, HarborRL turns the job record into a score receipt, a try record and a training batch, which a trainer would use to make a new model.</desc>
 
           <rect class="group" x="20" y="20" width="360" height="540"/>
           <text class="gt" x="40" y="55">Harbor · on your machine</text>
           <rect class="box f-blue" x="45" y="75" width="310" height="140"/>
           <text class="t" x="65" y="108">Task folder</text>
-          <text class="s" x="65" y="137">instruction and task settings</text>
-          <text class="s" x="65" y="160">environment, milestones, tests</text>
-          <text class="s" x="65" y="183">packaged by the certgym kit</text>
+          <text class="s" x="65" y="137">the instructions, the 4 rounds,</text>
+          <text class="s" x="65" y="160">the setup and the grading tests,</text>
+          <text class="s" x="65" y="183">written by the certgym kit</text>
           <rect class="box f-blue" x="45" y="250" width="310" height="125"/>
           <text class="t" x="65" y="283">Trial runner</text>
-          <text class="s" x="65" y="310">starts and stops containers</text>
-          <text class="s" x="65" y="333">runs the agent, then the verifier</text>
-          <text class="s" x="65" y="356">applies the milestone gates</text>
+          <text class="s" x="65" y="310">starts and stops the containers,</text>
+          <text class="s" x="65" y="333">runs the agent, then the grader,</text>
+          <text class="s" x="65" y="356">stops early if a round fails</text>
           <rect class="box f-blue" x="45" y="410" width="310" height="130"/>
           <text class="t" x="65" y="443">Job record</text>
-          <text class="s" x="65" y="470">agent and verifier logs</text>
-          <text class="s" x="65" y="493">a reward for each milestone</text>
-          <text class="s" x="65" y="516">one result for the trial</text>
+          <text class="s" x="65" y="470">the agent's and grader's logs,</text>
+          <text class="s" x="65" y="493">a score for each round,</text>
+          <text class="s" x="65" y="516">one final score for the try</text>
           <path class="wire ink" d="M200 216 V247"/>
           <path class="wire ink" d="M200 376 V407"/>
           <g class="num"><circle cx="232" cy="232" r="14"/><text x="232" y="232">1</text></g>
 
           <rect class="group dashed" x="420" y="20" width="760" height="540"/>
-          <text class="gt" x="440" y="55">One isolated trial · Docker Compose</text>
+          <text class="gt" x="440" y="55">One try · its own set of containers</text>
           <rect class="box f-yellow" x="445" y="75" width="300" height="200"/>
           <text class="t" x="465" y="108">Agent container</text>
-          <text class="s" x="465" y="137">the agent does its work here</text>
-          <text class="s" x="465" y="160">the verifier runs here after</text>
-          <text class="s" x="465" y="183">sees shared state read-only</text>
+          <text class="s" x="465" y="137">the agent works here</text>
+          <text class="s" x="465" y="160">the grader runs here afterwards</text>
+          <text class="s" x="465" y="183">it can only read the saved work</text>
           <rect class="box f-green" x="855" y="75" width="300" height="200"/>
           <text class="t" x="875" y="108">MCP gym</text>
-          <text class="s" x="875" y="137">synthetic course data</text>
-          <text class="s" x="875" y="160">read tools and submit tools</text>
+          <text class="s" x="875" y="137">the course we wrote ourselves</text>
+          <text class="s" x="875" y="160">tools to read and to hand in</text>
           <text class="s" x="875" y="183">records every tool call</text>
           <path class="wire both" d="M748 175 H852"/>
-          <text class="lbl" x="800" y="152" text-anchor="middle">MCP calls</text>
-          <text class="lbl" x="800" y="204" text-anchor="middle">over HTTP</text>
+          <text class="lbl" x="800" y="152" text-anchor="middle">tool calls</text>
+          <text class="lbl" x="800" y="204" text-anchor="middle">over MCP</text>
           <g class="num"><circle cx="800" cy="236" r="14"/><text x="800" y="236">3</text></g>
           <rect class="box f-orange" x="620" y="350" width="400" height="170"/>
-          <text class="t" x="640" y="385">Shared state volume</text>
-          <text class="s" x="640" y="412">submissions and the audit trail</text>
-          <text class="s" x="640" y="435">written only by the MCP gym</text>
-          <text class="s" x="640" y="458">kept across milestones</text>
+          <text class="t" x="640" y="385">Saved work · a shared folder</text>
+          <text class="s" x="640" y="412">everything handed in, and the log</text>
+          <text class="s" x="640" y="435">only the MCP gym writes here</text>
+          <text class="s" x="640" y="458">kept from round to round</text>
           <path class="wire" d="M1005 277 L967 347"/>
           <g class="num"><circle cx="1012" cy="313" r="14"/><text x="1012" y="313">4</text></g>
           <text class="lbl" x="1034" y="319">writes</text>
           <path class="wire" d="M690 348 V279"/>
           <g class="num"><circle cx="664" cy="313" r="14"/><text x="664" y="313">5</text></g>
-          <text class="lbl" x="704" y="319">verifier reads</text>
+          <text class="lbl" x="704" y="319">grader reads</text>
           <path class="wire" d="M356 290 H417"/>
           <g class="num"><circle cx="387" cy="268" r="14"/><text x="387" y="268">2</text></g>
           <path class="wire" d="M445 252 L359 468"/>
@@ -98,27 +98,27 @@
           <g class="num"><circle cx="770" cy="585" r="14"/><text x="770" y="585">9</text></g>
 
           <rect class="group f-pink" x="20" y="600" width="1160" height="250"/>
-          <text class="gt" x="40" y="635">HarborRL · turns scored trials into training data</text>
+          <text class="gt" x="40" y="635">HarborRL · gets scored tries ready for training</text>
           <rect class="box f-white" x="45" y="660" width="250" height="165"/>
-          <text class="t" x="65" y="693">Reward receipt</text>
-          <text class="s" x="65" y="720">ties one reward to</text>
-          <text class="s" x="65" y="743">one exact trial</text>
+          <text class="t" x="65" y="693">Score receipt</text>
+          <text class="s" x="65" y="720">ties one score to</text>
+          <text class="s" x="65" y="743">one exact try</text>
           <text class="s" x="65" y="766">and one task version</text>
           <rect class="box f-white" x="325" y="660" width="250" height="165"/>
-          <text class="t" x="345" y="693">Trajectory record</text>
-          <text class="s" x="345" y="720">model tokens and</text>
-          <text class="s" x="345" y="743">log-probabilities,</text>
+          <text class="t" x="345" y="693">Try record</text>
+          <text class="s" x="345" y="720">the model's tokens and</text>
+          <text class="s" x="345" y="743">how likely each one was,</text>
           <text class="s" x="345" y="766">joined to the receipt</text>
           <rect class="box f-white" x="605" y="660" width="250" height="165"/>
           <text class="t" x="625" y="693">Training batch</text>
-          <text class="s" x="625" y="720">attempts grouped by task</text>
-          <text class="s" x="625" y="743">each with an advantage</text>
-          <text class="s" x="625" y="766">relative to its group</text>
+          <text class="s" x="625" y="720">tries grouped by job,</text>
+          <text class="s" x="625" y="743">each with its advantage:</text>
+          <text class="s" x="625" y="766">score minus the average</text>
           <rect class="box dashed" x="885" y="660" width="270" height="165"/>
           <text class="t" x="905" y="693">Trainer · not run here</text>
-          <text class="s" x="905" y="720">model server and GPUs</text>
-          <text class="s" x="905" y="743">update the weights</text>
-          <text class="s" x="905" y="766">publish a new policy</text>
+          <text class="s" x="905" y="720">needs a model server and GPUs,</text>
+          <text class="s" x="905" y="743">changes the model's weights,</text>
+          <text class="s" x="905" y="766">sends the new model back</text>
           <path class="wire" d="M170 542 V657"/>
           <g class="num"><circle cx="200" cy="580" r="14"/><text x="200" y="580">7</text></g>
           <path class="wire" d="M296 742 H322"/>
@@ -127,16 +127,16 @@
           <g class="num"><circle cx="310" cy="708" r="14"/><text x="310" y="708">8</text></g>
         </svg>
       </div>
-      <div class="legend"><span>ran in this series</span><span class="not-run">described, not run</span></div>
+      <div class="legend"><span>ran in this series</span><span class="not-run">explained here, but not run</span></div>
       <figcaption>
-        <p>Three areas, and nine handoffs between them.</p>
-        <p>Harbor runs on your machine. For each try, it builds a small, sealed set of containers, and throws them away afterwards. HarborRL works after Harbor is done, reading what Harbor wrote down.</p>
+        <p>The picture has three areas, and nine numbered steps between them.</p>
+        <p>Harbor runs on your machine. For each try, it starts a fresh set of containers, and deletes them afterwards. HarborRL works after Harbor is done, reading what Harbor wrote down.</p>
         <ol class="steps-list">
           <li>Harbor reads the task folder. That's the instructions, the setup, the steps and the tests.</li>
           <li>Harbor builds the containers. It waits until the gym says it's ready, then starts the agent.</li>
           <li>The agent uses the gym's tools. It reads the material first, then hands in its work.</li>
-          <li>Only the gym writes to the shared storage. It saves every hand-in and logs every action.</li>
-          <li>When the agent stops, the grader runs in the agent's container. It reads the shared storage, which that container can only read, not change.</li>
+          <li>Only the gym writes to the shared folder. It saves every hand-in and logs every action.</li>
+          <li>When the agent stops, the grader runs in the agent's container. It reads the shared folder. That container can read the folder, but it can't change it.</li>
           <li>The grader writes its scores. Harbor copies them and the logs into the job record.</li>
           <li>HarborRL reads the job record. It writes a receipt that ties each score to its exact try.</li>
           <li>HarborRL adds the model's tokens to each receipt, then groups tries at the same job into a training batch.</li>
@@ -152,43 +152,43 @@
       <div class="card">
         <svg class="arch" viewBox="0 0 1200 790" role="img" aria-labelledby="a2-title a2-desc">
           <title id="a2-title">Sequence of one trial</title>
-          <desc id="a2-desc">Five lanes: Harbor, the agent container, the MCP gym, the shared state and the verifier. Harbor starts the gym and the agent. The agent reads evidence and submits work through the gym, which saves everything to shared state. Harbor then runs the verifier, which reads shared state and returns rewards. Harbor then moves to the next milestone or stops.</desc>
+          <desc id="a2-desc">Five lanes: Harbor, the agent, the MCP gym, the saved work and the grader. Harbor starts the gym and the agent. The agent reads the material and hands in work through the gym, which saves everything to the shared folder. Harbor then runs the grader, which reads the saved work and returns scores. Harbor then moves to the next round or stops.</desc>
           <rect class="box f-blue" x="30" y="20" width="200" height="70"/><text class="t" x="130" y="52" text-anchor="middle">Harbor</text><text class="s" x="130" y="76" text-anchor="middle">runner and grader</text>
-          <rect class="box f-yellow" x="275" y="20" width="200" height="70"/><text class="t" x="375" y="52" text-anchor="middle">Agent</text><text class="s" x="375" y="76" text-anchor="middle">makes the attempt</text>
-          <rect class="box f-green" x="520" y="20" width="200" height="70"/><text class="t" x="620" y="52" text-anchor="middle">MCP gym</text><text class="s" x="620" y="76" text-anchor="middle">tools and data</text>
-          <rect class="box f-orange" x="765" y="20" width="200" height="70"/><text class="t" x="865" y="52" text-anchor="middle">Shared state</text><text class="s" x="865" y="76" text-anchor="middle">the memory</text>
-          <rect class="box f-white" x="980" y="20" width="200" height="70"/><text class="t" x="1080" y="52" text-anchor="middle">Verifier</text><text class="s" x="1080" y="76" text-anchor="middle">in the agent container</text>
+          <rect class="box f-yellow" x="275" y="20" width="200" height="70"/><text class="t" x="375" y="52" text-anchor="middle">Agent</text><text class="s" x="375" y="76" text-anchor="middle">does the work</text>
+          <rect class="box f-green" x="520" y="20" width="200" height="70"/><text class="t" x="620" y="52" text-anchor="middle">MCP gym</text><text class="s" x="620" y="76" text-anchor="middle">tools and material</text>
+          <rect class="box f-orange" x="765" y="20" width="200" height="70"/><text class="t" x="865" y="52" text-anchor="middle">Saved work</text><text class="s" x="865" y="76" text-anchor="middle">a shared folder</text>
+          <rect class="box f-white" x="980" y="20" width="200" height="70"/><text class="t" x="1080" y="52" text-anchor="middle">Grader</text><text class="s" x="1080" y="76" text-anchor="middle">in the agent's container</text>
           <path class="life" d="M130 92 V775"/><path class="life" d="M375 92 V775"/><path class="life" d="M620 92 V775"/><path class="life" d="M865 92 V775"/><path class="life" d="M1080 92 V775"/>
 
           <g class="num"><circle cx="16" cy="131" r="12"/><text x="16" y="131">1</text></g>
           <path class="wire" d="M132 120 H184 V142 H136"/><text class="lbl" x="196" y="137">read the task</text>
           <g class="num"><circle cx="16" cy="185" r="12"/><text x="16" y="185">2</text></g>
-          <path class="wire" d="M132 190 H617"/><text class="lbl" x="375" y="181" text-anchor="middle">build, start, wait until healthy</text>
+          <path class="wire" d="M132 190 H617"/><text class="lbl" x="375" y="181" text-anchor="middle">start containers, wait until ready</text>
           <g class="num"><circle cx="16" cy="240" r="12"/><text x="16" y="240">3</text></g>
-          <path class="wire" d="M132 245 H372"/><text class="lbl" x="252" y="236" text-anchor="middle">instruction + MCP address</text>
+          <path class="wire" d="M132 245 H372"/><text class="lbl" x="252" y="236" text-anchor="middle">instructions + gym address</text>
           <g class="num"><circle cx="16" cy="295" r="12"/><text x="16" y="295">4</text></g>
-          <path class="wire" d="M377 300 H617"/><text class="lbl" x="497" y="291" text-anchor="middle">read the evidence</text>
+          <path class="wire" d="M377 300 H617"/><text class="lbl" x="497" y="291" text-anchor="middle">read the material</text>
           <g class="num"><circle cx="16" cy="350" r="12"/><text x="16" y="350">5</text></g>
           <path class="wire" d="M622 355 H862"/><text class="lbl" x="742" y="346" text-anchor="middle">log the call</text>
           <g class="num"><circle cx="16" cy="405" r="12"/><text x="16" y="405">6</text></g>
-          <path class="wire" d="M377 410 H617"/><text class="lbl" x="497" y="401" text-anchor="middle">submit the work</text>
+          <path class="wire" d="M377 410 H617"/><text class="lbl" x="497" y="401" text-anchor="middle">hand in the work</text>
           <g class="num"><circle cx="16" cy="460" r="12"/><text x="16" y="460">7</text></g>
-          <path class="wire" d="M622 465 H862"/><text class="lbl" x="742" y="456" text-anchor="middle">save the submission</text>
+          <path class="wire" d="M622 465 H862"/><text class="lbl" x="742" y="456" text-anchor="middle">save the work</text>
           <g class="num"><circle cx="16" cy="515" r="12"/><text x="16" y="515">8</text></g>
           <path class="wire ink" d="M373 520 H133"/><text class="lbl" x="252" y="511" text-anchor="middle">agent is done</text>
           <g class="num"><circle cx="16" cy="570" r="12"/><text x="16" y="570">9</text></g>
-          <path class="wire" d="M132 575 H1077"/><text class="lbl" x="742" y="566" text-anchor="middle">run the tests</text>
+          <path class="wire" d="M132 575 H1077"/><text class="lbl" x="742" y="566" text-anchor="middle">run the grader</text>
           <g class="num"><circle cx="16" cy="625" r="12"/><text x="16" y="625">10</text></g>
           <path class="wire" d="M1078 630 H868"/><text class="lbl" x="972" y="621" text-anchor="middle">read, never write</text>
           <g class="num"><circle cx="16" cy="680" r="12"/><text x="16" y="680">11</text></g>
-          <path class="wire ink" d="M1078 685 H133"/><text class="lbl" x="742" y="676" text-anchor="middle">a reward for each check</text>
+          <path class="wire ink" d="M1078 685 H133"/><text class="lbl" x="742" y="676" text-anchor="middle">a score for each check</text>
           <g class="num"><circle cx="16" cy="740" r="12"/><text x="16" y="740">12</text></g>
-          <path class="wire" d="M132 730 H184 V752 H136"/><text class="lbl" x="196" y="747">next milestone, or stop</text>
+          <path class="wire" d="M132 730 H184 V752 H136"/><text class="lbl" x="196" y="747">next round, or stop</text>
         </svg>
       </div>
       <figcaption>
-        <p>The order is what makes the score fair.</p>
-        <p>The agent and the grader never run at the same time. The agent finishes first (step 8), and only then does Harbor bring in the tests (step 9). So the agent never sees what it'll be marked on, and the grader only looks at work that's already been saved.</p>
+        <p>The steps happen in this order to keep the score fair.</p>
+        <p>The agent and the grader never run at the same time. The agent finishes first (step 8), and only then does Harbor start the grader (step 9). So the agent never sees what it'll be marked on, and the grader only looks at work that's already been saved.</p>
         <p>The grader can read the saved work but can't change it (step 10). What it marks is exactly what the gym wrote down during the try.</p>
         <p>In the longer job from Part 3, steps 3 to 12 happen once per step of the job. The containers and the saved work stay up in between, so the next step can pick up where the last one left off. If a step scores too low, Harbor stops at step 12 and doesn't go on.</p>
       </figcaption>
@@ -213,7 +213,7 @@
       <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Model server and trainer</span><dl>
         <dt>Looks after</dt><dd>Running the model, recording the tokens it writes, and changing the model.</dd>
         <dt>Produces</dt><dd>A new, slightly better version of the model.</dd>
-        <dt>In this series</dt><dd>Described, not run. It needs an AI model and GPUs.</dd></dl></div></li>
+        <dt>In this series</dt><dd>Explained here, but not run. It needs an AI model and GPUs.</dd></dl></div></li>
     </ul>
   </section>
 
@@ -223,13 +223,13 @@
       <div class="card">
         <svg class="arch" viewBox="0 0 1200 500" role="img" aria-labelledby="a3-title a3-desc">
           <title id="a3-title">The training loop</title>
-          <desc id="a3-desc">A loop of six steps: the current policy, Harbor runs trials, Harbor grades them, HarborRL groups them, a trainer updates the model, and a new policy version goes back to the agent. Only the run, grade and group steps were executed in this series.</desc>
-          <rect class="box f-yellow" x="60" y="60" width="260" height="120"/><text class="t" x="80" y="98">Current policy</text><text class="s" x="80" y="126">the model behind</text><text class="s" x="80" y="149">the agent</text>
-          <rect class="box f-blue" x="470" y="60" width="260" height="120"/><text class="t" x="490" y="98">Harbor runs trials</text><text class="s" x="490" y="126">several isolated</text><text class="s" x="490" y="149">attempts per task</text>
-          <rect class="box f-blue" x="880" y="60" width="260" height="120"/><text class="t" x="900" y="98">Harbor grades</text><text class="s" x="900" y="126">a reward for</text><text class="s" x="900" y="149">every milestone</text>
+          <desc id="a3-desc">A loop of six steps: the current model, Harbor runs tries, Harbor grades them, HarborRL groups them, a trainer updates the model, and a new model version goes back to the agent. Only the run, grade and group steps were executed in this series.</desc>
+          <rect class="box f-yellow" x="60" y="60" width="260" height="120"/><text class="t" x="80" y="98">Current model</text><text class="s" x="80" y="126">the model the agent</text><text class="s" x="80" y="149">uses right now</text>
+          <rect class="box f-blue" x="470" y="60" width="260" height="120"/><text class="t" x="490" y="98">Harbor runs tries</text><text class="s" x="490" y="126">several tries at the</text><text class="s" x="490" y="149">same job, each fresh</text>
+          <rect class="box f-blue" x="880" y="60" width="260" height="120"/><text class="t" x="900" y="98">Harbor grades</text><text class="s" x="900" y="126">a score for</text><text class="s" x="900" y="149">every round</text>
           <rect class="box f-pink" x="880" y="320" width="260" height="120"/><text class="t" x="900" y="358">HarborRL groups</text><text class="s" x="900" y="386">compares the attempts</text><text class="s" x="900" y="409">and builds a batch</text>
           <rect class="box dashed" x="470" y="320" width="260" height="120"/><text class="t" x="490" y="358">Trainer updates</text><text class="s" x="490" y="386">changes the weights</text><text class="s" x="490" y="409">on GPUs</text>
-          <rect class="box dashed" x="60" y="320" width="260" height="120"/><text class="t" x="80" y="358">New policy version</text><text class="s" x="80" y="386">goes back into</text><text class="s" x="80" y="409">the agent</text>
+          <rect class="box dashed" x="60" y="320" width="260" height="120"/><text class="t" x="80" y="358">New model version</text><text class="s" x="80" y="386">the agent uses it</text><text class="s" x="80" y="409">in the next turn</text>
           <path class="wire dashed" d="M322 120 H467"/>
           <path class="wire" d="M732 120 H877"/>
           <path class="wire" d="M1010 182 V317"/>
@@ -239,11 +239,11 @@
           <text class="gt" x="600" y="258" text-anchor="middle">one turn of the loop</text>
         </svg>
       </div>
-      <div class="legend"><span>ran in this series</span><span class="not-run">described, not run</span></div>
+      <div class="legend"><span>ran in this series</span><span class="not-run">explained here, but not run</span></div>
       <figcaption>
         <p>Training is this loop, run over and over.</p>
         <p>Each round starts with the current model. Harbor runs a few tries at the same job and scores each one. HarborRL compares them and builds a batch. The trainer uses that batch to favour the better behaviour, and the new version of the model starts the next round. This is the GRPO loop from <a href="../00-how-it-learns/">How it learns</a>, drawn with the tools in place.</p>
-        <p>The solid arrows are what we actually ran. Harbor ran and scored both gyms, using scripts instead of an AI model. HarborRL built a batch from three real Harbor tries of our certification job, with pretend tokens because scripts don't write any. The dashed arrows need a real AI model, a model server that records its tokens, and GPUs.</p>
+        <p>The solid arrows are what we actually ran. Harbor ran and scored both gyms, using test programs instead of an AI model. HarborRL built a batch from three real Harbor tries of our certification job. It used made-up tokens, because test programs don't write any. The dashed arrows need a real AI model, a model server that records its tokens, and GPUs.</p>
       </figcaption>
     </figure>
   </section>
@@ -251,9 +251,9 @@
   <section class="wrap chapter" id="shapes" aria-labelledby="shapes-h">
     <div class="chapter-head"><span class="chapter-num">05</span><h2 id="shapes-h">One gym, two shapes</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>The gym's source</b>The material, the answer key, the scoring, the instructions and the test scripts. The kit checks it.</div>
+      <div class="flow-box"><b>The gym's source</b>The material, the answer key, the scoring, the instructions and the test programs. The kit checks it.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>Step-by-step version</b>Four scored steps. The gym has its own sealed container, and the agent can look but not touch. Use it for testing.</div>
+      <div class="flow-box"><b>Step-by-step version</b>Four scored steps. The gym has its own container. The agent can read the saved work but can't change it. Use it for testing.</div>
       <div class="flow-arrow">+</div>
       <div class="flow-box"><b>All-in-one version</b>One step, one container. The agent starts the gym itself. This is the version HarborRL accepts today.</div>
     </div></div><figcaption>
@@ -262,7 +262,7 @@
     </figcaption></figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">Why keep the jobs apart</span><p>You can check each piece on its own. You can test the gym and its scoring with an answer-key script before any AI model touches it. You can check HarborRL's batches before spending money on GPUs. And when a score looks wrong, you know where to look: the job, the run, or the training data.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">Why keep the jobs apart</span><p>You can check each piece on its own. You can test the gym and its scoring with an answer-key program before any AI model uses it. You can check HarborRL's batches before spending money on GPUs. And when a score looks wrong, you know where to look: the job, the run, or the training data.</p></div></section>
 
   <aside class="source-note"><strong>Where this comes from:</strong> <a href="https://docs.harborframework.com/core-concepts/tasks/overview">Harbor task overview</a>, <a href="https://docs.harborframework.com/tasks/environment">Harbor environments</a>, <a href="https://docs.harborframework.com/core-concepts/tasks/multi-step">Harbor multi-step tasks</a>, <a href="https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/recipes/mcp-tools">Harbor MCP recipe</a>, and <a href="https://github.com/datamllab/HarborRL">HarborRL</a>. The order of the steps matches the records from the real runs in Parts 1 and 3.</aside>
 

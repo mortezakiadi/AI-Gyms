@@ -47,11 +47,11 @@
       <p>We picked it because it's small and we know exactly what the right fix looks like, so every try can be checked. Everything we build around it is for a different question: <em>can an AI agent do this kind of work on its own, reliably, and can we make it better at it?</em> Answering that is what needs the machinery.</p>
       <p>Each piece is there because that question needs it:</p>
       <ul>
-        <li><strong>A fresh, sealed room for every try.</strong> If leftovers from one try could leak into the next, you couldn't tell whether the agent improved or just got lucky.</li>
-        <li><strong>A grader that isn't the agent.</strong> An agent that marks its own homework will say it did well.</li>
+        <li><strong>A fresh container for every try.</strong> A container is a separate workspace on the computer. Harbor makes a new one for each try and deletes it afterwards. If leftovers from one try could reach the next, you couldn't tell whether the agent got better or just got lucky.</li>
+        <li><strong>A grader that is separate from the agent.</strong> The grader is a program that checks the finished work and gives it a score. If the agent scored its own work, it could simply say it did well.</li>
         <li><strong>A record of every action.</strong> It shows whether the agent really read the AWS page, or guessed the right answer.</li>
         <li><strong>Many tries at the same job.</strong> One good result proves very little, and training learns by comparing better tries with worse ones.</li>
-        <li><strong>A careful matcher (HarborRL).</strong> It makes sure each score is attached to the right try before anything learns from it.</li>
+        <li><strong>A program that matches scores to tries.</strong> That program is HarborRL. It checks that each score is attached to the right try before training uses it.</li>
       </ul>
     </figcaption></figure>
 
@@ -59,9 +59,9 @@
       <div class="flow-row">
         <div class="flow-box"><b>Build it once</b>The kit does the repetitive work. To add a course, you add its material and an answer key. You don't write new code.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>Run many at once</b>Every try is sealed off from the others, so they can run side by side: 4 on a laptop, or 100 at a time on a cloud service.</div>
+        <div class="flow-box"><b>Run many at once</b>Every try has its own container, so tries can run side by side: 4 on a laptop, or 100 at a time on a cloud service.</div>
         <div class="flow-arrow">&rarr;</div>
-        <div class="flow-box"><b>Score for free</b>The grader is a program. Scoring a thousand tries takes no more human time than scoring one.</div>
+        <div class="flow-box"><b>Scoring is automatic</b>The grader is a program. Scoring a thousand tries takes no more human time than scoring one.</div>
       </div>
       <div class="flow-row">
         <div class="flow-box"><b>Swap the agent</b>Harbor can run many ready-made agents on the same job, so you can compare them fairly.</div>
@@ -71,8 +71,8 @@
         <div class="flow-box"><b>Train on the same jobs</b>The tries you scored for testing are also what training learns from, so you only build the jobs once.</div>
       </div>
     </div><figcaption>
-      <p>Why it scales: the expensive work happens once, and everything after that is cheap and automatic.</p>
-      <p>The costly part is human: someone has to write the job and its answer key, and test that the grader is fair. That's a one-time cost per kind of job. After that, adding a course means adding its material. Running more tries means turning a dial. Harbor's default is 4 tries at a time on your own machine. Its documentation shows running 100 at a time on a cloud service called Daytona, and it describes running thousands in parallel. Scoring them needs no people at all.</p>
+      <p>It scales because the costly work happens once. After that, running and scoring tries is automatic.</p>
+      <p>The costly part is human: someone has to write the job and its answer key, and test that the grader is fair. That's a one-time cost per kind of job. After that, adding a course means adding its material. Running more tries means changing one setting. Harbor's default is 4 tries at a time on your own machine. Its documentation shows running 100 at a time on a cloud service called Daytona, and it describes running thousands in parallel. Scoring them needs no people at all.</p>
       <p>In this series, I only ran it on my laptop, a few tries at a time. The 100-at-a-time figure comes from Harbor's documentation. I didn't run it that way myself.</p>
     </figcaption></figure>
 
@@ -84,7 +84,7 @@
       <li><div class="note note--yellow" style="--r:.8deg"><span class="note-title">How it helps the agent</span><dl>
         <dt>It has to do the actual work</dt><dd>Because the grader checks real evidence, the agent can't score well by sounding confident.</dd>
         <dt>It picks up good habits</dt><dd>Training rewards ways of working, like reading every item before deciding. Those carry over to new courses.</dd>
-        <dt>People spend time where it counts</dt><dd>Reviewers write answer keys and spot-check results, instead of checking every single fix by hand.</dd></dl></div></li>
+        <dt>People check less by hand</dt><dd>Reviewers write answer keys and spot-check results, instead of checking every single fix by hand.</dd></dl></div></li>
     </ul>
 
     <figure class="fig"><div class="card diagram"><div class="flow-row">
@@ -204,7 +204,7 @@ while not (terminated or truncated):
         <div class="flow-arrow">&rarr;</div>
         <div class="flow-box"><b>Episode</b>One attempt at the job, called a trial</div>
         <div class="flow-arrow"></div>
-        <div class="flow-box">Many trials run side by side, each in its own sandbox.</div>
+        <div class="flow-box">Many trials run side by side, each in its own container.</div>
       </div>
       <div class="flow-row">
         <div class="flow-box"><b>Policy</b>A small table or network</div>
@@ -225,14 +225,14 @@ while not (terminated or truncated):
       <div class="card">
         <svg class="arch" viewBox="0 0 1200 700" role="img" aria-labelledby="f2-title f2-desc">
           <title id="f2-title">The components of an RL gym for agents</title>
-          <desc id="f2-desc">A task definition feeds a sandbox. Inside the sandbox, the agent and the environment run the loop, and a grader scores the result afterwards. The runner records the trial. The training bridge groups trials, and the trainer updates the policy, which goes back to the agent.</desc>
+          <desc id="f2-desc">A task definition feeds a set of containers. Inside them, the agent and the environment run the loop, and a grader scores the result afterwards. The runner records the trial. The training bridge groups trials, and the trainer updates the policy, which goes back to the agent.</desc>
           <rect class="box f-white" x="40" y="30" width="320" height="140"/>
           <text class="t" x="60" y="65">1. Task definition</text>
           <text class="s" x="60" y="95">what the job is: instruction,</text>
           <text class="s" x="60" y="118">environment, grader rules,</text>
           <text class="s" x="60" y="141">a known-good solution</text>
           <rect class="group dashed" x="420" y="30" width="740" height="420"/>
-          <text class="gt" x="440" y="65">One trial = one episode, in its own sandbox</text>
+          <text class="gt" x="440" y="65">One trial is one episode, run in its own containers</text>
           <rect class="box f-yellow" x="450" y="95" width="290" height="150"/>
           <text class="t" x="470" y="130">2. Agent</text>
           <text class="s" x="470" y="160">a model plus the program</text>
@@ -242,7 +242,7 @@ while not (terminated or truncated):
           <text class="t" x="860" y="130">3. Environment</text>
           <text class="s" x="860" y="160">the MCP gym: data, tools,</text>
           <text class="s" x="860" y="183">saved state, a log of</text>
-          <text class="s" x="860" y="206">every action, a clean reset</text>
+          <text class="s" x="860" y="206">every action. Fresh each trial.</text>
           <path class="wire" d="M742 140 H837"/>
           <text class="lbl" x="790" y="128" text-anchor="middle">action</text>
           <path class="wire ink" d="M838 200 H743"/>
@@ -257,7 +257,7 @@ while not (terminated or truncated):
           <path class="wire" d="M362 100 H447"/>
           <rect class="box f-blue" x="40" y="250" width="320" height="175"/>
           <text class="t" x="60" y="285">5. Runner</text>
-          <text class="s" x="60" y="315">builds the sandbox, runs the</text>
+          <text class="s" x="60" y="315">starts the containers, runs the</text>
           <text class="s" x="60" y="338">agent, then the grader;</text>
           <text class="s" x="60" y="361">records the trajectory and</text>
           <text class="s" x="60" y="384">reward; runs many in parallel</text>
@@ -270,9 +270,9 @@ while not (terminated or truncated):
           <text class="s" x="60" y="631">and says which did better than the rest</text>
           <rect class="box dashed" x="640" y="520" width="520" height="160"/>
           <text class="t" x="660" y="555">7. Trainer</text>
-          <text class="s" x="660" y="585">nudges the policy toward the better</text>
-          <text class="s" x="660" y="608">attempts and away from the worse ones,</text>
-          <text class="s" x="660" y="631">then hands the new policy to the agent</text>
+          <text class="s" x="660" y="585">changes the model's weights so better</text>
+          <text class="s" x="660" y="608">attempts become more likely and worse</text>
+          <text class="s" x="660" y="631">ones less likely, then hands it back</text>
           <path class="wire" d="M200 427 V517"/>
           <text class="lbl" x="215" y="480">many trials</text>
           <path class="wire dashed" d="M562 600 H637"/>
@@ -287,7 +287,7 @@ while not (terminated or truncated):
           <li><strong>Agent.</strong> Does the work. It is a model plus the program that feeds it observations and turns its replies into actions. The model's weights are the policy.</li>
           <li><strong>Environment.</strong> The world the agent acts in. Here it is an MCP server, the <strong>MCP gym</strong>. It holds the data, offers the actions as tools, saves what the agent submits, logs every call, and starts fresh for each trial.</li>
           <li><strong>Grader.</strong> Turns finished work into a number. It runs only after the agent stops, and it reads the evidence the environment saved. In Harbor it is called the verifier.</li>
-          <li><strong>Runner.</strong> Runs the whole trial: builds the sandbox, starts the agent, enforces time limits, runs the grader, and records the trajectory and the reward. Running many trials together is a job. Here the runner is <strong>Harbor</strong>.</li>
+          <li><strong>Runner.</strong> Runs the whole trial: starts the containers, starts the agent, enforces time limits, runs the grader, and records the trajectory and the reward. Harbor calls a group of trials run together a <strong>job</strong>. Here the runner is <strong>Harbor</strong>.</li>
           <li><strong>Training bridge.</strong> Prepares graded trials for training. It checks that each reward belongs to the right trial, groups several attempts at the same task, and works out which ones did better than average. Here it is <strong>HarborRL</strong>.</li>
           <li><strong>Trainer.</strong> Changes the model's weights using the bridge's output, so the next policy does more of what worked. It needs a model server and GPUs. This series describes it but doesn't run it.</li>
         </ol>
@@ -299,9 +299,9 @@ while not (terminated or truncated):
     <div class="chapter-head"><span class="chapter-num">05</span><h2 id="why-h">Why the parts are kept apart</h2></div>
     <ul class="owners">
       <li><div class="note note--green" style="--r:-1deg"><span class="note-title">The agent can't grade itself</span><dl><dd>The grader runs after the agent stops, and the agent never sees the grading rules. If it could read them, it could learn to satisfy the checks instead of doing the job.</dd></dl></div></li>
-      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">The environment owns the evidence</span><dl><dd>Only the environment writes the saved work and the log of actions. So the grader marks what the agent actually did, rather than the agent's own account of it.</dd></dl></div></li>
-      <li><div class="note note--yellow" style="--r:.6deg"><span class="note-title">Every trial starts the same</span><dl><dd>Each trial gets a fresh sandbox and a clean environment. So if two scores differ, it's because the agent behaved differently, and leftovers from an earlier run can't be the cause.</dd></dl></div></li>
-      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Attempts are compared, not judged alone</span><dl><dd>A score of 0.6 means little by itself. Next to a 1.0 and a 0.0 on the same task, it says "better than average, but not the best". That comparison is what the trainer learns from.</dd></dl></div></li>
+      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">The environment owns the evidence</span><dl><dd>Only the environment writes the saved work and the log of actions. So the grader marks what the agent actually did. It never relies on the agent's own description of its work.</dd></dl></div></li>
+      <li><div class="note note--yellow" style="--r:.6deg"><span class="note-title">Every trial starts the same</span><dl><dd>Each trial gets fresh containers and a fresh copy of the gym. So if two scores differ, it's because the agent behaved differently, and leftovers from an earlier run can't be the cause.</dd></dl></div></li>
+      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Each attempt is compared with the others</span><dl><dd>A score of 0.6 means little by itself. Next to a 1.0 and a 0.0 on the same task, it says "better than average, but not the best". That comparison is what the trainer learns from.</dd></dl></div></li>
     </ul>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
       <div class="flow-box"><b>Group of attempts</b>Same task, several tries: rewards 1.0, 0.6 and 0.0</div>
@@ -317,91 +317,113 @@ while not (terminated or truncated):
 
   <section class="wrap chapter" id="scenarios" aria-labelledby="scen-h">
     <div class="chapter-head"><span class="chapter-num">06</span><h2 id="scen-h">The same seven parts, in our certification job</h2></div>
+    <figure class="fig"><div class="card diagram">
+      <div class="flow-row">
+        <div class="flow-box"><b>What the agent gets</b>A practice course for SAA-C03, the AWS Solutions Architect Associate exam. The course has 12 items: 3 lessons, 2 labs, 2 diagrams, 4 quiz questions and 1 glossary entry. It also gets short notes on 6 real AWS help pages, with their links.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>What is wrong with it</b>5 of the 12 items tell people to give a program a permanent AWS password, called an access key. AWS now says to give the program an IAM role instead, which hands it short-lived passwords. Nobody tells the agent which 5 items are wrong.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>What the agent must do</b>Find the 5 wrong items, fix them, and leave the other 7 alone. In Part 3 the job is split into 4 rounds: find the wrong items, fix the lessons, fix the quiz questions, and check that everything is ready to publish.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box"><b>Who does the job for now</b>I haven't connected a real AI model yet. Instead, I wrote three small test programs that do the job the way an agent would.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>The three test programs</b>The careful program makes all the right fixes, which I wrote into it. The hasty program finds all 5 items, but its fixes are sloppy and it also changes a correct item. The careless program finds only 2 of the 5 and repeats the old advice.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>Why they exist</b>They let me test the grader before a model ever uses it. A fair grader should give the careful program full marks, the hasty one part marks, and the careless one nothing. It did: their rewards were 1.0, 0.60 and 0.</div>
+      </div>
+    </div><figcaption>
+      <p>First, the job itself, in plain terms.</p>
+      <p>Everything in the diagram below is about this one job. When the diagram says "the careful program", it means the first of the three test programs described here.</p>
+    </figcaption></figure>
     <figure class="fig">
       <div class="card">
-        <svg class="arch" viewBox="0 0 1200 720" role="img" aria-labelledby="s6-title s6-desc">
+        <svg class="arch" viewBox="0 0 1200 730" role="img" aria-labelledby="s6-title s6-desc">
           <title id="s6-title">The seven parts, filled in for the certification job</title>
-          <desc id="s6-desc">The job: refresh the SAA-C03 Domain 1 practice content. The reviewer: three scripts, careful, hasty and careless. The certification gym: 12 course items, 6 AWS pages and 10 tools. The checklist: 100 points and 4 deal-breakers, which scored the tries 1.0, 0.60 and 0. Harbor runs each try in a sealed room. HarborRL grouped the three tries and worked out advantages of plus 0.47, plus 0.07 and minus 0.53. The trainer has not run yet.</desc>
+          <desc id="s6-desc">The job is to fix a practice course for the SAA-C03 exam, where 5 of its 12 items give old, unsafe advice. Three test programs play the agent for now. The gym holds the course and AWS pages, gives the agent its tools, and logs every request. The checklist scored our three tries 1.0, 0.60 and 0. Harbor starts fresh containers for every try and runs the job in four rounds. HarborRL compared the three rewards with their average. The trainer has not run yet.</desc>
 
-          <rect class="box f-white" x="40" y="30" width="320" height="180"/>
-          <text class="t" x="60" y="65">1. The job</text>
-          <text class="s" x="60" y="95">Refresh the SAA-C03 Domain 1</text>
-          <text class="s" x="60" y="118">practice content: 4 steps,</text>
-          <text class="s" x="60" y="141">12 course items, an answer key</text>
-          <g class="pill"><rect x="60" y="160" width="128" height="28" rx="14"/><text x="124" y="179">Parts 1, 3, 4</text></g>
+          <rect class="box f-white" x="40" y="25" width="320" height="215"/>
+          <text class="t" x="60" y="60">1. The job</text>
+          <text class="s" x="60" y="90">Fix a practice course for the</text>
+          <text class="s" x="60" y="113">SAA-C03 exam. 5 of its 12 items</text>
+          <text class="s" x="60" y="136">still teach the old, unsafe way.</text>
+          <text class="s" x="60" y="159">The agent has to find and fix them.</text>
+          <g class="pill"><rect x="60" y="190" width="128" height="28" rx="14"/><text x="124" y="209">Parts 1, 3, 4</text></g>
 
-          <rect class="group dashed" x="420" y="30" width="740" height="430"/>
-          <text class="gt" x="440" y="65">One try, in its own sealed room</text>
+          <rect class="group dashed" x="420" y="25" width="740" height="445"/>
+          <text class="gt" x="440" y="60">One try, run in its own containers</text>
 
-          <rect class="box f-yellow" x="450" y="90" width="290" height="175"/>
-          <text class="t" x="470" y="125">2. The reviewer</text>
-          <text class="s" x="470" y="155">Three scripts so far: careful,</text>
-          <text class="s" x="470" y="178">hasty and careless.</text>
-          <text class="s" x="470" y="201">An AI model takes over later.</text>
-          <g class="pill"><rect x="470" y="220" width="104" height="28" rx="14"/><text x="522" y="239">Parts 3, 5</text></g>
+          <rect class="box f-yellow" x="450" y="85" width="290" height="185"/>
+          <text class="t" x="470" y="120">2. The agent</text>
+          <text class="s" x="470" y="150">For now, the three test programs</text>
+          <text class="s" x="470" y="173">take turns as the agent. Later,</text>
+          <text class="s" x="470" y="196">a real AI model takes their</text>
+          <text class="s" x="470" y="219">place.</text>
+          <g class="pill"><rect x="470" y="232" width="104" height="28" rx="14"/><text x="522" y="251">Parts 3, 5</text></g>
 
-          <rect class="box f-green" x="840" y="90" width="290" height="175"/>
-          <text class="t" x="860" y="125">3. Certification gym</text>
-          <text class="s" x="860" y="155">12 course items, 6 AWS pages,</text>
-          <text class="s" x="860" y="178">10 tools, the saved work,</text>
-          <text class="s" x="860" y="201">and a log of every action</text>
-          <g class="pill"><rect x="860" y="220" width="128" height="28" rx="14"/><text x="924" y="239">Parts 1, 3, 4</text></g>
+          <rect class="box f-green" x="840" y="85" width="290" height="185"/>
+          <text class="t" x="860" y="120">3. The gym</text>
+          <text class="s" x="860" y="150">It holds the course and the AWS</text>
+          <text class="s" x="860" y="173">pages, gives the agent its tools,</text>
+          <text class="s" x="860" y="196">saves what the agent hands in,</text>
+          <text class="s" x="860" y="219">and logs every request.</text>
+          <g class="pill"><rect x="860" y="232" width="128" height="28" rx="14"/><text x="924" y="251">Parts 1, 3, 4</text></g>
 
           <path class="wire" d="M742 140 H837"/>
-          <text class="lbl" x="790" y="128" text-anchor="middle">open, submit</text>
-          <path class="wire ink" d="M838 215 H743"/>
-          <text class="lbl" x="790" y="243" text-anchor="middle">what it sees</text>
+          <text class="lbl" x="790" y="128" text-anchor="middle">tool calls</text>
+          <path class="wire ink" d="M838 205 H743"/>
+          <text class="lbl" x="790" y="233" text-anchor="middle">replies</text>
 
-          <rect class="box f-orange" x="640" y="300" width="320" height="140"/>
-          <text class="t" x="660" y="335">4. The checklist</text>
-          <text class="s" x="660" y="363">100 points, 4 deal-breakers.</text>
-          <text class="s" x="660" y="386">Scored the tries 1.0, 0.60, 0</text>
-          <g class="pill"><rect x="660" y="400" width="104" height="28" rx="14"/><text x="712" y="419">Parts 3, 5</text></g>
-          <path class="wire" d="M985 267 L 915 297"/>
-          <text class="lbl" x="992" y="290">saved work + log</text>
+          <rect class="box f-orange" x="640" y="305" width="320" height="145"/>
+          <text class="t" x="660" y="340">4. The checklist</text>
+          <text class="s" x="660" y="368">It gives each try up to 100 points.</text>
+          <text class="s" x="660" y="391">The rewards were 1.0, 0.60 and 0.</text>
+          <g class="pill"><rect x="660" y="407" width="104" height="28" rx="14"/><text x="712" y="426">Parts 3, 5</text></g>
+          <path class="wire" d="M985 272 L 915 302"/>
+          <text class="lbl" x="990" y="296">what it handed in</text>
 
-          <rect class="box f-blue" x="40" y="250" width="320" height="190"/>
-          <text class="t" x="60" y="285">5. Harbor</text>
-          <text class="s" x="60" y="315">A sealed room for every try.</text>
-          <text class="s" x="60" y="338">Runs the 4 steps in order,</text>
-          <text class="s" x="60" y="361">and stops early if one fails.</text>
-          <text class="s" x="60" y="384">Records every score.</text>
-          <g class="pill"><rect x="60" y="398" width="128" height="28" rx="14"/><text x="124" y="417">Parts 1, 3, 5</text></g>
-          <path class="wire ink" d="M638 370 H363"/>
-          <text class="lbl" x="500" y="358" text-anchor="middle">scores 1.0 · 0.60 · 0</text>
+          <rect class="box f-blue" x="40" y="260" width="320" height="200"/>
+          <text class="t" x="60" y="295">5. Harbor</text>
+          <text class="s" x="60" y="325">It starts fresh containers for</text>
+          <text class="s" x="60" y="348">every try. It runs the 4 rounds</text>
+          <text class="s" x="60" y="371">in order, and it stops early</text>
+          <text class="s" x="60" y="394">if a round isn't done right.</text>
+          <g class="pill"><rect x="60" y="414" width="128" height="28" rx="14"/><text x="124" y="433">Parts 1, 3, 5</text></g>
+          <path class="wire ink" d="M638 380 H363"/>
+          <text class="lbl" x="500" y="368" text-anchor="middle">scores 1.0 · 0.60 · 0</text>
           <path class="wire" d="M362 100 H447"/>
-          
-          <rect class="box f-pink" x="40" y="520" width="520" height="175"/>
-          <text class="t" x="60" y="555">6. HarborRL</text>
-          <text class="s" x="60" y="585">Grouped the 3 tries. Average score: 0.53.</text>
-          <text class="s" x="60" y="608">Advantages: +0.47 careful, +0.07 hasty, −0.53 careless.</text>
-          <text class="s" x="60" y="631">Tokens are placeholders until a real model runs.</text>
-          <g class="pill"><rect x="60" y="648" width="104" height="28" rx="14"/><text x="112" y="667">Parts 2, 5</text></g>
-          <path class="wire" d="M200 442 V517"/>
-          <text class="lbl" x="215" y="485">3 tries</text>
 
-          <rect class="box dashed" x="640" y="520" width="520" height="175"/>
-          <text class="t" x="660" y="555">7. Trainer · not run yet</text>
-          <text class="s" x="660" y="585">Would push the model toward the careful try</text>
-          <text class="s" x="660" y="608">and away from the careless one.</text>
-          <text class="s" x="660" y="631">Needs a real AI model and GPUs.</text>
-          <g class="pill pill-off"><rect x="660" y="648" width="84" height="28" rx="14"/><text x="702" y="667">Not run</text></g>
-          <path class="wire dashed" d="M562 607 H637"/>
-          <path class="wire dashed" d="M1100 518 V 480 H 595 V 268"/>
-          <text class="lbl" x="1090" y="503" text-anchor="end">a better model for the next round</text>
+          <rect class="box f-pink" x="40" y="530" width="520" height="180"/>
+          <text class="t" x="60" y="565">6. HarborRL</text>
+          <text class="s" x="60" y="595">It took the 3 rewards and worked out their average, 0.53.</text>
+          <text class="s" x="60" y="618">Careful was 0.47 above it, hasty 0.07 above, careless 0.53</text>
+          <text class="s" x="60" y="641">below. No model wrote any text, so there is none to train on.</text>
+          <g class="pill"><rect x="60" y="662" width="104" height="28" rx="14"/><text x="112" y="681">Parts 2, 5</text></g>
+          <path class="wire" d="M200 462 V527"/>
+          <text class="lbl" x="215" y="500">3 tries</text>
+
+          <rect class="box dashed" x="640" y="530" width="520" height="180"/>
+          <text class="t" x="660" y="565">7. Trainer · hasn't run yet</text>
+          <text class="s" x="660" y="595">It would change the model so work like the careful</text>
+          <text class="s" x="660" y="618">program's becomes more likely, and work like the</text>
+          <text class="s" x="660" y="641">careless one's less likely. It needs a model and GPUs.</text>
+          <g class="pill pill-off"><rect x="660" y="662" width="110" height="28" rx="14"/><text x="715" y="681">Hasn't run</text></g>
+          <path class="wire dashed" d="M562 620 H637"/>
+          <path class="wire dashed" d="M1100 528 V 490 H 595 V 272"/>
+          <text class="lbl" x="1090" y="513" text-anchor="end">a better model for the next round</text>
         </svg>
       </div>
-      <div class="legend"><span>ran in this series</span><span class="not-run">described, not run</span></div>
+      <div class="legend"><span>ran in this series</span><span class="not-run">explained here, but not run</span></div>
       <figcaption>
         <p>This is the diagram from section 04, filled in with our actual job.</p>
-        <p>Each box shows what that part really is in the certification work. The dark tag says which part of the series covers it.</p>
+        <p>Each box says what that part is in the certification work. The dark tag under it says which parts of this series cover it.</p>
         <ul>
-          <li><strong>Part 1</strong> builds a tiny version of boxes 1, 3 and 5: one broken question, five tools, one try.</li>
-          <li><strong>Part 2</strong> shows box 6 using HarborRL's own small demo.</li>
-          <li><strong>Part 3</strong> builds the full job, gym and Harbor run for the 12-item course.</li>
-          <li><strong>Part 4</strong> shows the kit that makes boxes 1 and 3 from plain files.</li>
-          <li><strong>Part 5</strong> fills in boxes 2, 4 and 6 with real runs and real scores.</li>
-          <li><strong>Box 7</strong> hasn't run. It's the step that actually changes the model.</li>
+          <li>Part 1 builds a tiny version of the job, the gym and the Harbor run. It uses one broken question and five tools, and Harbor runs it once.</li>
+          <li>Part 2 shows what HarborRL does, using HarborRL's own small demo.</li>
+          <li>Part 3 builds the full course and runs it through Harbor in its four rounds.</li>
+          <li>Part 4 shows the kit that builds the job and the gym from plain files.</li>
+          <li>Part 5 runs the three test programs, scores them with the checklist, and gives the results to HarborRL.</li>
+          <li>The trainer in box 7 hasn't run. It's the part that actually changes the model.</li>
         </ul>
       </figcaption>
     </figure>
@@ -411,6 +433,7 @@ while not (terminated or truncated):
     <div class="chapter-head"><span class="chapter-num">07</span><h2 id="words-h">The words, in one place</h2></div>
     <figure class="fig"><div class="card diagram"><dl class="glossary">
       <dt>Agent</dt><dd>The learner that acts. Here, a model plus the program that runs it.</dd>
+      <dt>Container</dt><dd>A separate workspace on the computer. Harbor makes fresh ones for each try and deletes them afterwards.</dd>
       <dt>Policy</dt><dd>How the agent decides what to do from what it sees. For a model, its weights.</dd>
       <dt>Environment</dt><dd>The world the agent acts in. Here, the MCP gym.</dd>
       <dt>MCP</dt><dd>Model Context Protocol: a standard way for a model to discover and call tools.</dd>

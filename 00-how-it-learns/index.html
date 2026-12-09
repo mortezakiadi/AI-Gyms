@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the Agent Learns: GRPO | RL Gyms</title>
-<meta name="description" content="GRPO in plain words: try the same task several times, score every try, compare each one to the group average, and nudge the model toward the better tries. Plus where the MCP gym, Harbor and HarborRL fit.">
+<meta name="description" content="GRPO in plain words: try the same task several times, score every try, compare each one to the group average, and change the model so the better tries become more likely. Plus where the MCP gym, Harbor and HarborRL fit.">
 <meta property="og:title" content="How the Agent Learns: GRPO">
-<meta property="og:description" content="Try several times, score every try, compare to the group, nudge the model. Where the MCP gym, Harbor and HarborRL fit.">
+<meta property="og:description" content="Try several times, score every try, compare each try to the group, then change the model. Where the MCP gym, Harbor and HarborRL fit.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F5F7F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,17 +35,17 @@
   <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>Give the model the same job several times. Score every try. Then tell it: "do more of what you did in the tries that beat the average, and less of what you did in the ones that didn't." Repeat that thousands of times. That's GRPO.</p></div></section>
 
   <section class="wrap chapter" id="idea" aria-labelledby="idea-h">
-    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="idea-h">The idea, with a classroom</h2></div>
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="idea-h">The idea, with a small example</h2></div>
     <figure class="fig"><div class="card diagram"><div class="flow-row">
-      <div class="flow-box"><b>Same homework, four times</b>A student writes four different answers to the same essay question.</div>
+      <div class="flow-box"><b>Same job, four tries</b>The model does the same job four times. Each try comes out a little different, because the model picks its words with some chance involved.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>The teacher marks each one</b>Scores: 9, 7, 6 and 2 out of 10. The average is 6.</div>
+      <div class="flow-box"><b>The grader scores each try</b>The scores are 0.9, 0.7, 0.6 and 0.2, out of 1. The average is 0.6.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>Compare to the average</b>The 9 was better than usual. The 2 was worse. The 7 and 6 were about normal.</div>
+      <div class="flow-box"><b>Compare each try to the average</b>The 0.9 try was better than average. The 0.2 try was worse. The 0.7 and 0.6 tries were close to average.</div>
     </div></div><figcaption>
-      <p>The student doesn't learn from "you got a 7". They learn from "this one was better than your usual".</p>
-      <p>GRPO is built on that comparison. The name stands for <strong>Group Relative Policy Optimization</strong>. Put simply, it improves the model's habits (its <em>policy</em>) by comparing each try to the rest of its <em>group</em>. A team at DeepSeek introduced it in 2024.</p>
-      <p>Why compare instead of just using the score? Some jobs are hard and some are easy. A 6 on a hard job might be great, and a 6 on an easy job might be poor. Comparing tries at the <em>same</em> job takes that out of the picture.</p>
+      <p>The model learns from the gap between each try's score and the average.</p>
+      <p>GRPO is built on that comparison. The name stands for <strong>Group Relative Policy Optimization</strong>. It changes the model's way of deciding, which is called its <em>policy</em>. It does that by comparing each try with the other tries in its <em>group</em>. A team at DeepSeek introduced it in 2024.</p>
+      <p>Why compare instead of just using the score? Some jobs are hard and some are easy. A score of 0.6 on a hard job might be great, and 0.6 on an easy job might be poor. Comparing tries at the <em>same</em> job takes that out of the picture.</p>
       <p>GRPO is a variation of an older method called PPO. PPO trains a second model just to guess what score to expect, so it has something to compare against. GRPO skips that second model and uses the group's average instead. That's simpler, and it saves a lot of memory.</p>
     </figcaption></figure>
   </section>
@@ -60,8 +60,8 @@
       <div class="flow-box"><b>Training shifts the odds</b>Tokens from a good try become a bit more likely. Tokens from a bad try become a bit less likely.</div>
     </div></div><figcaption>
       <p>"Learning" here just means changing those odds.</p>
-      <p>When the agent calls a tool or writes a lesson, the model is choosing one token after another. The training step looks back at every token in a try. If the try beat its group, each of those tokens gets a small push to be more likely next time. If it fell behind, each gets a small push the other way.</p>
-      <p>There's a speed limit on this. Once a token's odds have moved about 20% from where they started this round, the update stops pushing them any further. That stops one lucky try from swinging the model wildly. (The technical name for this limit is <em>clipping</em>, and 20% is HarborRL's default.)</p>
+      <p>When the agent calls a tool or writes a lesson, the model is choosing one token after another. The training step looks back at every token in a try. If the try beat its group, each of those tokens becomes a little more likely next time. If it fell behind, each becomes a little less likely.</p>
+      <p>There is a limit on how much one round can change. Once a token's odds have moved about 20% from where they started this round, the update stops changing them. That way, one lucky try can't change the model too much. (The technical name for this limit is <em>clipping</em>, and 20% is HarborRL's default.)</p>
     </figcaption></figure>
   </section>
 
@@ -71,13 +71,13 @@
       <div class="card">
         <svg class="arch" viewBox="0 0 1200 760" role="img" aria-labelledby="g-title g-desc">
           <title id="g-title">One round of GRPO, with the owner of each step</title>
-          <desc id="g-desc">Step one, pick a task, owned by the certgym kit and Harbor. Step two, the current model tries it four times; each try is a Harbor trial where the agent uses the MCP gym, and a model server records the model's tokens. Step three, Harbor's grader scores each try. Step four, HarborRL compares each score to the group average. Step five, a trainer on GPUs nudges the model. Step six, the new model starts the next round.</desc>
+          <desc id="g-desc">Step one, pick a task, owned by the certgym kit and Harbor. Step two, the current model tries it four times; each try is a Harbor trial where the agent uses the MCP gym, and a model server records the model's tokens. Step three, Harbor's grader scores each try. Step four, HarborRL compares each score to the group average. Step five, a trainer on GPUs changes the model. Step six, the new model starts the next round.</desc>
 
           <rect class="box f-white" x="30" y="40" width="300" height="200"/>
           <g class="num"><circle cx="58" cy="72" r="15"/><text x="58" y="72">1</text></g>
           <text class="t" x="85" y="80">Pick a task</text>
-          <text class="s" x="55" y="120">One job from the pile, such as</text>
-          <text class="s" x="55" y="143">"refresh the Domain 1 content"</text>
+          <text class="s" x="55" y="120">One job from the list, such as</text>
+          <text class="s" x="55" y="143">fixing the SAA-C03 course</text>
           <rect x="55" y="170" width="250" height="44" class="f-green" stroke="#1F2A4D" stroke-width="1.5"/>
           <text class="s" x="70" y="198" style="fill:#1F2A4D">certgym kit + Harbor task</text>
 
@@ -91,7 +91,7 @@
             <rect x="417" y="155" width="62" height="42" class="f-yellow" stroke="#1F2A4D" stroke-width="1.5"/><text class="s" x="448" y="182" text-anchor="middle" style="fill:#1F2A4D">agent</text>
             <rect x="499" y="155" width="84" height="42" class="f-green" stroke="#1F2A4D" stroke-width="1.5"/><text class="s" x="541" y="182" text-anchor="middle" style="fill:#1F2A4D">MCP gym</text>
             <path d="M481 176 H497" stroke="#C42E2E" stroke-width="2.6"/>
-            <text class="s" x="420" y="235">its own clean room</text>
+            <text class="s" x="420" y="235">in its own containers</text>
           </g>
           <g>
             <rect x="610" y="110" width="190" height="150" class="f-blue" stroke="#1F2A4D" stroke-width="2"/>
@@ -99,7 +99,7 @@
             <rect x="622" y="155" width="62" height="42" class="f-yellow" stroke="#1F2A4D" stroke-width="1.5"/><text class="s" x="653" y="182" text-anchor="middle" style="fill:#1F2A4D">agent</text>
             <rect x="704" y="155" width="84" height="42" class="f-green" stroke="#1F2A4D" stroke-width="1.5"/><text class="s" x="746" y="182" text-anchor="middle" style="fill:#1F2A4D">MCP gym</text>
             <path d="M686 176 H702" stroke="#C42E2E" stroke-width="2.6"/>
-            <text class="s" x="625" y="235">its own clean room</text>
+            <text class="s" x="625" y="235">in its own containers</text>
           </g>
           <text class="gt" x="600" y="300" text-anchor="middle">... Try C, Try D</text>
           <rect x="405" y="325" width="395" height="44" class="f-blue" stroke="#1F2A4D" stroke-width="1.5"/>
@@ -125,7 +125,7 @@
 
           <rect class="box dashed" x="450" y="540" width="300" height="200"/>
           <g class="num"><circle cx="478" cy="572" r="15"/><text x="478" y="572">5</text></g>
-          <text class="t" x="505" y="580">Nudge the model</text>
+          <text class="t" x="505" y="580">Change the model</text>
           <text class="s" x="475" y="620">Good tries' tokens get likelier,</text>
           <text class="s" x="475" y="643">bad tries' tokens less likely</text>
           <rect x="475" y="670" width="250" height="44" class="f-orange" stroke="#1F2A4D" stroke-width="1.5"/>
@@ -149,15 +149,15 @@
           <text class="lbl" x="600" y="520" text-anchor="middle">model server records every token the model writes</text>
         </svg>
       </div>
-      <div class="legend"><span>ran in this series</span><span class="not-run">described, not run</span></div>
+      <div class="legend"><span>ran in this series</span><span class="not-run">explained here, but not run</span></div>
       <figcaption>
         <p>Six steps make one round. Training is this round, repeated many times.</p>
         <ol class="steps-list">
           <li><strong>Pick a task.</strong> A task is one job written down in a standard format: the instructions, the starting material, and how it will be scored. Our <strong>certgym kit</strong> writes it, and <strong>Harbor</strong> reads it.</li>
-          <li><strong>Try it several times.</strong> The current model gets the same job, say, four times. <strong>Harbor</strong> gives each try its own clean set of containers, so the tries can't see or affect each other. Inside each one, the agent works through the <strong>MCP gym</strong>, which holds the material and writes down every action. At the same time, the <strong>model server</strong> (the program that runs the model) records every token the model writes and how likely each one was.</li>
+          <li><strong>Try it several times.</strong> The current model gets the same job, say, four times. <strong>Harbor</strong> gives each try its own fresh set of containers, so the tries can't see or affect each other. Inside each one, the agent works through the <strong>MCP gym</strong>, which holds the material and writes down every action. At the same time, the <strong>model server</strong> (the program that runs the model) records every token the model writes and how likely each one was.</li>
           <li><strong>Score every try.</strong> When a try ends, <strong>Harbor's grader</strong> reads what the agent handed in and gives a score between 0 and 1.</li>
           <li><strong>Compare to the group.</strong> <strong>HarborRL</strong> collects the four tries and checks that each score belongs to the right try. Then it takes away the group's average from each score. What's left is called the <strong>advantage</strong>: positive means "better than usual", negative means "worse".</li>
-          <li><strong>Nudge the model.</strong> A <strong>trainer</strong> running on GPUs goes through every token of every try. It makes good tries' tokens a little more likely and bad tries' tokens a little less likely, within the 20% speed limit.</li>
+          <li><strong>Change the model.</strong> A <strong>trainer</strong> running on GPUs goes through every token of every try. It makes good tries' tokens a little more likely and bad tries' tokens a little less likely, within the 20% limit.</li>
           <li><strong>New model.</strong> The model server loads the slightly changed model, and the next round starts with it.</li>
         </ol>
       </figcaption>
@@ -165,12 +165,12 @@
   </section>
 
   <section class="wrap chapter" aria-labelledby="who-h">
-    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="who-h">The three tools in one sentence each</h2></div>
+    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="who-h">What each program does</h2></div>
     <ul class="owners">
-      <li><div class="note note--green" style="--r:-1deg"><span class="note-title">The MCP gym</span><dl><dd>The job itself. It's where the agent reads material and hands in work, and it keeps an honest record of everything the agent did. It's in step 2.</dd></dl></div></li>
-      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">Harbor</span><dl><dd>The exam supervisor. It sets up a clean room for each try, lets the agent work, then has the work graded. It's in steps 1, 2 and 3.</dd></dl></div></li>
-      <li><div class="note note--pink" style="--r:.6deg"><span class="note-title">HarborRL</span><dl><dd>The coach's assistant. It gathers the graded tries, makes sure nothing got mixed up, and works out which tries beat the average. It's in step 4, and it hands its results to the trainer in step 5.</dd></dl></div></li>
-      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Model server and trainer</span><dl><dd>The model's brain and the person who adjusts it. One runs the model and records its tokens. The other changes the model using HarborRL's results. They're in steps 2, 5 and 6.</dd></dl></div></li>
+      <li><div class="note note--green" style="--r:-1deg"><span class="note-title">The MCP gym</span><dl><dd>A program that holds the job. It offers the agent a few tools. A tool is a function the agent can call, such as opening one course item or handing in its work. The gym writes down every tool call. It's in step 2.</dd></dl></div></li>
+      <li><div class="note note--blue" style="--r:.8deg"><span class="note-title">Harbor</span><dl><dd>The program that runs each try. It starts fresh containers, starts the agent, and runs the grader on the finished work. It's in steps 1, 2 and 3.</dd></dl></div></li>
+      <li><div class="note note--pink" style="--r:.6deg"><span class="note-title">HarborRL</span><dl><dd>A program that gets graded tries ready for training. It checks that each score belongs to the right try, and works out which tries beat the average. It's in step 4, and it passes its results to the trainer in step 5.</dd></dl></div></li>
+      <li><div class="note note--orange" style="--r:-.7deg"><span class="note-title">Model server and trainer</span><dl><dd>Two programs that run on GPUs. The model server runs the model and records every token it writes. The trainer changes the model using HarborRL's results. They're in steps 2, 5 and 6.</dd></dl></div></li>
     </ul>
   </section>
 
@@ -186,9 +186,10 @@
       </div>
       <div class="arrow-down">group average: 0.53</div>
     </div><figcaption>
-      <p>In Part 5, we ran three tries at the same certification job through Harbor, and handed them to HarborRL. These are its real numbers.</p>
-      <p>The careful try did everything right and scored 1.00. The hasty try found the right problems but cut corners, and scored 0.60. The careless try missed things and repeated the bad advice, so it scored 0. The average is 0.53.</p>
-      <p>Take the average away from each score and you get the advantages. A trainer would push the model hard toward the careful try, barely at all toward the hasty one, and firmly away from the careless one. Notice the hasty try still gets a small positive push. It was better than the group, even though it wasn't great.</p>
+      <p>In Part 5, three test programs did the same certification job through Harbor, and HarborRL compared them. These are its real numbers.</p>
+      <p>I wrote the three test programs to do the job in place of an AI model, so I could check the grader. The job is to find and fix the 5 wrong items in a 12-item practice course.</p>
+      <p>The careful program makes all the right fixes, which I wrote into it, and scored 1.00. The hasty program found all 5 wrong items but made sloppy fixes, and scored 0.60. The careless program found only 2 of them and repeated the old advice, so it scored 0. The average is 0.53.</p>
+      <p>Take the average away from each score and you get the advantages. A trainer would make work like the careful try much more likely, and work like the careless try less likely. Work like the hasty try would become only slightly more likely. It still comes out positive because it beat the group average, even though it wasn't great.</p>
     </figcaption></figure>
   </section>
 
@@ -199,11 +200,11 @@
       <div class="flow-arrow">vs.</div>
       <div class="flow-box"><b>HarborRL's version</b>Just score minus average, with no dividing. No pull back toward the start. Keep the 20% speed limit.</div>
       <div class="flow-arrow">&rarr;</div>
-      <div class="flow-box"><b>Why that's normal</b>Several later studies found both extras unnecessary, or even unhelpful. Many tools now leave them out by default.</div>
+      <div class="flow-box"><b>Why that is common</b>Several later studies found both extras unnecessary, or even unhelpful. Many tools now leave them out by default.</div>
     </div></div><figcaption>
-      <p>GRPO has a few flavours. I read HarborRL's code to see exactly which one it uses.</p>
+      <p>GRPO has a few versions. I read HarborRL's code to see exactly which one it uses.</p>
       <p>At the version used here, HarborRL works out the advantage as the score minus the group average, with no other adjustment. Every token in a try gets the same advantage. Each try counts equally, whether it's long or short. The update has the 20% limit, and it has no extra term pulling the model back toward its starting version.</p>
-      <p>The original paper did divide by the spread and did include that pull-back. Hugging Face's widely used GRPO trainer explains why many people now drop the pull-back. They also offer turning off the dividing, which one study found makes the model favour easy questions. So HarborRL's choice isn't unusual. It's just one of the common variants.</p>
+      <p>The original paper did divide by the spread and did include that pull-back. Hugging Face's widely used GRPO trainer explains why many people now drop the pull-back. They also offer turning off the dividing, which one study found makes the model favour easy questions. So HarborRL uses one of the common versions.</p>
       <p>For a sense of scale, HarborRL's own example setup trains an 8-billion-parameter model on 8 GPUs. Four GPUs run the tries and four do the training, with groups of 2 tries per task.</p>
     </figcaption></figure>
   </section>
@@ -217,12 +218,12 @@
         <dt>Step 3</dt><dd>Harbor's grader scored them 1.00, 0.60 and 0.</dd>
         <dt>Step 4</dt><dd>HarborRL checked the scores and worked out the advantages.</dd></dl></div></li>
       <li><div class="note note--orange" style="--r:.8deg"><span class="note-title">Not run yet</span><dl>
-        <dt>A real model in step 2</dt><dd>Our tries came from three fixed scripts. No AI model was involved. Scripts write no tokens, so HarborRL marks those records "not for real training".</dd>
-        <dt>Steps 5 and 6</dt><dd>Nudging the model needs a model server that records tokens, plus GPUs. We haven't set those up.</dd></dl></div></li>
+        <dt>A real model in step 2</dt><dd>Our tries came from the three test programs. No AI model was involved. The test programs write no tokens, so HarborRL marks those records "not for real training".</dd>
+        <dt>Steps 5 and 6</dt><dd>Changing the model needs a model server that records tokens, plus GPUs. We haven't set those up.</dd></dl></div></li>
     </ul>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">How the rest of the series fits</span><p>Every later part zooms in on one step of this flow. Part 1 and Part 3 build the job the agent tries (steps 1 and 2). Part 5 covers the scoring and the comparison (steps 3 and 4). Part 2 and the map show how the results travel from step to step.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">How the rest of the series fits</span><p>Every later part looks closely at one or two steps of this flow. Part 1 and Part 3 build the job the agent tries (steps 1 and 2). Part 5 covers the scoring and the comparison (steps 3 and 4). Part 2 and the map show how the results travel from step to step.</p></div></section>
 
   <aside class="source-note"><strong>Where this comes from:</strong> the <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath paper</a> that introduced GRPO, <a href="https://huggingface.co/docs/trl/main/en/grpo_trainer">Hugging Face's GRPO trainer guide</a>, and the source code of <a href="https://github.com/datamllab/HarborRL">HarborRL</a> at version 419aea8, which I read for the details in section 06.</aside>
 
