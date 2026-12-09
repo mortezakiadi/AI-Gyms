@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Longer Job: Refresh a Whole Course | RL Gyms</title>
+<meta name="description" content="A real job for a certification team, in four steps that depend on each other: find every broken item, rewrite the lessons, fix the questions, and decide if it is ready to publish.">
+<meta property="og:title" content="A Longer Job: Refresh a Whole Course">
+<meta property="og:description" content="Four steps that depend on each other, scored at every step, on a practice course for the AWS Solutions Architect Associate exam.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#real-result">The real runs</a><a href="https://github.com/mortezakiadi/AI-Gyms/tree/main/gyms/saa-c03-workload-credentials">Source on GitHub</a></nav></div>
+
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 2 of 5</p>
+    <h1>A Longer Job: Refresh a Whole Course</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
+    <p class="lede">Part 1 fixed one question. Real work is bigger: find everything that's wrong across a course, fix it all, and make sure the fixes agree with each other.</p>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><span aria-current="page">2. The full job</span></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><a href="../architecture/">Map</a></li></ul>
+  </header>
+
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">The big idea</span><p>Some jobs have to be done in order. You can't write the fix until you know what's broken, and you can't approve the course for publishing until the fixes are done. If the first step misses something, every later step carries that mistake. A job like this is called "long-horizon". It has many steps, each one depends on the last, and you only see the final result at the end.</p></div></section>
+
+  <section class="wrap chapter" aria-labelledby="job">
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="job">The job</h2></div>
+    <figure class="fig"><div class="card diagram"><div class="flow-row">
+      <div class="flow-box"><b>The exam</b>AWS Certified Solutions Architect – Associate (SAA-C03). We focus on its security section, called Domain 1.</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><b>The request</b>"AWS says a program should get access through an IAM role, instead of a stored access key. Find every place our practice course teaches the old way, and fix it."</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><b>The course</b>12 practice items: 3 lessons, 2 hands-on labs, 2 diagrams, 4 quiz questions and 1 glossary entry.</div>
+    </div></div><figcaption>
+      <p>Imagine your manager gives you this request in your first week.</p>
+      <p>Five of the twelve items are wrong. One lesson tells learners to save a key inside the server image. One lab has them paste a key into the server. One diagram shows the key built into the image. And two quiz questions mark the old, unsafe answer as correct.</p>
+      <p>The other seven are fine and should be left alone. Two of those are traps on purpose. One lesson about the account's main login talks about keys, but its advice is right. One quiz question is about storing passwords, and it's right too. If you just searched for the word "key", you'd change things that don't need changing.</p>
+      <p>We wrote all twelve items ourselves. None of it comes from a real exam. The list of exam topics comes from <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html">AWS's public exam guide</a>, and the security facts come from six AWS help pages. The gym gives the agent a short note on each page, with its link.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="milestones">
+    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="milestones">Four steps, each built on the last</h2></div>
+    <figure class="fig"><div class="card diagram">
+      <div class="flow-row">
+        <div class="flow-box"><b>1. Find what's broken</b>Open all 12 items. List exactly the 5 wrong ones, and say which exam topic each one relates to.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>2. Fix the teaching</b>Using that list, rewrite the lesson, the lab and the diagram in plain words.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>3. Fix the quiz</b>Repair both questions. Each needs one clear right answer, and a reason why each wrong answer is wrong.</div>
+      </div>
+      <div class="arrow-down">then &darr;</div>
+      <div class="flow-box"><b>4. Check it's ready to publish</b>Look back over everything. Confirm exactly what changed and what didn't, run four checks, and decide whether it's ready to publish.</div>
+    </div><figcaption>
+      <p>Each step gets its own score, and a bad score stops the job.</p>
+      <p>Step 1 has to be perfect, because everything after it depends on that list. Steps 2 and 3 need at least 0.8 out of 1. Step 4 is scored with the full 100-point checklist from Part 4, and that becomes the final score for the whole job. If a step falls short, Harbor stops right there. The later steps never start, so no later work is based on a wrong list.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="tools">
+    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="tools">What the gym gives the agent</h2></div>
+    <figure class="fig"><div class="card diagram"><div class="flow-row">
+      <div class="flow-box"><b>Things to read</b>An overview of the job<br>The request<br>The exam topics<br>The AWS help pages<br>Every course item</div>
+      <div class="flow-arrow">&harr;</div>
+      <div class="flow-box"><b>Saved work</b>Everything handed in so far<br>A log of every tool call<br>A checksum, which shows if the saved work was changed</div>
+      <div class="flow-arrow">&harr;</div>
+      <div class="flow-box"><b>Things to do</b>Hand in a step<br>Read back an earlier step<br>Check what's been handed in</div>
+    </div></div><figcaption>
+      <p>For this job, the agent can only see and do what the gym's tools offer.</p>
+      <p>When the agent hands something in, the gym checks it's in the right shape first. If something's missing, the gym says what's wrong so the agent can fix it and try again.</p>
+      <p>Each step starts the agent fresh, with no memory of the last step's conversation. That's on purpose. To build on earlier work, it has to read back what it handed in. The log also shows the grader which items the agent actually opened, which can differ from what it says at the end.</p>
+      <p>In this version, the gym runs in its own container, separate from the agent's container. The agent's container can read the saved work, but it can't change it. So it can't quietly rewrite its earlier answers or tidy up the log before it gets graded.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" id="real-result" aria-labelledby="run">
+    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="run">The real run</h2></div>
+    <figure class="fig"><div class="card"><img src="images/real-milestones-careful.png" alt="Real terminal screenshot: four Harbor milestones, each 100 points and reward 1.00, final reward 1.0, no exceptions, 28 seconds" width="2896" height="555" loading="lazy"></div><figcaption>
+      <p>The answer-key program, which Harbor calls the oracle, passes every step.</p>
+      <p>Harbor ran the four steps in order, kept the gym and its saved work running between them, and scored each one. All four got 100 points, and the final score was 1.0. No errors, and it took 28 seconds.</p>
+      <p>Like Part 1, this "agent" is a program that already knows the answers. It shows that the job, the tools, the saved work and the scoring all work together. It doesn't prove an AI model could do this.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">What we showed</span><p>A practice course can be turned into a long, step-by-step job for an agent. Harbor keeps the saved work between steps and scores each one. In Part 3, we look at the kit that builds this gym. Part 4 builds the 100-point grader and tests it, including a run that Harbor stops early.</p></div></section>
+
+
+  <nav class="wrap pager"><a class="note note--yellow" href="../01-meet-the-gym/"><span class="note-num">&larr; Part 1</span><span class="note-title">Meet the agent gym</span></a><a class="note note--orange" href="../03-gym-kit/"><span class="note-num">Part 3 &rarr;</span><span class="note-title">A kit for building gyms</span></a></nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. Every course item here is one we wrote ourselves.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>
+<script>(function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');function close(){z.classList.remove('open');z.hidden=true}document.querySelectorAll('.fig img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;zi.alt=i.alt;z.hidden=false;z.classList.add('open')})});z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>
+</body>
+</html>

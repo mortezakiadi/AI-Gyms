@@ -26,7 +26,7 @@
     <h1>Meet the Agent Gym</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
     <p class="lede">We build the smallest gym we can: one broken practice question, a few tools, and a fair grader. Then we run it for real.</p>
-    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><span aria-current="page">1. Meet the gym</span></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><span aria-current="page">1. Meet the gym</span></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
   <p class="wrap source-note" style="margin-bottom:1.5rem">New to all this? Start with <a href="../00-fundamentals/">the basics</a> and <a href="../00-how-it-learns/">how the agent learns</a>. Together they take about fifteen minutes and explain every word used here. This part builds steps 1 and 2 of the learning flow: the job, and the containers each try runs in.</p>
@@ -42,7 +42,7 @@
         <div class="flow-arrow">&rarr;</div>
         <div class="flow-box"><b>HarborRL</b>A program that takes many graded tries and works out which ones did better than the rest, so training can learn from them.</div>
       </div></div>
-      <figcaption><p>This part covers the gym and Harbor.</p><p>A grader is a program that checks the finished work and gives it a score. Harbor runs the grader after every try, so each try is scored the same way. HarborRL needs many graded tries to compare, so it comes in Part 2.</p></figcaption>
+      <figcaption><p>This part covers the gym and Harbor.</p><p>A grader is a program that checks the finished work and gives it a score. Harbor runs the grader after every try, so each try is scored the same way. HarborRL needs many graded tries to compare, so it comes in Part 5.</p></figcaption>
     </figure>
   </section>
 
@@ -124,10 +124,10 @@ def submit_review(decision, correct_option_id,
     </figure>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The whole chain works: the gym holds the job, Harbor runs one try in fresh containers, and the grader gives a score. We haven't trained anything yet. In Part 2, we'll see how scores like this get lined up so a model can learn from them.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>The whole chain works: the gym holds the job, Harbor runs one try in fresh containers, and the grader gives a score. We haven't trained anything yet. In Part 2, we build the full course job. Part 4 builds its grader and tests it, and Part 5 shows how scores get ready for training.</p></div></section>
 
 
-  <nav class="wrap pager"><a class="note note--pink" href="../00-how-it-learns/"><span class="note-num">&larr; Start here</span><span class="note-title">How the agent learns</span></a><a class="note note--green" href="../02-reward-to-training/"><span class="note-num">Part 2 &rarr;</span><span class="note-title">From a score to training</span></a></nav>
+  <nav class="wrap pager"><a class="note note--pink" href="../00-how-it-learns/"><span class="note-num">&larr; Start here</span><span class="note-title">How the agent learns</span></a><a class="note note--green" href="../02-long-horizon-refresh/"><span class="note-num">Part 2 &rarr;</span><span class="note-title">A longer job</span></a></nav>
   <p class="wrap fine">Morteza Kiadi, 2026. Every practice question here is one we wrote ourselves.</p>
 </main>
 <div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>

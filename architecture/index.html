@@ -29,7 +29,7 @@
     <h1>How the Pieces Fit</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
     <p class="lede">One page that shows every piece, who talks to whom, and the order things happen in.</p>
-    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><span aria-current="page">Map</span></li></ul>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><span aria-current="page">Map</span></li></ul>
   </header>
 
   <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>We keep four jobs apart on purpose. The MCP gym holds the job. Harbor runs each try and scores it. HarborRL turns scored tries into something a trainer can use. The trainer changes the model. Because the jobs are separate, you can check each one on its own, and when something looks wrong, you know where to look. If you haven't yet, read <a href="../00-how-it-learns/">How it learns</a> first. This page shows its steps 2 to 4 in more detail.</p></div></section>
@@ -190,7 +190,7 @@
         <p>The steps happen in this order to keep the score fair.</p>
         <p>The agent and the grader never run at the same time. The agent finishes first (step 8), and only then does Harbor start the grader (step 9). So the agent never sees what it'll be marked on, and the grader only looks at work that's already been saved.</p>
         <p>The grader can read the saved work but can't change it (step 10). What it marks is exactly what the gym wrote down during the try.</p>
-        <p>In the longer job from Part 3, steps 3 to 12 happen once per step of the job. The containers and the saved work stay up in between, so the next step can pick up where the last one left off. If a step scores too low, Harbor stops at step 12 and doesn't go on.</p>
+        <p>In the longer job from Part 2, steps 3 to 12 happen once per step of the job. The containers and the saved work stay up in between, so the next step can pick up where the last one left off. If a step scores too low, Harbor stops at step 12 and doesn't go on.</p>
       </figcaption>
     </figure>
   </section>
@@ -258,14 +258,14 @@
       <div class="flow-box"><b>All-in-one version</b>One step, one container. The agent starts the gym itself. This is the version HarborRL accepts today.</div>
     </div></div><figcaption>
       <p>The kit builds both versions from the same source, with the same tools and the same scoring.</p>
-      <p>The step-by-step version protects the evidence. The agent can't rewrite what it handed in, and it can't touch the log. The all-in-one version gives that up, because HarborRL needs it. At the version used here, HarborRL only accepts single-step jobs in one container. Part 4 shows both versions being built, and Part 5 shows HarborRL accepting the all-in-one one.</p>
+      <p>The step-by-step version protects the evidence. The agent can't rewrite what it handed in, and it can't touch the log. The all-in-one version gives that up, because HarborRL needs it. At the version used here, HarborRL only accepts single-step jobs in one container. Part 3 shows both versions being built, and Part 5 shows HarborRL accepting the all-in-one one.</p>
     </figcaption></figure>
   </section>
 
   <section class="wrap big-idea"><div class="note note--green"><span class="note-title">Why keep the jobs apart</span><p>You can check each piece on its own. You can test the gym and its scoring with an answer-key program before any AI model uses it. You can check HarborRL's batches before spending money on GPUs. And when a score looks wrong, you know where to look: the job, the run, or the training data.</p></div></section>
 
 
-  <nav class="wrap pager"><a class="note note--pink" href="../05-score-and-train/"><span class="note-num">&larr; Part 5</span><span class="note-title">Score it, then hand it to HarborRL</span></a><a class="note note--orange" href="../"><span class="note-num">All guides &rarr;</span><span class="note-title">Back to RL Gyms</span></a></nav>
+  <nav class="wrap pager"><a class="note note--blue" href="../05-ready-for-training/"><span class="note-num">&larr; Part 5</span><span class="note-title">Getting scores ready for training</span></a><a class="note note--orange" href="../"><span class="note-num">All guides &rarr;</span><span class="note-title">Back to RL Gyms</span></a></nav>
   <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original.</p>
 </main>
 </body>

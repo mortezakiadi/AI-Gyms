@@ -29,7 +29,7 @@
     <h1>How the Agent Learns: GRPO</h1>
     <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
     <p class="lede">The learning method behind this whole series, explained without any maths, and the place each tool takes in it.</p>
-    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><span aria-current="page">How it learns</span></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-reward-to-training/">2. Reward to training</a></li><li><a href="../03-long-horizon-refresh/">3. Long horizon</a></li><li><a href="../04-gym-kit/">4. The gym kit</a></li><li><a href="../05-score-and-train/">5. Score and train</a></li><li><a href="../architecture/">Map</a></li></ul>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><span aria-current="page">How it learns</span></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><a href="../05-ready-for-training/">5. Ready for training</a></li><li><a href="../architecture/">Map</a></li></ul>
   </header>
 
   <section class="wrap big-idea"><div class="note note--pink"><span class="note-title">The big idea</span><p>Give the model the same job several times. Score every try. Then tell it: "do more of what you did in the tries that beat the average, and less of what you did in the ones that didn't." Repeat that thousands of times. That's GRPO.</p></div></section>
@@ -186,10 +186,10 @@
       </div>
       <div class="arrow-down">group average: 0.53</div>
     </div><figcaption>
-      <p>In Part 5, three test programs did the same certification job through Harbor, and HarborRL compared them. These are its real numbers.</p>
-      <p>I wrote the three test programs to do the job in place of an AI model, so I could check the grader. The job is to find and fix the 5 wrong items in a 12-item practice course.</p>
+      <p>In Part 4, three test programs did the same certification job through Harbor. In Part 5, HarborRL compared them. These are its real numbers.</p>
+      <p>I wrote the three test programs to hand in work of known quality, so I could test the grader. Training never learns from them. The job is to find and fix the 5 wrong items in a 12-item practice course.</p>
       <p>The careful program makes all the right fixes, which I wrote into it, and scored 1.00. The hasty program found all 5 wrong items but made sloppy fixes, and scored 0.60. The careless program found only 2 of them and repeated the old advice, so it scored 0. The average is 0.53.</p>
-      <p>Take the average away from each score and you get the advantages. A trainer would make work like the careful try much more likely, and work like the careless try less likely. Work like the hasty try would become only slightly more likely. It still comes out positive because it beat the group average, even though it wasn't great.</p>
+      <p>Take the average away from each score and you get the advantages. Here the numbers only show how the sums work. In real training, the tries would come from the model itself. Its highest-scoring try would become much more likely, and its lowest-scoring try less likely. A try just above average, like the 0.60 one, would become only slightly more likely.</p>
     </figcaption></figure>
   </section>
 
@@ -223,7 +223,7 @@
     </ul>
   </section>
 
-  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">How the rest of the series fits</span><p>Every later part looks closely at one or two steps of this flow. Part 1 and Part 3 build the job the agent tries (steps 1 and 2). Part 5 covers the scoring and the comparison (steps 3 and 4). Part 2 and the map show how the results travel from step to step.</p></div></section>
+  <section class="wrap big-idea"><div class="note note--yellow"><span class="note-title">How the rest of the series fits</span><p>Every later part looks closely at one or two steps of this flow. Parts 1, 2 and 3 build the job and the gym the agent works in (steps 1 and 2). Part 4 builds the grader and tests it (step 3). Part 5 covers the comparison in step 4. The map shows how the results travel from step to step.</p></div></section>
 
 
   <nav class="wrap pager"><a class="note note--blue" href="../00-fundamentals/"><span class="note-num">&larr; Basics</span><span class="note-title">What an RL gym is</span></a><a class="note note--yellow" href="../01-meet-the-gym/"><span class="note-num">Part 1 &rarr;</span><span class="note-title">Meet the agent gym</span></a></nav>

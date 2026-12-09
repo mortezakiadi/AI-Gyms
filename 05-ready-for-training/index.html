@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Scores Ready for Training | RL Gyms</title>
+<meta name="description" content="After the grader is tested and a model has made scored tries, HarborRL checks each score and compares tries at the same job. Shown with HarborRL's demo and our own test runs.">
+<meta property="og:title" content="Getting Scores Ready for Training">
+<meta property="og:description" content="How HarborRL turns a group of scored tries into the comparison a trainer needs.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <div class="wrap menu"><a class="home" href="../">&larr; RL Gyms</a><nav><a href="#real-output">HarborRL's demo</a><a href="#harborrl">Our test runs</a><a href="https://github.com/mortezakiadi/AI-Gyms">Source on GitHub</a></nav></div>
+
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 5 of 5</p>
+    <h1>Getting Scores Ready for Training</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path d="M4 13 C70 6 150 17 230 10 S350 5 396 11"/></svg>
+    <p class="lede">Once the grader is tested and a model has made scored tries, HarborRL gets those tries ready for the trainer.</p>
+    <ul class="parts-bar"><li><a href="../00-fundamentals/">Basics</a></li><li><a href="../00-how-it-learns/">How it learns</a></li><li><a href="../01-meet-the-gym/">1. Meet the gym</a></li><li><a href="../02-long-horizon-refresh/">2. The full job</a></li><li><a href="../03-gym-kit/">3. The gym kit</a></li><li><a href="../04-test-the-grader/">4. Test the grader</a></li><li><span aria-current="page">5. Ready for training</span></li><li><a href="../architecture/">Map</a></li></ul>
+  </header>
+
+  <p class="wrap source-note" style="margin-bottom:1.5rem">In the real order, a real AI model would make the tries this part uses. We don't have one connected yet. So this part uses HarborRL's own demo and the test runs from Part 4. They check that the data flows through correctly. Nothing here is trained.</p>
+  <section class="wrap big-idea"><div class="note note--blue"><span class="note-title">The big idea</span><p>A single score like 0.6 doesn't tell a model what to change. Comparing several tries at the same job does, because it shows which tries did better than the others. So the model tries the same job a few times, and HarborRL puts those tries side by side.</p></div></section>
+
+  <section class="wrap chapter" aria-labelledby="handoff">
+    <div class="chapter-head"><span class="chapter-num">01</span><h2 id="handoff">What gets passed along after a try</h2></div>
+    <figure class="fig"><div class="card diagram"><div class="flow-row">
+      <div class="flow-box"><b>From Harbor</b>What the job was<br>What the agent did<br>The score it got</div>
+      <div class="flow-arrow">+</div>
+      <div class="flow-box"><b>From the model server</b>Every token the model wrote, and how likely each one was when it picked it</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><b>HarborRL joins them</b>It puts each score next to the exact words that earned it, then groups tries at the same job.</div>
+    </div></div><figcaption>
+      <p>The score is only half of what a trainer needs.</p>
+      <p>Remember from <a href="../00-how-it-learns/">How it learns</a>: training works by making good tries' tokens a little more likely. To do that, the trainer needs to know exactly which tokens the model wrote, and how likely each one was at the time. Harbor doesn't have that. The <strong>model server</strong>, the program actually running the model, does.</p>
+      <p>HarborRL's job is to match the two up carefully. If a score got attached to the wrong try, the trainer would reward the wrong behaviour. So HarborRL checks that every score belongs to the right try and the right version of the task before using it.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="comparison">
+    <div class="chapter-head"><span class="chapter-num">02</span><h2 id="comparison">The simplest possible group</h2></div>
+    <figure class="fig"><div class="card diagram"><div class="flow-row">
+      <div class="flow-box"><b>Try 1</b>Writes "try again"<br>Score: 0<br>Advantage: −0.5</div>
+      <div class="flow-arrow">vs.</div>
+      <div class="flow-box"><b>The average</b>(0 + 1) ÷ 2 = 0.5</div>
+      <div class="flow-arrow">vs.</div>
+      <div class="flow-box"><b>Try 2</b>Writes "ok"<br>Score: 1<br>Advantage: +0.5</div>
+    </div></div><figcaption>
+      <p>HarborRL comes with a tiny practice job to show the idea.</p>
+      <p>The job is: "create a file that says <em>ok</em>". One try writes "try again" and fails. The other writes "ok" and passes. The average of the two scores is 0.5. Take the average away from each score, and you get the <strong>advantage</strong>: −0.5 for the failure and +0.5 for the success. A trainer would make the words of the second try more likely, and the words of the first try less likely.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" id="real-output" aria-labelledby="run">
+    <div class="chapter-head"><span class="chapter-num">03</span><h2 id="run">Running HarborRL's demo</h2></div>
+    <figure class="fig"><div class="card"><img src="images/real-harborrl-run.png" alt="Real terminal screenshot of the HarborRL CPU walkthrough producing rewards zero and one and exporting a training batch" width="2896" height="553" loading="lazy"></div><figcaption>
+      <p>This is what it printed when I ran it on my laptop.</p>
+      <p>It set up the tiny job, ran its real grader on the two tries, got scores of 0 and 1, and wrote out a <strong>training batch</strong>. A training batch is the file a trainer reads: the tries, their scores, and their advantages, all in one place.</p>
+      <p>Read the third line of the output. It says no model was run, no sandbox was used, and no training happened. A sandbox here means a container. The two tries were written in advance, and the "tokens" are made-up placeholders. So this demo shows how the data is shaped and checked. It doesn't show a model getting better.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="inside">
+    <div class="chapter-head"><span class="chapter-num">04</span><h2 id="inside">What's inside one record</h2></div>
+    <figure class="fig"><div class="card diagram"><div class="flow-row">
+      <div class="flow-box"><b>Proof of the score</b>Which job<br>Which try<br>The grader's receipt<br>The score</div>
+      <div class="flow-arrow">+</div>
+      <div class="flow-box"><b>What the model wrote</b>The prompt it saw<br>The tokens it wrote<br>How likely each token was</div>
+      <div class="flow-arrow">=</div>
+      <div class="flow-box"><b>One training record</b>The score<br>The advantage<br>Which model version made it</div>
+    </div></div><figcaption>
+      <p>Each try becomes one record, and the score stays tied to it.</p>
+      <p>Training only changes the odds of the tokens the model <em>wrote</em>. It leaves the prompt alone, because the model didn't choose those words.</p>
+      <div class="snippet"><span class="snippet-label">The last check before the demo writes its file</span><pre class="code"><code>rewards = [0.0, 1.0]
+advantages = [-0.5, 0.5]
+<span class="code-focus">assert weaker_attempt &lt; group_average &lt; stronger_attempt</span>
+export_the_grouped_training_batch()</code></pre></div>
+      <div class="code-explain">The demo refuses to write the file unless the failing try sits below the average and the passing try sits above it. If you see "PASS", that check held.</div>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" id="harborrl" aria-labelledby="harborrl-h">
+    <div class="chapter-head"><span class="chapter-num">05</span><h2 id="harborrl-h">Our test runs, passed through HarborRL</h2></div>
+    <figure class="fig"><div class="card"><img src="images/real-harborrl-batch.png" alt="Real terminal screenshot: HarborRL accepts the task, groups three Harbor trials with mean reward 0.5346 and advantages plus 0.4654, plus 0.0691 and minus 0.5346" width="2896" height="555" loading="lazy"></div><figcaption>
+      <p>This run checks that HarborRL can read our Harbor results. It is not training data.</p>
+      <p>I gave HarborRL the three Harbor runs from Part 4. First, it checked that the job is the kind it can use, and accepted it. Then it read each try's result and wrote a receipt tying each score to its exact try. It grouped the three tries and worked out their average, 0.53. Taking the average away from each score gives the advantages: +0.47, +0.07 and −0.53.</p>
+      <p>Training would never learn from these three tries. They came from the test programs, so no model wrote any tokens. HarborRL put in placeholder tokens and labelled the records <code>CONTRACT_READY</code>, which means "the shape is right". Records safe to train on are labelled <code>RL_READY</code>. HarborRL adds these labels itself.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="next-h">
+    <div class="chapter-head"><span class="chapter-num">06</span><h2 id="next-h">What comes next, in order</h2></div>
+    <figure class="fig"><div class="card diagram">
+      <div class="flow-row">
+        <div class="flow-box"><b>1. Measure a real model</b>Put an AI model in the agent's place, and score it with the grader from Part 4. That tells you how good it is today.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>2. Several tries per job</b>Run the model on each job several times, say four. A model server records every token it writes.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>3. Build the batch</b>HarborRL checks each score and works out the advantages, as in this part.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box"><b>4. Train</b>A trainer on GPUs changes the model so its better tries become more likely.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>5. Check the grader again</b>Read the model's highest-scoring tries. If any scored well without really doing the job, fix the grader.</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-box"><b>6. Measure again</b>Score the new model with the same grader, and compare it with step 1.</div>
+      </div>
+    </div><figcaption>
+      <p>None of these six steps ran in this series.</p>
+      <p>They need an AI model with an API key, a model server that records tokens, and GPUs. The gym, the tested grader and the link to HarborRL are ready for them.</p>
+    </figcaption></figure>
+  </section>
+
+  <section class="wrap big-idea"><div class="note note--green"><span class="note-title">What we showed</span><p>HarborRL can read Harbor's results for our job. It checks each score, ties it to its exact try, and works out the advantages a trainer needs. It also labels the records as not safe to train on, because no model wrote them. The next step is a real AI model.</p></div></section>
+
+  <nav class="wrap pager"><a class="note note--pink" href="../04-test-the-grader/"><span class="note-num">&larr; Part 4</span><span class="note-title">Build the grader, then test it</span></a><a class="note note--yellow" href="../architecture/"><span class="note-num">Map &rarr;</span><span class="note-title">How the pieces fit</span></a></nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. The demo and the test runs use placeholder tokens and train nothing.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Image, full size" hidden><img alt=""></div>
+<script>(function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');function close(){z.classList.remove('open');z.hidden=true}document.querySelectorAll('.fig img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;zi.alt=i.alt;z.hidden=false;z.classList.add('open')})});z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>
+</body>
+</html>
